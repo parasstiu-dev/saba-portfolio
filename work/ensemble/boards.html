@@ -11,25 +11,30 @@
 #cover{ height:750px; padding:0; background:#101218; }
 #cover .ct{ position:absolute; left:76px; top:52px; right:76px; display:flex; justify-content:space-between; align-items:flex-end; }
 #cover h1{ margin:0; font:600 64px/68px "General Sans"; letter-spacing:-.025em; color:#F4F5F7; }
-#cover h1 span{ color:#6B7282; }
+#cover h1 span{ color:#8D95A6; }
 #cover .cs{ font:400 18px/28px "General Sans"; color:#A3AAB8; text-align:right; max-width:420px; margin-bottom:4px; text-wrap:balance; }
 .mark{ display:inline-flex; align-items:center; gap:12px; font:600 20px/1 "General Sans"; color:#F4F5F7; }
 .mark i{ display:grid; gap:3px; } .mark b{ display:block; width:22px; height:5px; border-radius:2px; }
 #cover .mk{ position:absolute; left:76px; top:-200px; }
-.cv-cards{ position:absolute; left:76px; top:296px; display:grid; grid-template-columns:repeat(3,328px); gap:32px; }
+.cv-cards{ position:absolute; left:76px; top:296px; display:grid; grid-template-columns:repeat(3,328px); gap:20px; }
 .cv-card{ height:560px; border-radius:28px; padding:28px 24px; display:flex; flex-direction:column; gap:20px; background:var(--surface); }
 .cv-card .brandname{ font:var(--headline-l); margin:0 0 4px; display:flex; align-items:center; justify-content:space-between; }
 .cv-chips{ display:flex; gap:8px; flex-wrap:nowrap; }
 .cv-card .list-row{ padding:8px 0; background:transparent; }
 .guides{ position:absolute; inset:0; pointer-events:none; }
-.guides .g{ position:absolute; left:0; right:0; height:0; border-top:1px dashed rgba(174,187,255,.35); }
-.guides .gl{ position:absolute; left:24px; transform:translateY(-50%); font:500 12px/1 "IBM Plex Mono"; color:#7F8798; }
+.guides .g{ position:absolute; left:0; right:0; height:0; border-top:1px dashed rgba(150,168,255,.42); }
+.guides .g2{ border-top-color:rgba(150,168,255,.2); }
+.guides .gl{ position:absolute; left:1114px; transform:translateY(-50%); display:flex; align-items:baseline; gap:6px; font:500 13px/1 "IBM Plex Mono"; color:#A3AAB8; }
+.guides .gl b{ font:600 18px/1 "IBM Plex Mono"; color:#C9D1FF; letter-spacing:-.02em; }
 
+/* keyboard hint inside buttons (board-only, mirrors Docket's kbd) */
+.kb{ display:inline-grid; place-items:center; min-width:20px; height:20px; padding:0 5px; margin-left:4px; border-radius:4px; font:500 11px/1 "IBM Plex Mono"; box-shadow:inset 0 0 0 1px var(--outline); color:var(--on-surface-var); }
+.kb-on{ box-shadow:inset 0 0 0 1px rgba(255,255,255,.35); background:rgba(255,255,255,.12); color:var(--on-primary); }
 /* ---------- thumb ---------- */
 #thumb{ width:800px; height:600px; padding:0; background:#101218; }
 #thumb .tt{ position:absolute; left:56px; top:52px; }
 #thumb h1{ margin:22px 0 0; font:600 56px/60px "General Sans"; letter-spacing:-.02em; color:#F4F5F7; }
-#thumb h1 span{ color:#6B7282; }
+#thumb h1 span{ color:#8D95A6; }
 .th-cards{ position:absolute; left:56px; top:276px; display:grid; grid-template-columns:repeat(3,213px); gap:24px; }
 .th-card{ height:420px; border-radius:24px; padding:24px 20px; display:flex; flex-direction:column; gap:16px; background:var(--surface); }
 .th-card .brandname{ font:var(--headline-m); margin:0; }
@@ -99,7 +104,9 @@
 .ct-cell{ display:grid; grid-template-columns:52px 1fr auto; gap:12px; align-items:center; font:600 15px/1 "IBM Plex Mono"; }
 .ct-cell .aa{ width:52px; height:36px; border-radius:8px; display:grid; place-items:center; font:600 16px/1 "General Sans"; box-shadow:inset 0 0 0 1px rgba(0,0,0,.07); }
 .sw-row{ display:flex; gap:6px; }
-.sw-row i{ flex:1; height:40px; border-radius:8px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.07); }
+.sw-row .swx{ flex:1; display:flex; flex-direction:column; gap:6px; min-width:0; }
+.sw-row i{ display:block; height:44px; border-radius:10px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.07); }
+.sw-row b{ font:500 10.5px/14px "IBM Plex Mono"; color:var(--muted); letter-spacing:-.02em; }
 .ct-sec{ font:500 13px/18px "IBM Plex Mono"; color:var(--muted); padding:18px 0 6px; border-top:1px solid var(--hair); }
 /* ---------- fixes ---------- */
 .fx{ padding:24px; display:grid; gap:16px; }
@@ -273,13 +280,13 @@
 <style>
 /* ---------- type ---------- */
 .ty{ display:grid; grid-template-columns:190px repeat(3,1fr); column-gap:32px; }
-.ty > div{ padding:18px 0; border-top:1px solid var(--hair); display:flex; align-items:center; min-width:0; }
-.ty .tl{ flex-direction:column; align-items:flex-start; justify-content:center; gap:4px; }
+.ty > div{ padding:18px 0; border-top:1px solid var(--hair); display:flex; align-items:flex-start; min-width:0; }
+.ty .tl{ flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:4px; }
 .ty .tl b{ font:500 14px/18px "IBM Plex Mono"; color:var(--ink); }
 .ty .tl span{ font:400 13px/18px "IBM Plex Mono"; color:var(--muted); }
 .ty .hd{ border-top:0; padding-bottom:20px; }
 .ty .hd .nm{ font:500 14px/20px "IBM Plex Mono"; color:var(--muted); }
-.ty .brandrow{ background:linear-gradient(90deg,rgba(43,76,255,.06),rgba(43,76,255,0)); }
+.ty .tl.brandrow{ box-shadow:inset 3px 0 0 var(--acc); padding-left:14px; }
 .ty-tag{ display:inline-block; margin-top:6px; padding:2px 8px; border-radius:6px; font:600 12px/16px "IBM Plex Mono"; }
 .tag-b{ background:#DDE3FF; color:#0B1E80; } .tag-s{ background:#E6E8EE; color:#2E3340; }
 
@@ -308,7 +315,7 @@
 .an-leg ol{ list-style:none; margin:16px 0 0; padding:0; display:grid; gap:12px; }
 .an-leg li{ display:grid; grid-template-columns:24px 1fr; gap:10px; font:400 15px/21px "General Sans"; }
 .an-leg li b{ font-weight:600; }
-.an-leg li code{ font:500 12.5px/18px "IBM Plex Mono"; color:var(--muted); }
+.an-leg li code{ font:500 12.5px/18px "IBM Plex Mono"; color:var(--muted); white-space:nowrap; }
 
 /* ---------- states ---------- */
 .st{ display:grid; grid-template-columns:120px repeat(6,1fr); gap:14px 16px; align-items:center; padding:28px 28px 32px; }
@@ -574,7 +581,7 @@ pre.code .c{ color:#8B93A3; } pre.code .k{ color:#AEBBFF; }
 <!-- ===================================================== GOVERNANCE -->
 <section class="frame" id="governance">
   <header class="bh"><p class="bk">Governance</p><h2>Names, versions and a way in</h2>
-    <p class="bl">A small system dies of two things: names nobody can guess, and changes nobody hears about. Both are cheap to prevent.</p></header>
+    <p class="bl">Most drift in a small system starts with a name nobody could guess or a change nobody heard about. Both are cheap to prevent.</p></header>
   <div class="gv">
     <div class="tile"><h3 class="h3">Naming</h3>
       <div class="nmx">

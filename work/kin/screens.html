@@ -23,9 +23,14 @@ button{font:inherit;color:inherit;border:0;background:none}
 .grow{flex:1}
 
 /* ---------- device ---------- */
-.dev{width:406px;height:860px;border-radius:55px;background:#18241F;padding:8px;flex:none;
-  box-shadow:0 2px 4px rgba(16,30,24,.10),0 30px 60px -20px rgba(16,30,24,.30)}
-.scr{position:relative;width:390px;height:844px;border-radius:47px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column}
+/* v2: brushed rim (light edge + dark inner ring) so the phone reads on light AND dark boards */
+.dev{position:relative;width:406px;height:860px;border-radius:55px;background:#121A17;padding:8px;flex:none;
+  box-shadow:inset 0 0 0 1.5px #6E7D76,inset 0 0 0 3px #0B110F,0 2px 4px rgba(16,30,24,.10),0 30px 60px -20px rgba(16,30,24,.34)}
+.dev::before,.dev::after{content:"";position:absolute;width:3px;border-radius:2px;background:#56645E}
+.dev::before{left:-2px;top:176px;height:58px;box-shadow:0 84px 0 #56645E,0 -62px 0 #56645E}
+.dev::after{right:-2px;top:236px;height:92px}
+.scr{position:relative;width:390px;height:844px;border-radius:47px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column;
+  --body-s:400 13px/18px var(--font-body);--label-s:500 12px/16px var(--font-body);--label-m:500 13px/18px var(--font-body)}
 .sb{height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 32px 0 40px;position:relative;font:600 17px/22px var(--font-body);letter-spacing:-.01em}
 .sb .island{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000}
 .sb .ico{display:flex;gap:6px;align-items:center}
@@ -66,7 +71,14 @@ button{font:inherit;color:inherit;border:0;background:none}
 .ans{display:flex;align-items:center;gap:16px;min-height:76px;border:1.5px solid var(--outline);border-radius:22px;padding:14px 18px;background:var(--surface)}
 .ans .t{font:600 19px/26px var(--font-body)}
 .ans .s{font:var(--body-m);color:var(--on-surface-var)}
-.ans .rad{width:26px;height:26px;border-radius:50%;border:2px solid var(--outline);flex:none;display:flex;align-items:center;justify-content:center}
+.ans .rad{width:26px;height:26px;border-radius:50%;border:2px solid var(--outline-strong);flex:none;display:flex;align-items:center;justify-content:center}
+/* inset grouped list (iOS Settings / Health style): one container, hairline dividers */
+.grp{background:var(--surface);border-radius:24px;box-shadow:0 0 0 1px rgba(19,32,25,.05),0 1px 2px rgba(19,32,25,.05)}
+.grp .list-row{padding:12px 16px;min-height:68px;position:relative}
+.grp .list-row+.list-row::before{content:"";position:absolute;top:0;left:72px;right:0;border-top:1px solid var(--outline-var)}
+.ico-tile{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--surface-container);color:var(--primary)}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;align-items:center}
+.eyebrow{font:500 13px/20px var(--font-mono);color:var(--on-surface-var);letter-spacing:.02em}
 .ans.on{background:var(--primary-container);border-color:var(--primary)}
 .ans.on .s{color:var(--on-primary-container)}
 .ans.on .rad{background:var(--primary);border-color:var(--primary);color:#fff}
@@ -159,7 +171,7 @@ const dev=(inner,{zoom=1,dark=false}={})=>{const bg=inner.includes('<!--dim-->')
 const nav=(on='today')=>`<div class="nav-bar">
  ${[['today','sun','Today'],['weeks','weeks','My weeks'],['team','people','Care team']].map(([k,i,l])=>`<div class="it ${on===k?'on':''}"><div class="pill">${ic(i,22)}</div>${l}</div>`).join('')}</div>`;
 
-const vob=(n)=>`<div style="position:absolute;inset:-6px;border:3px solid #1F2BD8;border-radius:16px;pointer-events:none"></div><div style="position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:#1F2BD8;color:#fff;font:600 14px/28px var(--font-body);text-align:center;z-index:2">${n}</div>`;
+const vob=(n,side='left')=>`<div style="position:absolute;inset:-6px;border:3px solid #1F2BD8;border-radius:16px;pointer-events:none"></div><div style="position:absolute;${side}:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:#1F2BD8;color:#fff;font:600 14px/28px var(--font-body);text-align:center;z-index:2">${n}</div>`;
 const ans=(t,s,on=false,vo=0)=>`<div class="ans ${on?'on':''}" style="position:relative">${vo?vob(vo):''}<div class="rad">${on?ic('check',16,'#fff',2.5):''}</div><div class="grow"><div class="t">${t}</div>${s?`<div class="s">${s}</div>`:''}</div></div>`;
 
 const qTop=(n,of=4,who='')=>`<div class="top-bar" style="padding:0 8px 0 12px">
@@ -174,28 +186,36 @@ const UNIT='01 99 00 24 18', ONCALL='01 99 00 31 70';
 /* ======================= SCREENS ======================= */
 const S={};
 
+/* "This week" strip: same dots as My weeks, so home and trends speak one language */
+const week=(vals,today)=>`<div style="margin-top:16px;background:var(--surface);border-radius:20px;padding:12px 8px 12px;box-shadow:0 0 0 1px rgba(19,32,25,.05)">
+ <div class="row between" style="padding:0 8px"><span style="font:var(--title-s)">This week</span><span class="row" style="gap:2px;font:600 14px/20px var(--font-body);color:var(--primary)">My weeks${ic('chevR',16)}</span></div>
+ <div class="wk" style="margin-top:8px">
+ ${['Mo','Tu','We','Th','Fr','Sa','Su'].map((d,i)=>`<div class="col" style="align-items:center;gap:4px"><span style="font:500 12px/16px var(--font-body);color:${i===today?'var(--on-surface)':'var(--on-surface-var)'};${i===today?'font-weight:700':''}">${d}</span>
+  <div style="width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:50%;${i===today?'box-shadow:inset 0 0 0 2px var(--primary)':''}">${vals[i]===undefined?`<div style="width:6px;height:6px;border-radius:50%;background:var(--surface-high)"></div>`:vals[i]==='now'?'':cell(vals[i])}</div></div>`).join('')}</div></div>`;
+
 S.home=()=>`${sb('8:50')}
 <!--dim--><div class="col grow" style="padding:4px 24px 0;background:var(--surface-dim)">
   <div class="row between" style="height:48px"><div class="wm">${mark(26)}<span>Kin</span></div>${avatar('M','var(--surface-high)','var(--on-surface)',36)}</div>
-  <p style="font:var(--label-l);color:var(--on-surface-var);margin-top:20px">Friday 4 December · day 8 after treatment</p>
-  <h1 class="serif" style="font-size:36px;line-height:44px;margin-top:6px">Good morning, Mina.</h1>
-  <div class="card" style="margin-top:24px;box-shadow:var(--e-1);padding:24px">
-    <p style="font:var(--label-l);color:var(--on-surface-var)">Today’s check-in · about a minute</p>
-    <p class="serif" style="font-size:26px;line-height:34px;margin-top:8px">How are you today?</p>
-    <div style="height:20px"></div>
-    <div class="btn btn-filled big">Start check-in</div>
-    <p style="font:var(--body-m);color:var(--on-surface-var);margin-top:12px;text-align:center">4 questions. Stop any time, nothing is lost.</p>
+  <p style="font:var(--label-l);color:var(--on-surface-var);margin-top:16px">Friday 4 December · day 8 after treatment</p>
+  <h1 class="serif" style="font-size:36px;line-height:44px;margin-top:4px">Good morning, Mina.</h1>
+  <div style="margin-top:20px;background:var(--primary);color:#fff;border-radius:28px;padding:20px 24px 24px;position:relative;overflow:hidden;box-shadow:0 12px 28px -12px rgba(31,111,92,.55)">
+    <div class="row between"><span style="font:var(--label-l);color:#CFEDE3">Today’s check-in</span><span style="font:500 13px/18px var(--font-mono);color:#CFEDE3">4 questions · ~1 min</span></div>
+    <p class="serif" style="font-size:28px;line-height:36px;margin-top:6px">How are you today?</p>
+    <p style="font:var(--body-m);color:#CFEDE3;margin-top:4px">Stop any time, nothing is lost.</p>
+    <div class="btn big" style="margin-top:20px;background:#fff;color:var(--on-primary-container)">Start check-in</div>
   </div>
-  <div class="list-row" style="margin-top:16px;background:var(--surface);border-radius:20px;padding:12px 16px">
-    ${avatar('C')}<div class="grow"><div style="font:var(--title-s)">Yesterday’s check-in</div><div style="font:var(--body-m);color:var(--on-surface-var)">Read by Claire at 10:42</div></div>${ic('chevR',20,'var(--on-surface-var)')}</div>
-  <div class="list-row" style="margin-top:8px;background:var(--surface);border-radius:20px;padding:12px 16px">
-    <div class="avatar" style="background:var(--surface-container)">${ic('phone',20,'var(--primary)')}</div><div class="grow"><div style="font:var(--title-s)">Day unit, Hôpital Rivière</div><div style="font:var(--body-m);color:var(--on-surface-var)">Open today until 18:00</div></div><span style="font:600 15px/20px var(--font-body);color:var(--primary)">Call</span></div>
+  <div class="grp" style="margin-top:16px">
+   <div class="list-row" style="min-height:64px;padding:10px 16px">${avatar('C','var(--primary-container)','var(--on-primary-container)',40)}<div class="grow"><div style="font:var(--title-s)">Yesterday’s check-in</div><div style="font:var(--body-m);color:var(--on-surface-var)">Read by Claire at 10:42</div></div>${ic('chevR',20,'var(--on-surface-var)')}</div>
+   <div class="list-row" style="min-height:64px;padding:10px 16px"><div class="ico-tile">${ic('phone',20)}</div><div class="grow"><div style="font:var(--title-s)">Day unit, Hôpital Rivière</div><div style="font:var(--body-m);color:var(--on-surface-var)">Open today until 18:00</div></div><span style="font:600 15px/20px var(--font-body);color:var(--primary);height:48px;display:flex;align-items:center;padding:0 4px">Call</span></div>
+  </div>
+  ${week([2,1,1,1,'now'],4)}
 </div>${nav('today')}`;
 
 S.q1=(sel=-1,name='Mina',caregiver=false,vo=false)=>`${sb(caregiver?'19:18':'8:51')}${qTop(1,4,caregiver?` · for ${name}`:'')}
 <div class="col grow" style="padding:12px 24px 0">
   ${caregiver?`<div class="row" style="gap:10px;background:var(--secondary-container);border-radius:16px;padding:10px 14px;margin-bottom:16px">${avatar('M','#fff','var(--kin-coral-ink)',28)}<span style="font:var(--body-m);color:#3d1a10">You’re answering for <b>Mina</b>. She’ll see what you send.</span></div>`:''}
-  <h1 class="q" style="position:relative">${vo?vob(1):''}${caregiver?`How is ${name} today?`:`How are you today, ${name}?`}</h1>
+  <h1 class="q" style="position:relative">${vo?vob(1,'right'):''}${caregiver?`How is ${name} today?`:`How are you today, ${name}?`}</h1>
+  <p style="font:var(--body-l);color:var(--on-surface-var);margin-top:12px">${caregiver?'Compared with her own normal.':'Compared with your own normal.'}</p>
   <div class="grow"></div>
   <div class="col" style="gap:12px">
     ${(caregiver?[['About as usual','Close to her normal'],['Tired, but managing','Slower than usual'],['Not good','Struggling today'],['Very unwell','She needs help today']]:[['About as usual','Close to my normal'],['Tired, but managing','Slower than usual'],['Not good','Struggling today'],['Very unwell','I need help today']]).map((a,i)=>ans(a[0],a[1],i===sel,vo?i+2:0)).join('')}
@@ -206,7 +226,7 @@ S.q1=(sel=-1,name='Mina',caregiver=false,vo=false)=>`${sb(caregiver?'19:18':'8:5
 S.q2=(sel=-1)=>`${sb('8:52')}${qTop(2)}
 <div class="col grow" style="padding:12px 24px 0">
   <h1 class="q">What was your temperature this morning?</h1>
-  <p style="font:var(--body-m);color:var(--on-surface-var);margin-top:12px">Your care team chose these ranges.</p>
+  <p style="font:var(--body-l);color:var(--on-surface-var);margin-top:12px">Your care team chose these ranges.</p>
   <div class="grow"></div>
   <div class="col" style="gap:12px">
     ${[['Below 37.5°C',''],['37.5 to 37.9°C',''],['38.0°C or higher',''],['I haven’t taken it','If you feel hot or shivery, please take it']].map((a,i)=>ans(a[0],a[1],i===sel)).join('')}
@@ -217,6 +237,7 @@ S.q2=(sel=-1)=>`${sb('8:52')}${qTop(2)}
 S.q3=(sel=-1)=>`${sb('8:52')}${qTop(3)}
 <div class="col grow" style="padding:12px 24px 0">
   <h1 class="q">Could you eat and drink yesterday?</h1>
+  <p style="font:var(--body-l);color:var(--on-surface-var);margin-top:12px">Think about the whole day.</p>
   <div class="grow"></div>
   <div class="col" style="gap:12px">
     ${[['As usual',''],['A bit less than usual',''],['Very little',''],['Couldn’t keep anything down','']].map((a,i)=>ans(a[0],a[1],i===sel)).join('')}
@@ -244,15 +265,19 @@ S.q4=(voice=false)=>`${sb('8:53')}${qTop(4)}
 
 S.sent=()=>`${sb('8:54')}
 <div class="col grow" style="padding:0 24px">
-  <div class="grow" style="max-height:120px"></div>
-  <div style="width:88px;height:88px;border-radius:50%;background:var(--primary-container);display:flex;align-items:center;justify-content:center">${ic('check',44,'var(--primary)',2.25)}</div>
-  <h1 class="serif" style="font-size:36px;line-height:44px;margin-top:28px">Sent. Thank you, Mina.</h1>
-  <p style="font:var(--body-l);color:var(--on-surface-var);margin-top:16px;font-size:18px;line-height:28px">Claire’s team reads check-ins on weekdays, usually before noon. We’ll tell you when someone has read yours.</p>
+  <div style="height:56px"></div>
+  <div style="width:72px;height:72px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px var(--primary-container)">${ic('check',36,'#fff',2.5)}</div>
+  <h1 class="serif" style="font-size:36px;line-height:44px;margin-top:32px">Sent. Thank you, Mina.</h1>
+  <div class="col" style="margin-top:24px">
+   ${[['done','Sent to Claire’s team','Today at 8:54'],['wait','Read on weekdays','Usually before noon'],['wait','You get a receipt','“Claire read your check-in”']].map((r,i,a)=>`<div class="row" style="gap:16px;align-items:stretch">
+     <div class="col" style="align-items:center;width:24px"><div style="width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;${r[0]==='done'?'background:var(--primary)':'box-shadow:inset 0 0 0 2px var(--outline-strong);background:var(--surface)'}">${r[0]==='done'?ic('check',14,'#fff',2.5):''}</div>${i<a.length-1?`<div style="flex:1;width:2px;margin:4px 0;background:${i===0?'var(--primary)':'var(--outline)'};border-radius:1px"></div>`:''}</div>
+     <div style="padding-bottom:${i<a.length-1?18:0}px"><div style="font:var(--title-m)">${r[1]}</div><div style="font:var(--body-m);color:var(--on-surface-var)">${r[2]}</div></div></div>`).join('')}
+  </div>
   <div class="grow"></div>
   <div style="background:var(--surface-container);border-radius:24px;padding:20px">
     <p style="font:var(--title-m)">Feeling worse before then?</p>
     <p style="font:var(--body-m);color:var(--on-surface-var);margin-top:4px">Don’t wait for a reply. Call the day unit.</p>
-    <div class="btn btn-outlined" style="margin-top:16px">${ic('phone',20)}${UNIT}</div>
+    <div class="btn btn-outlined" style="margin-top:16px;border-color:var(--outline-strong)">${ic('phone',20)}${UNIT}</div>
   </div>
   <div class="btn btn-text" style="margin:12px 0 34px;height:56px">Done</div>
 </div>`;
@@ -260,16 +285,17 @@ S.sent=()=>`${sb('8:54')}
 S.read=()=>`${sb('10:45')}
 <!--dim--><div class="col grow" style="padding:4px 24px 0;background:var(--surface-dim)">
   <div class="row between" style="height:48px"><div class="wm">${mark(26)}<span>Kin</span></div>${avatar('M','var(--surface-high)','var(--on-surface)',36)}</div>
-  <p style="font:var(--label-l);color:var(--on-surface-var);margin-top:20px">Thursday 3 December · day 7 after treatment</p>
-  <h1 class="serif" style="font-size:36px;line-height:44px;margin-top:6px">Your check-in is done for today.</h1>
-  <div class="card" style="margin-top:24px;box-shadow:var(--e-1)">
-    <div class="row" style="gap:14px">${avatar('C','var(--primary)','#fff',48)}<div><div style="font:var(--title-m)">Claire read your check-in</div><div style="font:var(--body-m);color:var(--on-surface-var)">Today at 10:42 · Nurse, day unit</div></div></div>
-    <div style="margin-top:20px;background:var(--surface-dim);border-radius:4px 20px 20px 20px;padding:16px 18px;font:400 17px/26px var(--font-body)">Thanks, Mina. Being tired around day 7 is expected. Rest when you can, keep drinking, and call us if your temperature reaches 38°C.</div>
+  <p style="font:var(--label-l);color:var(--on-surface-var);margin-top:16px">Thursday 3 December · day 7 after treatment</p>
+  <h1 class="serif" style="font-size:36px;line-height:44px;margin-top:4px">Your check-in is done for today.</h1>
+  <div class="card" style="margin-top:16px;padding:20px;box-shadow:0 0 0 1px rgba(19,32,25,.05),0 12px 28px -16px rgba(19,32,25,.30)">
+    <div class="row" style="gap:14px"><div style="position:relative">${avatar('C','var(--primary)','#fff',48)}<div style="position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:var(--secondary);box-shadow:0 0 0 3px #fff;display:flex;align-items:center;justify-content:center">${ic('check',13,'var(--on-secondary)',2.75)}</div></div><div><div style="font:var(--title-m)">Claire read your check-in</div><div style="font:var(--body-m);color:var(--on-surface-var)">Today at 10:42 · Nurse, day unit</div></div></div>
+    <div style="margin-top:16px;background:var(--surface-container);border-radius:4px 20px 20px 20px;padding:14px 16px;font:400 17px/25px var(--font-body)">Thanks, Mina. Being tired around day 7 is expected. Rest when you can, keep drinking, and call us if your temperature reaches 38°C.</div>
   </div>
-  <div class="list-row" style="margin-top:16px;background:var(--surface);border-radius:20px;padding:12px 16px">
-    <div class="avatar" style="background:var(--surface-container)">${ic('bell',20,'var(--primary)')}</div><div class="grow"><div style="font:var(--title-s)">Next check-in</div><div style="font:var(--body-m);color:var(--on-surface-var)">Tomorrow at 9:00</div></div>${ic('chevR',20,'var(--on-surface-var)')}</div>
-  <div class="list-row" style="margin-top:8px;background:var(--surface);border-radius:20px;padding:12px 16px">
-    <div class="avatar" style="background:var(--surface-container)">${ic('pencil',20,'var(--primary)')}</div><div class="grow"><div style="font:var(--title-s)">Something changed?</div><div style="font:var(--body-m);color:var(--on-surface-var)">Add to today’s check-in</div></div>${ic('chevR',20,'var(--on-surface-var)')}</div>
+  <div class="grp" style="margin-top:12px">
+   <div class="list-row" style="min-height:64px;padding:10px 16px"><div class="ico-tile">${ic('bell',20)}</div><div class="grow"><div style="font:var(--title-s)">Next check-in</div><div style="font:var(--body-m);color:var(--on-surface-var)">Tomorrow at 9:00</div></div>${ic('chevR',20,'var(--on-surface-var)')}</div>
+   <div class="list-row" style="min-height:64px;padding:10px 16px"><div class="ico-tile">${ic('pencil',20)}</div><div class="grow"><div style="font:var(--title-s)">Something changed?</div><div style="font:var(--body-m);color:var(--on-surface-var)">Add to today’s check-in</div></div>${ic('chevR',20,'var(--on-surface-var)')}</div>
+  </div>
+  ${week([2,1,1,1],3)}
 </div>${nav('today')}`;
 
 /* The alert: fever band crossed. Calm, specific, one action. */
@@ -525,20 +551,23 @@ S.large=()=>`${sb('8:51')}
 </div>`;
 
 /* Lock screen */
-S.lock=()=>`<div style="position:absolute;inset:0;background:radial-gradient(120% 70% at 30% 10%,#2D7A66 0%,#16483B 55%,#0E3429 100%)"></div>
-<div style="position:absolute;left:-60px;top:330px;width:520px;height:520px;border-radius:50%;border:1.5px solid rgba(243,161,142,.35)"></div><div style="position:absolute;left:30px;top:420px;width:340px;height:340px;border-radius:50%;border:1.5px solid rgba(243,161,142,.22)"></div>
+/* v2: no gradient wallpaper. A matte, near-black green with film grain (reads like a photo of
+   a dark wall, not an "AI blob"). The only colour on the screen is Kin's icon. */
+const grain=(id)=>`<svg width="390" height="844" style="position:absolute;inset:0;opacity:.20;mix-blend-mode:screen"><filter id="${id}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter><rect width="390" height="844" filter="url(#${id})"/></svg>`;
+const kinIcon=(s=38)=>`<div style="width:${s}px;height:${s}px;border-radius:${Math.round(s*.24)}px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)">${mark(Math.round(s*.66))}</div>`;
+S.lock=()=>`<div style="position:absolute;inset:0;background:linear-gradient(180deg,#1B2622 0%,#141D1A 60%,#101715 100%)"></div>${grain('gk')}
 <div style="position:relative;z-index:2;display:flex;flex-direction:column;height:100%;color:#fff">
 ${sb('10:42',true)}
-<div style="margin:18px auto 0;width:18px">${ic('lock',18,'#fff')}</div>
-<p style="text-align:center;font:500 19px/24px var(--font-body);margin-top:10px;opacity:.9">Thursday 3 December</p>
-<p style="text-align:center;font:600 96px/100px var(--font-body);letter-spacing:-.03em;margin-top:2px">10:42</p>
+<div style="margin:14px auto 0;width:18px;opacity:.9">${ic('lock',18,'#fff')}</div>
+<p style="text-align:center;font:600 19px/24px var(--font-body);margin-top:8px;color:rgba(255,255,255,.88)">Thursday 3 December</p>
+<p style="text-align:center;font:600 100px/104px var(--font-body);letter-spacing:-.035em;margin-top:0;color:rgba(255,255,255,.96)">10:42</p>
 <div class="grow"></div>
-<div class="col" style="gap:8px;padding:0 10px 120px">
-  ${[['now','Claire read your check-in','She left you a note. Tap to read it.'],['9:00','Morning, Mina','Your check-in is ready when you are. About a minute.']].map(n=>`<div style="background:rgba(246,250,248,.78);backdrop-filter:blur(20px);border-radius:22px;padding:14px 14px;display:flex;gap:12px;color:#132019">
-  <div style="width:38px;height:38px;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none">${mark(26)}</div>
-  <div class="grow"><div class="row between"><span style="font:600 15px/20px var(--font-body)">${n[1]}</span><span style="font:var(--body-s);color:#4F5F56">${n[0]}</span></div><div style="font:400 15px/20px var(--font-body)">${n[2]}</div></div></div>`).join('')}
+<div class="col" style="gap:8px;padding:0 10px 116px">
+  ${[['now','Claire read your check-in','She left you a note. Tap to read it.',1],['9:00','Morning, Mina','Your check-in is ready when you are. About a minute.',0]].map(n=>`<div style="background:rgba(58,66,63,.62);backdrop-filter:blur(24px);border-radius:22px;padding:14px;display:flex;gap:12px;color:#fff;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.08)">
+  ${kinIcon(38)}
+  <div class="grow"><div class="row between"><span style="font:600 15px/20px var(--font-body)">${n[1]}</span><span style="font:400 13px/18px var(--font-body);color:rgba(255,255,255,.62)">${n[0]}</span></div><div style="font:400 15px/20px var(--font-body);color:rgba(255,255,255,.92)">${n[2]}</div></div></div>`).join('')}
 </div>
-<div style="position:absolute;bottom:44px;left:44px;right:44px;display:flex;justify-content:space-between"><div style="width:50px;height:50px;border-radius:50%;background:rgba(0,0,0,.25)"></div><div style="width:50px;height:50px;border-radius:50%;background:rgba(0,0,0,.25)"></div></div>
+<div style="position:absolute;bottom:44px;left:44px;right:44px;display:flex;justify-content:space-between">${['torch','cam'].map(k=>`<div style="width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.12);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center">${k==='torch'?`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v4l-2 3v11h-4V10L8 7z"/><path d="M12 13v2"/></svg>`:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>`}</div>`).join('')}</div>
 </div>`;
 
 /* ======================= NURSE WEB ======================= */
@@ -562,7 +591,7 @@ const nurseRail=()=>`<div style="width:248px;flex:none;background:var(--surface-
 </div>`;
 const nurseTable=(compact,selected)=>`<table class="table"><thead><tr><th style="width:24px"></th><th>Patient</th><th>Why it’s here</th>${compact?'':'<th>What Kin told them</th>'}<th>Sent</th><th>${compact?'':'Status'}</th></tr></thead><tbody>
 ${R.map((r,i)=>`${r.g?`<tr class="grp"><td colspan="6">${r.g}</td></tr>`:''}<tr style="${selected===i?'background:var(--primary-container)':''}">
-<td style="padding-right:0">${r.st==='unread'?'<span class="udot" style="margin-top:6px"></span>':''}</td>
+<td style="padding-right:0;${r.flag?'box-shadow:inset 3px 0 0 var(--secondary)':''}">${r.st==='unread'?'<span class="udot" style="margin-top:6px"></span>':''}</td>
 <td><div class="nm">${r.n}</div><div class="var" style="font:var(--body-s)">${r.c}</div></td>
 <td>${r.flag?`<div class="row" style="gap:8px;align-items:flex-start"><span style="margin-top:1px">${ic(r.flag,18,'var(--kin-coral-ink-2)')}</span><div style="font-weight:600">${r.why}</div></div>`:r.why}</td>
 ${compact?'':`<td>${r.told}</td>`}
@@ -623,58 +652,68 @@ S.nurseDetail=()=>`<div class="browser"><div class="chrome"><div class="dots"><i
 
 /* ======================= BOARDS ======================= */
 const lab=(b,t)=>`<div class="lab"><b>${b}</b>${t?` · ${t}`:''}</div>`;
+/* v2 board label: mono step, then title, then a short note */
+const lab2=(n,b,t,dark=false)=>`<div style="margin-top:18px;text-align:center"><span style="font:600 12px/16px var(--font-mono);letter-spacing:.06em;color:${dark?'#8ED3BD':'var(--primary)'}">${n}</span><div style="font:600 16px/22px var(--font-body);color:${dark?'#F4F7F5':'var(--on-surface)'};margin-top:4px">${b}</div><div style="font:400 14px/20px var(--font-body);color:${dark?'#B9CEC5':'var(--on-surface-var)'}">${t}</div></div>`;
+const ph2=(s,z,n,b,t,o={})=>`<div class="col" style="align-items:center">${dev(s,{zoom:z,...o})}${lab2(n,b,t,o.darkBoard)}</div>`;
 const ph=(s,z,b,t,o={})=>`<div class="col" style="align-items:center">${dev(s,{zoom:z,...o})}${b?lab(b,t):''}</div>`;
 const B={};
 const T1='#E9F0EC', T2='#FCE9E3', T3='#F4F7F5', T4='#DCE7E1';
 
 B.cover={w:1200,h:750,bg:'var(--kin-deep)',html:()=>`
  <div style="position:absolute;left:80px;top:72px;color:#F4F7F5" class="wm">${mark(30,'#5FB39B','var(--secondary)',true)}<span style="color:#F4F7F5;font-size:26px">Kin</span></div>
- <h1 class="serif" style="position:absolute;left:76px;top:190px;width:640px;font-size:96px;line-height:100px;color:#F4F7F5;letter-spacing:-.025em">How are you today, <span style="color:#F3A18E">Mina?</span></h1>
- <p style="position:absolute;left:80px;bottom:72px;width:520px;font:400 20px/30px var(--font-body);color:#C9DCD3">Concept · patient app, caregiver mode, nurse view</p>
- <div style="position:absolute;right:96px;top:96px">${dev(S.read(),{zoom:.86})}</div>`};
+ <h1 class="serif" style="position:absolute;left:76px;top:176px;width:660px;font-size:104px;line-height:104px;color:#F4F7F5;letter-spacing:-.03em">How are you today, <span style="color:#F3A18E">Mina?</span></h1>
+ <div style="position:absolute;left:80px;top:520px;width:452px;display:flex;gap:14px;align-items:flex-start;background:rgba(244,247,245,.10);border-radius:24px;padding:16px;box-shadow:inset 0 0 0 1px rgba(244,247,245,.12),0 24px 48px -24px rgba(0,0,0,.5)">
+   ${kinIcon(44)}
+   <div class="grow"><div class="row between"><span style="font:600 18px/24px var(--font-body);color:#F4F7F5">Claire read your check-in</span><span style="font:400 14px/20px var(--font-body);color:#B9CEC5">10:42</span></div><div style="font:400 16px/22px var(--font-body);color:#D5E3DD">She left you a note. Tap to read it.</div></div></div>
+ <p style="position:absolute;left:80px;bottom:56px;font:500 14px/20px var(--font-mono);color:#8FB3A6;letter-spacing:.02em">Concept · patient app, caregiver mode, nurse view</p>
+ <div style="position:absolute;right:88px;top:84px">${dev(S.read(),{zoom:.9})}</div>`};
 
 B.thumb={w:800,h:600,bg:'var(--kin-deep)',html:()=>`
  <div style="position:absolute;left:56px;top:52px" class="wm">${mark(24,'#5FB39B','var(--secondary)',true)}<span style="color:#F4F7F5">Kin</span></div>
- <h1 class="serif" style="position:absolute;left:52px;top:150px;width:420px;font-size:68px;line-height:72px;color:#F4F7F5;letter-spacing:-.025em">How are you today, <span style="color:#F3A18E">Mina?</span></h1>
- <div style="position:absolute;right:44px;top:64px">${dev(S.read(),{zoom:.68})}</div>`};
+ <h1 class="serif" style="position:absolute;left:52px;top:140px;width:420px;font-size:72px;line-height:74px;color:#F4F7F5;letter-spacing:-.03em">How are you today, <span style="color:#F3A18E">Mina?</span></h1>
+ <div style="position:absolute;left:56px;bottom:52px;font:500 13px/18px var(--font-mono);color:#8FB3A6">Claire read your check-in · 10:42</div>
+ <div style="position:absolute;right:44px;top:60px">${dev(S.read(),{zoom:.7})}</div>`};
 
-B.hero={w:1200,h:830,bg:T1,html:()=>`<div class="phones" style="gap:56px;padding-top:56px">
- ${ph(S.home(),.8,'Today','one card, one action')}${ph(S.q1(1),.8,'Question 1 of 4','four plain answers')}${ph(S.read(),.8,'Read','a named person replied')}</div>`};
+B.hero={w:1200,h:830,bg:T1,html:()=>`<div class="phones" style="gap:52px;padding-top:36px;align-items:flex-start">
+ <div style="padding-top:34px">${ph2(S.home(),.72,'08:50','Today','one card, one action')}</div>${ph2(S.q1(1),.8,'08:51','Question 1 of 4','four plain answers')}<div style="padding-top:34px">${ph2(S.read(),.72,'10:45','Read','a named person replied')}</div></div>`};
 
-B.flow1={w:1200,h:830,bg:T1,html:()=>`<div class="phones" style="gap:56px;padding-top:56px">
- ${ph(S.q1(1),.8,'1 · Overall','one tap, auto-advance')}${ph(S.q2(0),.8,'2 · Temperature','bands set by the care team')}${ph(S.q3(1),.8,'3 · Eating and drinking','about yesterday, a full day')}</div>`};
-B.flow2={w:1200,h:830,bg:T1,html:()=>`<div class="phones" style="gap:56px;padding-top:56px">
- ${ph(S.q4(),.8,'4 · Anything else','optional, multi-select')}${ph(S.q4(true),.8,'4 · Or say it','voice note plus transcript')}${ph(S.sent(),.8,'Sent','what happens next, and when')}</div>`};
+B.flow1={w:1200,h:830,bg:T1,html:()=>`<div class="phones" style="gap:56px;padding-top:32px">
+ ${ph2(S.q1(1),.8,'Q1 · 08:51','Overall','one tap, auto-advance')}${ph2(S.q2(0),.8,'Q2 · 08:52','Temperature','bands set by the care team')}${ph2(S.q3(1),.8,'Q3 · 08:52','Eating and drinking','about yesterday, a full day')}</div>`};
+B.flow2={w:1200,h:830,bg:T1,html:()=>`<div class="phones" style="gap:56px;padding-top:32px">
+ ${ph2(S.q4(),.8,'Q4 · 08:53','Anything else','optional, multi-select')}${ph2(S.q4(true),.8,'Q4 · voice','Or say it','voice note plus transcript')}${ph2(S.sent(),.8,'08:54','Sent','what happens next, and when')}</div>`};
 
-B.alert={w:1200,h:900,bg:T2,html:()=>`
+B.alert={w:1200,h:900,bg:'var(--kin-deep)',html:()=>`
  <div style="position:absolute;left:50%;top:60px;margin-left:-183px">${dev(S.alert(),{zoom:.9})}</div>
- ${[[1,'What to do, first','The heading is the action. No “warning”, no diagnosis, no exclamation mark.',64,210,'r'],
-    [2,'Why, in one sentence','Explains the rule and who set it, so the instruction sounds like the team talking.',64,350,'r'],
-    [3,'The number, not a link','One tap calls the unit. Opening hours sit inside the button, not in small print.',884,460,'l'],
-    [4,'The emergency path, kept apart','15 is for breathing or confusion. Folding it into the fever message would raise the stakes of every alert.',884,640,'l'],
-    [5,'Honest about the system','The team gets the answers too, but the app says plainly that a call is faster.',64,720,'r']]
-   .map(([n,t,b,x,y])=>`<div class="note" style="left:${x}px;top:${y}px"><b><span class="n">${n}</span>${t}</b>${b}</div>`).join('')}
- <svg width="1200" height="900" style="position:absolute;inset:0;pointer-events:none" fill="none" stroke="#A3432C" stroke-width="1.5" stroke-dasharray="3 4">
-  <path d="M314 270 H 444"/><path d="M314 400 H 444"/><path d="M884 520 H 762"/><path d="M884 700 H 762"/><path d="M314 770 H 444"/></svg>`};
+ <div style="position:absolute;left:64px;top:56px;font:500 13px/20px var(--font-mono);color:#8FB3A6;letter-spacing:.02em">Fever alert · 08:53 · day 8</div>
+ ${[[1,'What to do, first','The heading is the action. No “warning”, no diagnosis, no exclamation mark.',64,210],
+    [2,'Why, in one sentence','Explains the rule and who set it, so the instruction sounds like the team talking.',64,352],
+    [3,'The number, not a link','One tap calls the unit. Opening hours sit inside the button, not in small print.',884,452],
+    [4,'The emergency path, kept apart','15 is for breathing or confusion. Folding it into the fever message would raise the stakes of every alert.',884,640],
+    [5,'Honest about the system','The team gets the answers too, but the app says plainly that a call is faster.',64,720]]
+   .map(([n,t,b,x,y])=>`<div class="note" style="left:${x}px;top:${y}px;width:252px;border-radius:20px;padding:16px 18px;box-shadow:0 16px 32px -16px rgba(0,0,0,.45)"><b><span class="n">${n}</span>${t}</b>${b}</div>`).join('')}
+ <svg width="1200" height="900" style="position:absolute;inset:0;pointer-events:none" fill="none" stroke="#F3A18E" stroke-width="1.5" stroke-dasharray="3 4" stroke-linecap="round">
+  <path d="M316 270 H 444"/><path d="M316 412 H 444"/><path d="M884 512 H 762"/><path d="M884 700 H 762"/><path d="M316 780 H 444"/></svg>
+ <svg width="1200" height="900" style="position:absolute;inset:0;pointer-events:none">${[[444,270],[444,412],[762,512],[762,700],[444,780]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#F3A18E"/>`).join('')}</svg>`};
 
-B.seen={w:1200,h:830,bg:T1,html:()=>`<div class="phones" style="gap:80px;padding-top:56px">
- ${ph(S.lock(),.8,'Lock screen','the reminder and the receipt',{dark:true})}${ph(S.read(),.8,'Home, after Claire read it','name, time, and her words')}</div>`};
+B.seen={w:1200,h:830,bg:T1,html:()=>`<div class="phones" style="gap:80px;padding-top:32px">
+ ${ph2(S.lock(),.8,'10:42','Lock Screen','the reminder and the receipt',{dark:true})}${ph2(S.read(),.8,'10:45','Home, after Claire read it','name, time, and her words')}</div>`};
 
 B.nurse={w:1200,h:796,bg:T4,html:()=>`<div style="position:absolute;left:60px;top:60px;zoom:.75">${S.nurse()}</div>`};
 B.nurseDetail={w:1200,h:796,bg:T4,html:()=>`<div style="position:absolute;left:60px;top:60px;zoom:.75">${S.nurseDetail()}</div>`};
 
-B.caregiver={w:1200,h:830,bg:T2,html:()=>`<div class="phones" style="gap:56px;padding-top:56px">
- ${ph(S.consent(),.8,'On Mina’s phone','she decides, and can stop it')}${ph(S.q1(-1,'Mina',true),.8,'On Théo’s phone','third person, clearly labelled')}${ph(S.cgSent(),.8,'Sent for Mina','both sides know who answered')}</div>`};
+B.caregiver={w:1200,h:830,bg:T4,html:()=>`<div class="phones" style="gap:56px;padding-top:32px">
+ ${ph2(S.consent(),.8,'Mina’s phone · 18:02','Let Théo help','she decides, and can stop it')}${ph2(S.q1(-1,'Mina',true),.8,'Théo’s phone · 19:18','Answering for Mina','third person, clearly labelled')}${ph2(S.cgSent(),.8,'Théo’s phone · 19:21','Sent for Mina','both sides know who answered')}</div>`};
 
-B.trends={w:1200,h:830,bg:T1,html:()=>`<div class="phones" style="gap:80px;padding-top:56px;align-items:flex-start">
- ${ph(S.trends(),.8,'My weeks','dots, not scores')}
- <div class="col" style="width:400px;gap:16px;padding-top:40px">
-  ${[['No streak, no score','A missed day (Sunday 29) is a dashed circle labelled “No answer”. It is not red, and it does not reset anything.'],['Treatment days are the landmarks','Patterns follow cycles, not calendar weeks. The coral dot anchors every row to the last infusion.'],['Same view as the nurse','The nurse panel shows the same dots, so the chart is a shared reference for the next visit, not a private diary.'],['Plain sentence, no prediction','The summary describes what happened in her own answers. It does not forecast the next cycle.']].map(r=>`<div style="background:var(--surface);border-radius:20px;padding:18px 20px"><p style="font:var(--title-m)">${r[0]}</p><p style="font:var(--body-m);color:var(--on-surface-var);margin-top:4px">${r[1]}</p></div>`).join('')}
+B.trends={w:1200,h:830,bg:T1,html:()=>`<div class="phones" style="gap:88px;padding-top:32px;align-items:flex-start">
+ ${ph2(S.trends(),.8,'11:10','My weeks','dots, not scores')}
+ <div class="col" style="width:420px;padding-top:56px">
+  <div class="eyebrow">Four rules for the chart</div>
+  ${[['No streak, no score','A missed day (Sunday 29) is a dashed circle labelled “No answer”. It is not red, and it does not reset anything.'],['Treatment days are the landmarks','Patterns follow cycles, not calendar weeks. The coral dot anchors every row to the last infusion.'],['Same view as the nurse','The nurse panel shows the same dots, so the chart is a shared reference for the next visit, not a private diary.'],['Plain sentence, no prediction','The summary describes what happened in her own answers. It does not forecast the next cycle.']].map((r,i)=>`<div class="row" style="gap:20px;align-items:flex-start;padding:20px 0;border-top:1px solid ${i?'var(--outline)':'var(--on-surface)'};${i===0?'margin-top:12px':''}"><span style="font:600 13px/24px var(--font-mono);color:var(--primary);width:24px">0${i+1}</span><div><p style="font:var(--title-m)">${r[0]}</p><p style="font:var(--body-m);color:var(--on-surface-var);margin-top:4px">${r[1]}</p></div></div>`).join('')}
  </div></div>`};
 
 const single=(s,bg,b,t,o={})=>({w:800,h:1000,bg,html:()=>`<div class="phones" style="padding-top:56px">${ph(s(),.94,b,t,o)}</div>`});
 B.optScale=single(()=>S.altScale(),'#F1F1EF','Rejected','severity colours and a risk score');
-B.optPlain=single(()=>S.alert(),T2,'Chosen','one plain next step');
+B.optPlain=single(()=>S.alert(),T1,'Chosen','one plain next step');
 B.optSliders=single(()=>S.altSliders(),'#F1F1EF','Rejected','nine 0–10 sliders');
 B.optWords=single(()=>S.q1(1),T1,'Chosen','four answers in plain words');
 B.optFixed={w:800,h:1000,bg:'#F1F1EF',html:()=>`<div class="phones" style="padding-top:56px">${ph(`<div style="position:absolute;inset:0;background:radial-gradient(120% 70% at 30% 10%,#5d6762 0%,#3b423e 60%,#2a2f2c 100%)"></div><div style="position:relative;z-index:2;display:flex;flex-direction:column;height:100%;color:#fff">${sb('8:00',true)}<p style="text-align:center;font:500 19px/24px var(--font-body);margin-top:40px;opacity:.9">Friday 4 December</p><p style="text-align:center;font:600 96px/100px var(--font-body);letter-spacing:-.03em">8:00</p><div class="grow"></div><div class="col" style="gap:8px;padding:0 10px 120px">${['Time to log your symptoms!','Reminder: daily log due by 10:00','You haven’t logged today. Don’t lose your 6-day streak!'].map((t,i)=>`<div style="background:rgba(246,250,248,.78);border-radius:22px;padding:14px;color:#132019;display:flex;gap:12px"><div style="width:38px;height:38px;border-radius:9px;background:#8a9690;flex:none"></div><div class="grow"><div class="row between"><span style="font:600 15px/20px var(--font-body)">Symptom app</span><span style="font:var(--body-s);color:#4F5F56">${['8:00','9:30','11:00'][i]}</span></div><div style="font:400 15px/20px var(--font-body)">${t}</div></div></div>`).join('')}</div></div>`,.94,'Rejected','fixed 8:00, then nagging',{dark:true})}</div>`};
@@ -688,7 +727,7 @@ B.stNotif=single(()=>S.notif(),T1,'Notifications','asked with the exact messages
 B.stAppt=single(()=>S.appt(),T1,'Treatment day','no check-in, the visit instead');
 B.stAfter=single(()=>S.after(),T1,'After hours','who reads it, and who to call now',{dark:true});
 B.stResume=single(()=>S.resume(),T1,'Resume','stopped halfway, nothing lost');
-B.stUnwell=single(()=>S.unwell(),T2,'Very unwell','same pattern, “this morning”');
+B.stUnwell=single(()=>S.unwell(),T1,'Very unwell','same pattern, “this morning”');
 B.stLock=single(()=>S.lock(),T4,'Lock screen','the reminder and the read receipt',{dark:true});
 
 /* accessibility board */
@@ -708,24 +747,37 @@ B.a11y={w:1200,h:960,bg:T3,html:()=>`
  </div>`};
 
 /* detail crops */
+const tileD=(x,y,bg,inner,cap,capColor='var(--on-surface-var)')=>`<div style="position:absolute;${x}top:${y}px;width:520px;height:330px;border-radius:28px;background:${bg};overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(19,32,25,.04)">
+  <div class="grow" style="display:flex;flex-direction:column;justify-content:center;padding:0 24px">${inner}</div>
+  <div style="padding:0 28px 22px;font:500 13px/18px var(--font-mono);color:${capColor};letter-spacing:.01em">${cap}</div></div>`;
 B.details={w:1200,h:820,bg:T1,html:()=>`
- <div style="position:absolute;left:60px;top:60px;width:520px;height:330px;border-radius:28px;background:#fff;overflow:hidden">
-   <div style="zoom:1.3;padding:24px 20px">${ans('Tired, but managing','Slower than usual',true)}<div style="height:12px"></div>${ans('Not good','Struggling today')}</div>
-   <div style="position:absolute;left:24px;bottom:20px;font:var(--label-l);color:var(--on-surface-var)">76 pt rows, words over icons, selected state not by colour alone</div></div>
- <div style="position:absolute;right:60px;top:60px;width:520px;height:330px;border-radius:28px;background:#fff;overflow:hidden">
-   <div style="zoom:1.2;padding:24px 20px"><div class="row" style="gap:14px">${avatar('C','var(--primary)','#fff',48)}<div><div style="font:var(--title-m)">Claire read your check-in</div><div style="font:var(--body-m);color:var(--on-surface-var)">Today at 10:42 · Nurse, day unit</div></div></div>
-   <div style="margin-top:16px;background:var(--surface-dim);border-radius:4px 20px 20px 20px;padding:14px 16px;font:400 15px/22px var(--font-body)">Thanks, Mina. Being tired around day 7 is expected. Call us if your temperature reaches 38°C.</div></div>
-   <div style="position:absolute;left:24px;bottom:20px;font:var(--label-l);color:var(--on-surface-var)">A person, a time, a role. Only sent when a human opens it.</div></div>
- <div style="position:absolute;left:60px;top:430px;width:520px;height:330px;border-radius:28px;background:var(--secondary-container);overflow:hidden">
-   <div style="zoom:1.3;padding:22px 20px"><h3 class="serif" style="font-size:26px;line-height:32px;color:#2a120b">Please call the day unit now.</h3>
-   <div class="btn btn-filled" style="height:72px;flex-direction:column;gap:0;border-radius:36px;margin-top:16px"><span class="row" style="gap:10px;font:600 18px/24px var(--font-body)">${ic('phone',20,'#fff')}Call the day unit</span><span style="font:500 13px/18px var(--font-body);opacity:.92">${UNIT} · open until 18:00</span></div></div>
-   <div style="position:absolute;left:24px;bottom:20px;font:var(--label-l);color:var(--kin-coral-ink)">Coral container, green action: attention without alarm</div></div>
- <div style="position:absolute;right:60px;top:430px;width:520px;height:330px;border-radius:28px;background:#fff;overflow:hidden">
-   <div style="zoom:1.15;padding:24px 20px">
-   <div class="row" style="gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--surface-dim)"><span class="udot" style="margin-top:7px"></span><div class="grow"><div class="nm" style="font:600 15px/20px var(--font-body)">Mina Laurent</div><div style="font:var(--body-s);color:var(--on-surface-var)">Cycle 3 · day 8</div></div><div><div class="row" style="gap:6px;font:600 14px/20px var(--font-body)">${ic('thermo',16,'var(--kin-coral-ink-2)')}38.0°C or higher</div><div style="font:var(--body-s);color:var(--on-surface-var);margin-top:2px">Told: call the unit now<br>Tapped Call at 8:55</div></div></div>
-   <div class="row" style="gap:10px;align-items:flex-start;padding:12px;margin-top:8px"><span style="width:8px"></span><div class="grow"><div style="font:600 15px/20px var(--font-body)">Odile Marchand</div><div style="font:var(--body-s);color:var(--on-surface-var)">Cycle 3 · day 9</div></div><div style="font:var(--body-m)">No check-in since Tuesday</div></div></div>
-   <div style="position:absolute;left:24px;bottom:20px;font:var(--label-l);color:var(--on-surface-var)">The nurse sees the reason and what the patient was told</div></div>`};
+ ${tileD('left:60px;',60,'#fff',`<div style="zoom:1.25">${ans('Tired, but managing','Slower than usual',true)}<div style="height:12px"></div>${ans('Not good','Struggling today')}</div>`,'76 pt rows · selected = fill + tick + border')}
+ ${tileD('right:60px;',60,'#fff',`<div style="zoom:1.2"><div class="row" style="gap:14px"><div style="position:relative">${avatar('C','var(--primary)','#fff',48)}<div style="position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:var(--secondary);box-shadow:0 0 0 3px #fff;display:flex;align-items:center;justify-content:center">${ic('check',13,'var(--on-secondary)',2.75)}</div></div><div><div style="font:var(--title-m)">Claire read your check-in</div><div style="font:var(--body-m);color:var(--on-surface-var)">Today at 10:42 · Nurse, day unit</div></div></div>
+   <div style="margin-top:16px;background:var(--surface-container);border-radius:4px 20px 20px 20px;padding:14px 16px;font:400 15px/22px var(--font-body)">Thanks, Mina. Being tired around day 7 is expected. Call us if your temperature reaches 38°C.</div></div>`,'A person, a time, a role · only sent when a human opens it')}
+ ${tileD('left:60px;',430,'var(--secondary-container)',`<div style="zoom:1.25"><h3 class="serif" style="font-size:26px;line-height:32px;color:#2a120b">Please call the day unit now.</h3>
+   <div class="btn btn-filled" style="height:72px;flex-direction:column;gap:0;border-radius:36px;margin-top:16px"><span class="row" style="gap:10px;font:600 18px/24px var(--font-body)">${ic('phone',20,'#fff')}Call the day unit</span><span style="font:500 13px/18px var(--font-body);opacity:.92">${UNIT} · open until 18:00</span></div></div>`,'Coral container, green action · attention without alarm','var(--kin-coral-ink)')}
+ ${tileD('right:60px;',430,'#fff',`<div style="zoom:1.15">
+   <div class="row" style="gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--surface-dim);box-shadow:inset 3px 0 0 var(--secondary)"><span class="udot" style="margin-top:7px"></span><div class="grow"><div class="nm" style="font:600 15px/20px var(--font-body)">Mina Laurent</div><div style="font:400 13px/18px var(--font-body);color:var(--on-surface-var)">Cycle 3 · day 8</div></div><div><div class="row" style="gap:6px;font:600 14px/20px var(--font-body)">${ic('thermo',16,'var(--kin-coral-ink-2)')}38.0°C or higher</div><div style="font:400 13px/18px var(--font-body);color:var(--on-surface-var);margin-top:2px">Told: call the unit now<br>Tapped Call at 8:55</div></div></div>
+   <div class="row" style="gap:10px;align-items:flex-start;padding:12px;margin-top:8px"><span style="width:8px"></span><div class="grow"><div style="font:600 15px/20px var(--font-body)">Odile Marchand</div><div style="font:400 13px/18px var(--font-body);color:var(--on-surface-var)">Cycle 3 · day 9</div></div><div style="font:var(--body-m)">No check-in since Tuesday</div></div></div>`,'The nurse sees the reason and what the patient was told')}`};
 
+
+/* states as crops: only the part of the screen that changes, no device frame */
+const cut=(inner,y,h,z,{dark=false}={})=>{const bg=inner.includes('<!--dim-->')?'var(--surface-dim)':inner.includes('<!--deep-->')?'var(--kin-deep)':'';
+ return `<div style="width:${Math.round(390*z)}px;height:${Math.round(h*z)}px;border-radius:20px;overflow:hidden;position:relative;flex:none;box-shadow:0 0 0 1px rgba(19,32,25,.06),0 12px 32px rgba(19,32,25,.10)"><div style="zoom:${z};position:absolute;left:0;top:${-y}px"><div class="scr ${dark?'dark':''}" style="border-radius:0;${bg?'background:'+bg:''}">${inner}</div></div></div>`};
+const stItem=(n,lab,note,c)=>`<div class="row" style="gap:24px;align-items:flex-start">${c}<div style="width:200px;padding-top:4px"><div style="font:600 13px/20px var(--font-mono);color:var(--primary);letter-spacing:.02em">${n}</div><div style="font:600 18px/24px var(--font-body);color:var(--on-surface);margin-top:8px">${lab}</div><div style="font:400 15px/22px var(--font-body);color:var(--on-surface-var);margin-top:8px">${note}</div></div></div>`;
+const stBoard=(h,eyebrow,items)=>({w:1200,h,bg:T1,html:()=>`<div style="position:absolute;left:72px;top:56px;font:500 14px/20px var(--font-mono);color:var(--on-surface-var)">${eyebrow}</div><div style="position:absolute;left:72px;top:104px;right:56px;display:flex;justify-content:space-between;align-items:flex-start">${items.map(c=>`<div class="col" style="gap:56px">${(Array.isArray(c)?c:[c]).join('')}</div>`).join('')}</div>`});
+B.statesStart=stBoard(680,'States · getting started',[
+ stItem('01','First run','Says what Kin is, and that it never replaces a phone call.',cut(S.welcome(),172,568,.8)),
+ [stItem('02','Notifications','Asked with the two exact messages. Nothing else is ever sent.',cut(S.notif(),76,404,.8)),
+ stItem('03','Lock screen','Where most of Kin is seen: the reminder and the read receipt.',cut(S.lock(),546,190,.8,{dark:true}))]]);
+B.statesGaps=stBoard(1160,'States · when life gets in the way',[
+ [stItem('04','Missed days','No guilt. It offers a later time for weekends.',cut(S.missed(),100,560,.8)),
+ stItem('06','Offline','Saved on the phone. The fever line is never hidden behind the network.',cut(S.offline(),122,638,.8))],
+ [stItem('05','Stopped halfway','2 of 4 answers saved. Carry on, or send what’s there.',cut(S.resume(),108,402,.8)),
+ stItem('07','Treatment day','No check-in. The visit replaces it.',cut(S.appt(),112,532,.8))]]);
+B.statesUrgent=stBoard(688,'States · when it can’t wait',[
+ stItem('08','After hours','Who reads it and when, and the on-call line tonight.',cut(S.after(),112,650,.8,{dark:true})),
+ stItem('09','Very unwell','Same pattern as the fever alert. “This morning” instead of “now”.',cut(S.unwell(),56,540,.8))]);
 /* ---------------- render ---------------- */
 const id=(location.hash||'#hero').slice(1);
 const b=B[id];

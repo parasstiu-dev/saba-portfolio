@@ -39,7 +39,7 @@ const C = {
   docket: {
     field: ['Co-ownership arrears', '<span class="field-value is-mono">€6,941.20</span>', 'Handwritten note, page 87'],
     chips: [['Needs you', 1], ['To confirm', 0], ['Verified', 0]],
-    row: [ic('doc'), 'Deposit to bid', '€18,000 · calculated, p. 12', '<span class="badge badge-signal">' + ic('spark') + 'Check this</span>'],
+    row: [ic('doc'), 'Deposit to bid', '€18,000 · calculated, p. 12', '<span class="badge badge-signal">' + ic('error') + 'Check this</span>'],
     banner: ['Page 87 has two totals', 'One typed, one in pen.'],
     cta: 'Confirm 12 values',
   },
@@ -82,18 +82,19 @@ build.cover = () => {
       ${bannerHTML(b)}
       <button class="btn btn-filled btn-block">${C[b].cta}</button>
     </div>`).join('');
-  // guides at the shared component tops, measured from the Docket card
+  // guides at the shared component tops, measured from the Docket card; labels give the measured height
   const card = $('#cv-cards .cv-card'), fr = $('#cover').getBoundingClientRect();
-  const marks = [['.brandname', 'Display'], ['.field', 'Field'], ['.cv-chips', 'Chips'], ['.banner', 'Banner'], ['.btn', 'Button']];
+  const marks = [['.field-control', 'field'], ['.chip', 'chip'], ['.btn', 'button']];
   $('#cover-guides').innerHTML = marks.map(([s, l]) => {
-    const y = $(s, card).getBoundingClientRect().top - fr.top;
-    return `<div class="g" style="top:${y}px"></div>`;
+    const r = $(s, card).getBoundingClientRect(), y = r.top - fr.top;
+    return `<div class="g" style="top:${y}px"></div><div class="g g2" style="top:${r.bottom - fr.top}px"></div>
+      <div class="gl" style="top:${y + r.height / 2}px"><b>${Math.round(r.height)}</b>${l}</div>`;
   }).join('');
 };
 
 build.thumb = () => {
   const t = {
-    docket: ['Confirm 12 values', 'Needs you', '<span class="badge badge-signal">' + ic('spark') + 'Check this</span>'],
+    docket: ['Confirm 12 values', 'Needs you', '<span class="badge badge-signal">' + ic('error') + 'Check this</span>'],
     kin: ['Start check-in', 'Tiredness', '<span class="badge badge-primary">Read by Claire</span>'],
     ligne: ['Start Plan B', 'Plan B', '<span class="badge badge-warning">' + ic('alert') + '1 train in 3</span>'],
   };
@@ -159,8 +160,8 @@ build.colour = () => {
       ['--focus', '--surface', 'ui', 'Focus ring'],
     ]],
   ];
-  const sw = ['--primary', '--primary-container', '--secondary', '--secondary-container', '--surface-dim', '--surface-container', '--outline-strong', '--inverse-surface'];
-  let h = `<div class="ct-row ct-head"><span class="lab">Role pair</span>${BRANDS.map(b => `<div data-brand="${b}"><span class="nm">${NAME[b]}</span><div class="sw-row">${sw.map(r => `<i style="background:${tok(b, r)}"></i>`).join('')}</div></div>`).join('')}</div>`;
+  const sw = ['--primary', '--secondary', '--primary-container', '--inverse-surface'];
+  let h = `<div class="ct-row ct-head"><span class="lab">Role pair<small style="display:block;margin-top:6px;color:var(--muted)">Swatches: primary, secondary,<br>primary-container, inverse</small></span>${BRANDS.map(b => `<div data-brand="${b}"><span class="nm">${NAME[b]}</span><div class="sw-row">${sw.map(r => `<span class="swx"><i style="background:${tok(b, r)}"></i><b>${tok(b, r)}</b></span>`).join('')}</div></div>`).join('')}</div>`;
   for (const [title, pairs] of groups) {
     h += `<div class="ct-sec">${title}</div>`;
     h += pairs.map(([fg, bg, kind, use], i) => `<div class="ct-row" ${i === 0 ? 'style="border-top:0"' : ''}><span class="ct-use">${use}<small>${fg.slice(2)} on ${bg.slice(2)}</small></span>${BRANDS.map(b => {
@@ -186,8 +187,8 @@ build.fixes = () => {
   };
   const d = 'docket', k = 'kin';
   const c1 = card('Brand accents get an ink for words', 'Docket orange marks AI-read values, but as text on white it fails. Fills keep the orange; words use a darker ink role.',
-    spec(`<span data-brand="docket" style="font:600 16px/24px 'General Sans';color:${tok(d, '--secondary')}">${ic('spark', 'ens-icon-xs')} AI read this value</span>`, ratio(tok(d, '--secondary'), '#FFFFFF'), 'text', 'secondary on surface'),
-    spec(`<span data-brand="docket" style="font:600 16px/24px 'General Sans';color:${tok(d, '--secondary-ink')}">${ic('spark', 'ens-icon-xs')} AI read this value</span>`, ratio(tok(d, '--secondary-ink'), '#FFFFFF'), 'text', '+ secondary-ink'));
+    spec(`<span data-brand="docket" style="font:600 16px/24px 'General Sans';color:${tok(d, '--secondary')}">${ic('doc', 'ens-icon-xs')} AI read this value</span>`, ratio(tok(d, '--secondary'), '#FFFFFF'), 'text', 'secondary on surface'),
+    spec(`<span data-brand="docket" style="font:600 16px/24px 'General Sans';color:${tok(d, '--secondary-ink')}">${ic('doc', 'ens-icon-xs')} AI read this value</span>`, ratio(tok(d, '--secondary-ink'), '#FFFFFF'), 'text', '+ secondary-ink'));
   const c2 = card('Kin coral is decoration only', 'Coral warms illustrations and charts. It fails even the 3:1 rule for borders, so it never carries meaning alone.',
     spec(`<span style="display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:8px;box-shadow:inset 0 0 0 1.5px ${tok(k, '--secondary')};font:500 14px/20px 'General Sans';color:${tok(k, '--secondary')}">Tonight's reminder</span>`, ratio(tok(k, '--secondary'), '#FFFFFF'), 'text', 'secondary on surface'),
     spec(`<span class="badge" style="background:${tok(k, '--secondary-container')};color:${tok(k, '--on-secondary-container')};height:32px;padding:0 14px;font-size:14px">Tonight's reminder</span>`, ratio(tok(k, '--on-secondary-container'), tok(k, '--secondary-container')), 'text', '+ on-secondary-container'));
@@ -274,7 +275,7 @@ window.after.anatomy = () => {
   const fl = R($('#a-fl'), fr), fc = R($('#a-fc'), fr), fv = R($('#a-fv'), fr), fh = R($('#a-fh'), fr);
   vdim(o, fl.b, fc.t, fc.l - 22, 2, 'left'); vdim(o, fc.b, fh.t, fc.l - 22, 2, 'left');
   vdim(o, fc.t, fc.b, fc.r + 26);
-  hdim(o, fc.l, fv.l, fc.t + 14, 2, 'below');
+  hdim(o, fc.l, fv.l, fc.b - 14, 2, 'above');
   tag(o, 'r 12', fc.r - 10, fc.t - 16);
   pin(o, 1, fc.r + 84, (fl.t + fl.b) / 2); pin(o, 2, fc.r + 84, (fc.t + fc.b) / 2 ); pin(o, 3, fc.r + 84, (fh.t + fh.b) / 2);
   o.insertAdjacentHTML('beforeend', `<div class="rl-line" style="left:${fl.r + 12}px;top:${(fl.t + fl.b) / 2}px;width:${fc.r + 70 - fl.r - 12}px;height:1px;opacity:.5"></div><div class="rl-line" style="left:${fh.r + 12}px;top:${(fh.t + fh.b) / 2}px;width:${fc.r + 70 - fh.r - 12}px;height:1px;opacity:.5"></div>`);
@@ -294,9 +295,9 @@ build.states = () => {
     ['Tonal', st => btn('tonal', st), 'is-loading', 'Loading'],
     ['Outlined', st => btn('outlined', st), 'is-loading', 'Loading'],
     ['Text', st => btn('text', st), 'is-loading', 'Loading'],
-    ['Field', st => st === 'is-pressed' ? '<span class="na">same as focus</span>' : `<div class="field ${st.replace('is-loading', '')}"><div class="field-control">${st === 'is-hover' || st === 'is-focus' || st === 'is-error' ? '<span class="field-value is-mono">RG 26/00412</span>' : st === 'is-disabled' ? '<span class="field-value is-mono">RG 26/00412</span>' : '<span class="field-value field-placeholder">Case number</span>'}</div></div>`, 'is-error', 'Error'],
+    ['Field', st => st === 'is-pressed' ? '<span class="na">same as focus</span>' : `<div class="field ${st.replace('is-loading', '')}"><div class="field-control">${st === 'is-hover' || st === 'is-focus' || st === 'is-error' ? '<span class="field-value is-mono">26/00412</span>' : st === 'is-disabled' ? '<span class="field-value is-mono">26/00412</span>' : '<span class="field-value field-placeholder">Case number</span>'}</div></div>`, 'is-error', 'Error'],
     ['Chip', st => `<span class="chip ${st}">${st === 'is-selected' ? ic('check') : ''}Needs you</span>`, 'is-selected', 'Selected'],
-    ['List row', st => `<div class="list-row ${st}"><span class="list-lead">${ic('doc', 'ens-icon-sm')}</span><span class="list-body"><span class="list-title" style="font:var(--body-m)">Sale terms</span></span></div>`, 'is-selected', 'Selected'],
+    ['List row', st => `<div class="list-row ${st}"><span class="list-lead">${ic('doc', 'ens-icon-sm')}</span><span class="list-body"><span class="list-title" style="font:var(--body-m)">Lot 3</span></span></div>`, 'is-selected', 'Selected'],
   ];
   const states = ['', 'is-hover', 'is-focus', 'is-pressed', 'is-disabled'];
   let h = `<div></div>${cols.map((c, i) => `<div class="ch">${c}</div>`).join('')}`;
@@ -316,7 +317,7 @@ build.swap = () => {
     ligne: { banner: ['RER B: 1 train in 3', 'Strike until 20:00. Metro 12 and Metro 1 run normally.'], toast: ['Plan B started', 'Undo'], btn: ['Start Plan B', 'Compare'], chips: ['Plan B', 'Usual'], field: ['From', 'Front Populare', 'No station with that name. Pick one from the list.'], tabs: ['Today', 'Lines', 'Routines'] },
   };
   $('#swp').innerHTML = BRANDS.map(b => { const s = S[b]; return `
-    <div class="swc" data-brand="${b}">
+    <div class="swx" data-brand="${b}">
       <div class="nm">${NAME[b]}</div>
       <div class="banner banner-warning">${ic('alert')}<div class="banner-body"><p class="banner-title">${s.banner[0]}</p><p class="banner-text">${s.banner[1]}</p></div></div>
       <div class="toast"><span class="toast-text">${s.toast[0]}</span><button class="toast-action">${s.toast[1]}</button></div>
@@ -340,7 +341,7 @@ build.a11y = () => {
     </div></div>
   <div class="tile"><div><h3 class="h3">Never colour alone</h3><p class="p">Every status has a word, and usually an icon. Selected chips get a check. Errors get an icon and a sentence.</p></div>
     <div class="demo" data-brand="docket" style="gap:10px">
-      <span class="badge badge-signal">${ic('spark')}Check this</span><span class="badge badge-success">${ic('check')}Verified</span><span class="badge badge-warning">${ic('alert')}2 sources</span><span class="badge badge-error">${ic('error')}Not found</span>
+      <span class="badge badge-signal">${ic('error')}Check this</span><span class="badge badge-success">${ic('check')}Verified</span><span class="badge badge-warning">${ic('alert')}2 sources</span><span class="badge badge-error">${ic('error')}Not found</span>
       <span class="chip is-selected">${ic('check')}Needs you</span>
     </div></div>
   <div class="tile"><div><h3 class="h3">Text can grow, motion can stop</h3><p class="p">Rows use min-height, never a fixed height, so 200% text wraps instead of clipping. Animations respect the system setting.</p></div>
@@ -354,17 +355,17 @@ build['pattern-docket'] = () => {
   const rows = [['Starting bid', '€180,000', '12', 'ok'], ['Deposit to bid', '€18,000, calculated', '12', 'check'], ['Hearing', '21 Jan 2027', '2', 'ok'], ['Hearing time', '13:30, handwritten', '2', 'check'], ['Occupancy', 'Vacant or occupied', 'PV 4', 'check'], ['Co-ownership arrears', '€6,412.38', '87', 'check', 1]];
   $('#pd-spec').innerHTML = `<div class="win" data-brand="docket" style="position:relative"><div class="win-bar"><i></i><i></i><i></i><span class="url">docket.concept/dossiers/saint-denis-gabriel-peri-14/review</span></div>
     <div style="padding:20px 24px 24px;display:grid;gap:16px">
-      <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font:var(--label-m);color:var(--on-surface-var)">Lot 3 · 14 rue Gabriel Péri, Saint-Denis · TJ Bobigny</div><div style="font:var(--headline-s);margin-top:2px">Facts</div></div><span class="badge badge-signal" data-pin="3">${ic('spark')}12 need you</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font:var(--label-m);color:var(--on-surface-var)">Lot 3 · 14 rue Gabriel Péri, Saint-Denis · TJ Bobigny</div><div style="font:var(--headline-s);margin-top:2px">Facts</div></div><span class="badge badge-signal" data-pin="1">${ic('error')}12 need you</span></div>
       <table class="table table-compact" style="border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--outline-var)"><thead><tr><th>Fact</th><th>Value</th><th class="num">Page</th><th>Status</th></tr></thead><tbody>
-      ${rows.map(r => `<tr class="${r[4] ? 'is-selected' : ''}"><td style="font-weight:500">${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td><td>${r[3] === 'ok' ? `<span class="badge badge-success">${ic('check')}Verified</span>` : `<span class="badge badge-signal" ${r[4] ? 'data-pin="1"' : ''}>${ic('spark')}Check this</span>`}</td></tr>`).join('')}
+      ${rows.map(r => `<tr class="${r[4] ? 'is-selected' : ''}"><td style="font-weight:500">${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td><td>${r[3] === 'ok' ? `<span class="badge badge-success">${ic('check')}Verified</span>` : `<span class="badge badge-signal">${ic('error')}Check this</span>`}</td></tr>`).join('')}
       </tbody></table>
       <div class="card" style="display:grid;gap:14px;padding:20px;box-shadow:inset 0 0 0 1px var(--outline-var), inset 4px 0 0 var(--secondary)">
         <div style="display:flex;justify-content:space-between;align-items:center"><span style="font:var(--title-m)">Co-ownership arrears</span><a class="btn btn-text btn-compact" style="min-height:32px">${ic('link', 'ens-icon-sm')}Open page 87</a></div>
         <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:16px">
-          <div><div class="lab" style="margin-bottom:6px">AI read</div><div style="font:var(--body-l)">€6,412.38, the typed total</div><div style="font:var(--body-m);color:var(--secondary-ink);margin-top:6px;font-weight:600">Check this: handwritten note beside the amount</div></div>
+          <div><div class="lab" style="margin-bottom:6px">AI read</div><div style="font:var(--body-l)">€6,412.38, the typed total</div><div style="font:var(--body-m);color:var(--secondary-ink);margin-top:6px;font-weight:600;display:inline-block" data-pin="3">Check this: handwritten note</div></div>
           <div data-pin="2" data-side="l"><div class="lab" style="margin-bottom:6px">Letter from the managing agent, page 87</div><div style="font:italic 400 14px/21px var(--font-body);color:var(--on-surface-var);padding-left:12px;box-shadow:inset 2px 0 0 var(--outline)">« Total dû : 6 412,38 € »<br>In pen, beside it: « 6 941,20 € au 18/10 »</div></div>
         </div>
-        <div style="display:flex;gap:8px"><button class="btn btn-filled btn-compact">${ic('check', 'ens-icon-sm')}Accept</button><button class="btn btn-outlined btn-compact" data-pin="4">${ic('edit', 'ens-icon-sm')}Edit</button></div>
+        <div style="display:flex;gap:8px"><button class="btn btn-filled btn-compact">${ic('check', 'ens-icon-sm')}Accept<span class="kb kb-on">↵</span></button><button class="btn btn-outlined btn-compact" data-pin="4">${ic('edit', 'ens-icon-sm')}Edit<span class="kb">E</span></button></div>
       </div></div></div>`;
   $('#pd-notes').innerHTML = pinsHTML([
     ['Orange means one thing', 'A person is needed. Once someone accepts or edits the fact, the orange goes.'],
@@ -506,4 +507,6 @@ Promise.all(FONTS.map(f => document.fonts.load(f))).then(() => document.fonts.re
   f.style.height = (hh ? +hh : innerHeight) + 'px';
   if (build[id]) build[id]();
   if (window.after && window.after[id]) requestAnimationFrame(() => window.after[id]());
+  /* measure mode (#id@h@m): write the content bottom into the DOM, for trimming frame heights */
+  if (location.hash.endsWith('@m')) setTimeout(() => { const fr = f.getBoundingClientRect(); let b = 0; [...f.children].forEach(c => { if (c.classList.contains('rl')) return; b = Math.max(b, c.getBoundingClientRect().bottom - fr.top); }); document.body.setAttribute('data-content-bottom', Math.round(b)); }, 300);
 });

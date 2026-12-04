@@ -286,12 +286,12 @@
             },
             {
               "src": "img/t-lock-live.jpg",
-              "alt": "Lock Screen at 07:55 with a Live Activity showing Metro 12 at Front Populaire, 3 min walk, arrival 08:52–08:59.",
+              "alt": "Lock Screen at 07:55 with a Live Activity showing Metro 12 at Front Populaire, 8 min walk, arrival 08:52–08:59.",
               "caption": "Live Activity: next step and minutes left."
             },
             {
               "src": "img/t-home-widgets.jpg",
-              "alt": "Home screen with a black strike widget saying leave for work at 07:53, a white widget saying Gym on time, and the Dynamic Island showing Metro 12 and 3 min.",
+              "alt": "Home screen with a black strike widget saying leave for work at 07:53, a white widget saying Gym on time, and the Dynamic Island showing Metro 12 and 8 min.",
               "caption": "Widgets: loud for the routine that changed, quiet for the one that didn't."
             }
           ]
@@ -426,40 +426,18 @@
           ]
         },
         {
-          "type": "gallery",
-          "cols": 3,
-          "items": [
-            {
-              "src": "img/t-tomorrow.jpg",
-              "alt": "Evening-before screen: strike tomorrow, RER B 1 train in 3, with each routine and what changes.",
-              "caption": "Strike tomorrow: what changes, routine by routine, including \"not sure yet\"."
-            },
-            {
-              "src": "img/t-estimate.jpg",
-              "alt": "RER A stopped, trains back around 18:30, an estimate with a range from 18:15 to 19:00 and the history of the estimate.",
-              "caption": "Estimate: range, cause, history, and a way out that doesn't depend on it."
-            },
-            {
-              "src": "img/t-offline.jpg",
-              "alt": "Offline screen: no signal, plan saved at 08:14, you should be around Saint-Lazare, get off at Concorde.",
-              "caption": "No signal: position estimated from the timetable, and labelled as such."
-            },
-            {
-              "src": "img/t-journey.jpg",
-              "alt": "In-journey screen: walk to Front Populaire, 3 min left in light rain, next Metro 12 every 3 min, get off at Concorde.",
-              "caption": "On the way: one step at a time, with a tip for where to board for the change."
-            },
-            {
-              "src": "img/t-last-train.jpg",
-              "alt": "Last train home at 00:41 from Châtelet–Les Halles, leave Nation by 00:24, and a night bus fallback.",
-              "caption": "Last train: a deadline to leave by, an alert, and a fallback."
-            },
-            {
-              "src": "img/t-today-normal.jpg",
-              "alt": "Normal day screen: On time, leave at 08:05 as usual.",
-              "caption": "Normal day: the app almost disappears."
-            }
-          ]
+          "type": "image",
+          "src": "img/states-plan.jpg",
+          "alt": "Cropped screen parts: strike tomorrow with each routine and what changes, a normal day that just says on time, and the last train home at 00:41 with a leave-by time.",
+          "caption": "Planning the day: strike tomorrow, a normal day, and the last train home.",
+          "width": "full"
+        },
+        {
+          "type": "image",
+          "src": "img/states-way.jpg",
+          "alt": "Cropped screen parts: an estimate shown as a range from 18:15 to 19:00 with its history, the next walking step to Front Populaire, and the no-signal screen placing you around Saint-Lazare.",
+          "caption": "On the way: an estimate as a range, one step at a time, and no signal, labelled as an estimate from the timetable.",
+          "width": "full"
         },
         {
           "type": "text",

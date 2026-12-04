@@ -445,55 +445,25 @@
           ]
         },
         {
-          "type": "gallery",
-          "cols": 3,
-          "items": [
-            {
-              "src": "img/stWelcome.jpg",
-              "alt": "Welcome screen: One minute a day, read by your care team.",
-              "caption": "First run: what Kin is, and that it doesn't replace a call."
-            },
-            {
-              "src": "img/stNotif.jpg",
-              "alt": "Notification permission screen showing the two exact messages Kin will send.",
-              "caption": "Permission asked with the exact two messages, and a real 'not now'."
-            },
-            {
-              "src": "img/stResume.jpg",
-              "alt": "Home screen: You answered 2 of 4. Your answers are saved.",
-              "caption": "Stopped halfway: carry on, or send what's there."
-            },
-            {
-              "src": "img/stMissed.jpg",
-              "alt": "Home screen after a weekend with no check-ins, saying that's okay.",
-              "caption": "Missed days: no guilt, and an offer of a later weekend time."
-            },
-            {
-              "src": "img/stOffline.jpg",
-              "alt": "Offline screen: Saved on your phone, with the day unit number still shown.",
-              "caption": "Offline: saved on the phone, and the fever line never hidden behind the network."
-            },
-            {
-              "src": "img/stUnwell.jpg",
-              "alt": "Alert screen for a 'very unwell' answer: Please call the day unit this morning.",
-              "caption": "A second threshold, same pattern, a different urgency word."
-            },
-            {
-              "src": "img/stAppt.jpg",
-              "alt": "Treatment day screen: See you at the unit today, no check-in needed.",
-              "caption": "Treatment day: no check-in, the visit instead."
-            },
-            {
-              "src": "img/stAfter.jpg",
-              "alt": "Dark after-hours screen: The day unit is closed until 8:30, with the on-call oncology number.",
-              "caption": "After hours: who reads it and when, and the on-call line tonight. The phone numbers use ranges France keeps for fiction."
-            },
-            {
-              "src": "img/stLock.jpg",
-              "alt": "Lock screen with the read receipt and the morning reminder.",
-              "caption": "The lock screen, where most of Kin is actually seen."
-            }
-          ]
+          "type": "image",
+          "src": "img/statesStart.jpg",
+          "alt": "Cropped screen parts: the first-run promise, the notification request with its two exact messages, and the two Lock Screen notifications.",
+          "caption": "Getting started: what Kin is, the only two messages it sends, and the Lock Screen where most of it is seen.",
+          "width": "full"
+        },
+        {
+          "type": "image",
+          "src": "img/statesGaps.jpg",
+          "alt": "Cropped screen parts: a weekend with no check-ins, a check-in stopped at 2 of 4, the offline screen with the day unit number, and a treatment day with no check-in.",
+          "caption": "When life gets in the way: missed days, a half-finished check-in, no signal, and treatment day.",
+          "width": "full"
+        },
+        {
+          "type": "image",
+          "src": "img/statesUrgent.jpg",
+          "alt": "Cropped screen parts: the dark after-hours screen with the on-call line, and the coral 'very unwell' screen asking her to call this morning.",
+          "caption": "When it can’t wait: after hours, and a “very unwell” answer. The phone numbers use ranges France keeps for fiction.",
+          "width": "full"
         }
       ]
     },

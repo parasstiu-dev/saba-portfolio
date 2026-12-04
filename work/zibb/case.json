@@ -1,110 +1,316 @@
 {
   "slug": "zibb",
   "title": "zibb",
-  "tagline": "An Iranian jewellery atelier in Paris, and a ring that has to fit the first time.",
-  "kind": "Self-initiated concept",
-  "year": "2026",
+  "tagline": "An Iranian jewellery brand, and a ring that has to fit the first time.",
+  "kind": "Client project · Iran",
   "role": "Product design, UX writing, art direction",
   "platform": "Responsive web (desktop and mobile)",
-  "tools": ["HTML/CSS", "Headless Chrome renders"],
+  "tools": [
+    "HTML/CSS",
+    "Headless Chrome renders"
+  ],
   "accent": "#1B2F8F",
   "tint": "#EEF0F6",
   "cover": "cover.jpg",
   "thumb": "thumb.jpg",
-  "summary": "zibb («زیب», ornament) is an imagined atelier in Le Marais that makes jewellery to order and numbers every piece. I took two visual directions to a full product page, chose one, and designed the parts that decide whether a ring sale works online: choosing a size, engraving, delivery dates, and what happens when something can't be done.",
+  "summary": "zibb («زیب», ornament) is an Iranian jewellery brand that makes pieces to order and numbers every one. I took two visual directions to a full product page, chose one, and designed the parts that decide whether a ring sale works online: choosing a size, engraving, delivery dates, and what happens when something can't be done.",
+  "origin": "Designed for zibb, an Iranian jewellery brand. The screens shown here are my design for its online shop, where a ring is made to order.",
+  "tldr": [
+    {
+      "label": "Problem",
+      "text": "A ring in the wrong size comes back. An engraved ring can't come back at all. Most shop pages leave both risks to the customer."
+    },
+    {
+      "label": "What I made",
+      "text": "Two visual directions taken to a full product page, then one carried through on desktop and mobile: ring size, engraving with a live preview, delivery dates, bag, checkout and the states."
+    },
+    {
+      "label": "Hardest call",
+      "text": "Choosing the museum-label direction over the glossy boutique. It is the only one that looks like zibb and nobody else, and it might read as a parts catalogue."
+    },
+    {
+      "label": "Limits",
+      "text": "Shown without the client's analytics or sales data. Outcomes are not public."
+    }
+  ],
   "facts": [
-    {"label": "Challenge", "value": "A ring in the wrong size comes back. An engraved ring can't come back at all. Most shop pages leave both problems to the customer."},
-    {"label": "Made", "value": "6 desktop screens, 5 mobile screens, 4 states, a second direction (home, product, mobile product)"},
-    {"label": "Directions", "value": "A, the cabinet: numbered objects on lapis. B, the boutique: dark and glossy"},
-    {"label": "Status", "value": "Concept. Not built, not tested with customers"}
+    {
+      "label": "Challenge",
+      "value": "A ring in the wrong size comes back. An engraved ring can't come back at all. Most shop pages leave both problems to the customer."
+    },
+    {
+      "label": "Made",
+      "value": "6 desktop screens, 5 mobile screens, 4 states, a second direction (home, product, mobile product)"
+    },
+    {
+      "label": "Directions",
+      "value": "A, the cabinet: numbered objects on lapis. B, the boutique: dark and glossy"
+    },
+    {
+      "label": "Status",
+      "value": "Shown without the client's analytics. Outcomes are not public."
+    }
   ],
   "chapters": [
     {
       "id": "first-page",
       "nav": "16 to 34",
       "blocks": [
-        {"type": "text", "heading": "My first product page offered six numbers: 16, 18, 22, 26, 30, 34",
-         "body": ["No label and no unit. They were hoop diameters in millimetres, but nothing on the page said so. Below them sat one button, Add to bag, and nothing about when the piece would arrive or whether it could be changed.", "It looked good. It also skipped the two questions people actually have before they spend €1,000 on a ring: will it fit, and what if it doesn't?"]},
-        {"type": "compare", "heading": "Same object number, before and after", "before": {"src": "img/c-before.jpg", "caption": "First pass: sizes without a unit, teal captions at 2.5:1 on white, no delivery information."}, "after": {"src": "img/c-after.jpg", "caption": "Now: French ring sizes with a plain explanation, a free sizer, engraving with a preview, and a date."}}
+        {
+          "type": "text",
+          "heading": "My first product page offered six numbers: 16, 18, 22, 26, 30, 34",
+          "body": [
+            "No label and no unit. They were hoop diameters in millimetres, but nothing on the page said so. Below them sat one button, Add to bag, and nothing about when the piece would arrive or whether it could be changed.",
+            "It looked good. It also skipped the two questions people actually have before they pay for a ring: will it fit, and what if it doesn't?"
+          ]
+        },
+        {
+          "type": "compare",
+          "heading": "Same object number, before and after",
+          "before": {
+            "src": "img/c-before.jpg",
+            "caption": "First pass: sizes without a unit, teal captions at 2.5:1 on white, no delivery information."
+          },
+          "after": {
+            "src": "img/c-after.jpg",
+            "caption": "Now: French ring sizes with a plain explanation, a free sizer, engraving with a preview, and a date."
+          }
+        },
+        {
+          "type": "text",
+          "heading": "What Mejuri, Monica Vinader and Catbird already solved",
+          "body": [
+            "All three treat ring size as something they help with: size guides with a chart, and ring sizers you can get before you buy. Engraving fields come with a character limit you can see. I took both ideas and pushed them one step: the sizer is offered right under the sizes, and the engraving shows a preview of the inside of the band while you type.",
+            "From museum labels I borrowed the format of the object number and the scale bar. A photo of a ring on a white table tells you nothing about size. A 2 cm ruler under it does."
+          ]
+        }
       ]
     },
     {
       "id": "two-directions",
       "nav": "A or B",
       "blocks": [
-        {"type": "text", "heading": "Two looks for the same atelier, tested on the same ring",
-         "body": ["I started with two directions and kept both alive longer than I meant to. To compare them fairly I rebuilt B's product page with exactly the same content as A: same ring, same sizes, same engraving, same date. Then the only difference left was the idea behind each one."]},
-        {"type": "options", "heading": "Which direction carries the product", "items": [
-          {"title": "A. The cabinet", "body": "Every piece has an object number, a scale ruler and a weight, like a museum label. Lapis blue, condensed type, a strict grid. The numbering is not decoration: it says each piece is made, counted and finite, which is exactly why sizing and sold-out states matter.", "verdict": "chosen", "src": "img/o-a.jpg"},
-          {"title": "B. The boutique", "body": "Black, emerald, a serif and big photos. It sells well and it looks like a lot of jewellery sites. Once the content was the same, nothing on the page was ownable apart from the Persian name.", "verdict": "rejected", "src": "img/o-b.jpg"}
-        ]},
-        {"type": "compare", "heading": "The same product page in both directions", "before": {"src": "img/c-b.jpg", "caption": "B: everything works, and the photo does most of the talking."}, "after": {"src": "img/c-a.jpg", "caption": "A: the number, the ruler and the grid make the details feel like part of the object."}}
-      ]
-    },
-    {
-      "id": "looked-at",
-      "nav": "Borrowed",
-      "blocks": [
-        {"type": "text", "heading": "What Mejuri, Monica Vinader and Catbird already solved",
-         "body": ["All three treat ring size as a service, not a field: size guides with a chart, and ring sizers you can get before you buy. Engraving fields come with a character limit you can see. I took both ideas and pushed them one step: the sizer is offered right under the sizes, and the engraving shows a preview of the inside of the band while you type.", "From museum labels I borrowed the format of the object number and the scale bar. A photo of a ring on a white table tells you nothing about size. A 2 cm ruler under it does."]}
+        {
+          "type": "text",
+          "heading": "Two looks for the same atelier, tested on the same ring",
+          "body": [
+            "I started with two directions and kept both alive longer than I meant to. To compare them fairly I rebuilt B's product page with exactly the same content as A: same ring, same sizes, same engraving, same date. Then the only difference left was the idea behind each one."
+          ]
+        },
+        {
+          "type": "options",
+          "heading": "Which direction carries the product",
+          "items": [
+            {
+              "title": "A. The cabinet",
+              "body": "Every piece has an object number, a scale ruler and a weight, like a museum label. Lapis blue, condensed type, a strict grid. The numbering says each piece is made, counted and finite, which is exactly why sizing and sold-out states matter.",
+              "verdict": "chosen",
+              "src": "img/o-a.jpg"
+            },
+            {
+              "title": "B. The boutique",
+              "body": "Black, emerald, a serif and big photos. It sells well and it looks like a lot of jewellery sites. Once the content was the same, nothing on the page was ownable apart from the Persian name.",
+              "verdict": "rejected",
+              "src": "img/o-b.jpg"
+            }
+          ]
+        },
+        {
+          "type": "compare",
+          "heading": "The same product page in both directions",
+          "before": {
+            "src": "img/c-b.jpg",
+            "caption": "B: everything works, and the photo does most of the talking."
+          },
+          "after": {
+            "src": "img/c-a.jpg",
+            "caption": "A: the number, the ruler and the grid make the details feel like part of the object."
+          }
+        }
       ]
     },
     {
       "id": "product",
       "nav": "The ring",
       "blocks": [
-        {"type": "image", "src": "img/b-pdp.jpg", "alt": "Desktop product page for object 011, Pavé stack, with a scale ruler under the photo, French ring sizes 48 to 60 with 52 selected, an engraving field reading L & S 2027 with a gold band preview, and a delivery date of Friday 8 January.", "caption": "Size, engraving and a date, in the order people decide them. The price on the button includes the engraving.", "width": "wide"},
-        {"type": "steps", "heading": "Reading the page top to bottom", "items": [
-          {"title": "Object 011", "body": "Number, Persian name (سنگ‌فرش, cobblestones), English name, price. The Persian is real text in Dibaj, set right to left, not an image."},
-          {"title": "Ring size (French)", "body": "French sizes, because a French size is the inside circumference in millimetres. The line under them says it: \"Size 52 = 52 mm around the inside.\" Size 60 shows \"+1 wk\" instead of being disabled."},
-          {"title": "Engraving", "body": "Optional, +€40, 12 characters, with a counter. The gold band under the field is a flat preview of the inside of the ring."},
-          {"title": "When it arrives", "body": "\"Made for you in about 3 weeks. Arrives by Fri 8 January.\" A date, not a range of business days."}
-        ]},
-        {"type": "image", "src": "img/b-flow.jpg", "alt": "Five phone screens: the lapis home page, the product page with sizes, the engraving sheet with a gold preview, the bag with the gift option, and a dark order confirmation with a four-step timeline.", "caption": "Mobile, from the cabinet to the bench. The engraving lives in a sheet so the size row stays in view.", "width": "full"},
-        {"type": "gallery", "cols": 3, "items": [
-          {"src": "img/g-size.jpg", "alt": "Size guide side sheet with a table of French sizes, inside diameter in millimetres and US sizes, and three ways to find a size.", "caption": "Three ways to find a size, the table first"},
-          {"src": "img/g-bag.jpg", "alt": "Bag with the ring, its size and engraving, a gift option and a summary totalling €3,440.", "caption": "Bag: the return rule is said before checkout"},
-          {"src": "img/g-checkout.jpg", "alt": "Checkout delivery step with insured courier or atelier pickup, an address form and a four-step timeline to Friday 8 January.", "caption": "Checkout: what happens on which day"}
-        ]},
-        {"type": "image", "src": "img/b-home.jpg", "alt": "Full desktop home page of zibb: a large Persian word zib on lapis, a framed photo of hoops labelled object 001, a row of four promises, three numbered objects and an atelier band.", "caption": "Home. The four promises (size, engraving, delivery, time) sit right under the hero, before any product. Photos: Unsplash.", "width": "wide"}
+        {
+          "type": "image",
+          "src": "img/b-pdp.jpg",
+          "alt": "Desktop product page for object 011, Pavé stack, with a scale ruler under the photo, French ring sizes 48 to 60 with 52 selected, an engraving field reading L & S 2027 with a gold band preview, and a delivery date of Friday 8 January.",
+          "caption": "Size, engraving and a date, in the order people decide them. The price on the button includes the engraving.",
+          "width": "wide"
+        },
+        {
+          "type": "steps",
+          "heading": "Reading the page top to bottom",
+          "items": [
+            {
+              "title": "Object 011",
+              "body": "Number, Persian name (سنگ‌فرش, cobblestones), English name, price. The Persian is live text in Dibaj, set right to left."
+            },
+            {
+              "title": "Ring size (French)",
+              "body": "French sizes, because a French size is the inside circumference in millimetres. The line under them says it: \"Size 52 = 52 mm around the inside.\" Size 60 shows \"+1 wk\" instead of being disabled."
+            },
+            {
+              "title": "Engraving",
+              "body": "Optional, +€40, 12 characters, with a counter. The gold band under the field is a flat preview of the inside of the ring."
+            },
+            {
+              "title": "When it arrives",
+              "body": "\"Made for you in about 3 weeks. Arrives by Fri 8 January.\" A date people can plan around."
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/b-flow.jpg",
+          "alt": "Five phone screens: the lapis home page, the product page with sizes, the engraving sheet with a gold preview, the bag with the gift option, and a dark order confirmation with a four-step timeline.",
+          "caption": "Mobile, from the cabinet to the bench. The engraving lives in a sheet so the size row stays in view.",
+          "width": "full"
+        },
+        {
+          "type": "gallery",
+          "cols": 3,
+          "items": [
+            {
+              "src": "img/g-size.jpg",
+              "alt": "Size guide side sheet with a table of French sizes, inside diameter in millimetres and US sizes, and three ways to find a size.",
+              "caption": "Three ways to find a size, the table first"
+            },
+            {
+              "src": "img/g-bag.jpg",
+              "alt": "Bag with the ring, its size and engraving, a gift option and a summary totalling €3,440.",
+              "caption": "Bag: the return rule is said before checkout"
+            },
+            {
+              "src": "img/g-checkout.jpg",
+              "alt": "Checkout delivery step with insured courier or atelier pickup, an address form and a four-step timeline to Friday 8 January.",
+              "caption": "Checkout: what happens on which day"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/b-home.jpg",
+          "alt": "Full desktop home page of zibb: a large Persian word zib on lapis, a framed photo of hoops labelled object 001, a row of four promises, three numbered objects and an atelier band.",
+          "caption": "Home. The four promises (size, engraving, delivery, time) sit right under the hero, before any product. Photos: Unsplash.",
+          "width": "wide"
+        }
       ]
     },
     {
       "id": "words",
       "nav": "Words",
       "blocks": [
-        {"type": "text", "heading": "\"Engraved pieces can't be returned\" has to appear before the payment, not after",
-         "body": ["The first bag I designed, in direction B, said nothing about returns. A rule like that usually lives in the terms. That is the kind of honesty that arrives too late to help.", "Now the rule appears three times, each time where a decision is made: in the engraving sheet, in the bag, and as a positive in the delivery line (free resizing for 60 days). Same rule, said once per moment."]},
-        {"type": "copy", "heading": "The usual line, and the one I wrote", "items": [
-          {"context": "Size selector label", "before": "Select size", "after": "Ring size (French). Size 52 = 52 mm around the inside.", "why": "Names the system and explains it in one line, so nobody has to open a chart to understand a number."},
-          {"context": "Customer doesn't know their size", "before": "Size guide", "after": "Not sure? We post a free sizer first.", "why": "Answers the doubt where it appears, and offers the action, not a document."},
-          {"context": "Size guide, between sizes", "before": "If in doubt, size up.", "after": "Between two sizes? Take the larger one: a wide band fits tighter.", "why": "Gives the reason, so the advice feels earned."},
-          {"context": "Delivery estimate", "before": "Ships in 15–20 business days", "after": "Made for you in about 3 weeks. Arrives by Fri 8 January.", "why": "People plan around dates, not business days. \"Made for you\" also explains why it takes three weeks."},
-          {"context": "Engraving limit", "before": "Max. 12 characters", "after": "Initials, a date, a word. Only you see it. (10 / 12)", "why": "Suggests what fits, and the live counter does the warning."},
-          {"context": "Character that can't be engraved", "before": "Invalid character", "after": "We can't engrave ∞ by hand. Try &, or a full stop: LÉA & SAM.", "why": "Names the character, says why, and rewrites their text for them."},
-          {"context": "Return rule in the bag", "before": "Personalised items are non-refundable.", "after": "Engraved pieces can't be returned, because they're yours alone. They can always be resized, free, within 60 days.", "why": "The same rule, with the reason and the way out in the same breath."}
-        ]}
+        {
+          "type": "text",
+          "heading": "Where the return rule appears",
+          "body": [
+            "The first bag I designed, in direction B, said nothing about returns. A rule like \"engraved pieces can't be returned\" usually lives in the terms. That is the kind of honesty that arrives too late to help.",
+            "Now the rule appears three times, each time where a decision is made: in the engraving sheet, in the bag, and as a positive in the delivery line (free resizing for 60 days). Same rule, said once per moment."
+          ]
+        },
+        {
+          "type": "copy",
+          "heading": "The usual line, and the one I wrote",
+          "items": [
+            {
+              "context": "Size selector label",
+              "before": "Select size",
+              "after": "Ring size (French). Size 52 = 52 mm around the inside.",
+              "why": "Names the system and explains it in one line, so nobody has to open a chart to understand a number."
+            },
+            {
+              "context": "Customer doesn't know their size",
+              "before": "Size guide",
+              "after": "Not sure? We post a free sizer first.",
+              "why": "Answers the doubt where it appears, and offers something to do about it."
+            },
+            {
+              "context": "Size guide, between sizes",
+              "before": "If in doubt, size up.",
+              "after": "Between two sizes? Take the larger one: a wide band fits tighter.",
+              "why": "Gives the reason, so the advice feels earned."
+            },
+            {
+              "context": "Delivery estimate",
+              "before": "Ships in 15–20 business days",
+              "after": "Made for you in about 3 weeks. Arrives by Fri 8 January.",
+              "why": "People plan around dates, not business days. \"Made for you\" also explains why it takes three weeks."
+            },
+            {
+              "context": "Engraving limit",
+              "before": "Max. 12 characters",
+              "after": "Initials, a date, a word. Only you see it. (10 / 12)",
+              "why": "Suggests what fits, and the live counter does the warning."
+            },
+            {
+              "context": "Character that can't be engraved",
+              "before": "Invalid character",
+              "after": "We can't engrave ∞ by hand. Try &, or a full stop: LÉA & SAM.",
+              "why": "Names the character, says why, and rewrites their text for them."
+            },
+            {
+              "context": "Return rule in the bag",
+              "before": "Personalised items are non-refundable.",
+              "after": "Engraved pieces can't be returned, because they're yours alone. They can always be resized, free, within 60 days.",
+              "why": "The same rule, with the reason and the way out in the same breath."
+            }
+          ]
+        }
       ]
     },
     {
       "id": "states",
       "nav": "States",
       "blocks": [
-        {"type": "image", "src": "img/d-engrave.jpg", "alt": "Two crops of the engraving sheet: one with L & S 2027 previewed on a gold band and a 10 of 12 counter, one with an error in red because the infinity sign can't be engraved.", "caption": "The preview updates as you type. The error suggests the fix.", "width": "narrow"},
-        {"type": "image", "src": "img/b-states.jpg", "alt": "Three cropped mobile states: ordering with a free ring sizer in three numbered steps, a sold-out pendant with a notify-me email field, and an empty bag on lapis.", "caption": "No size yet, sold out, empty. Each one ends on something the customer can do.", "width": "wide"},
-        {"type": "callouts", "heading": "Small decisions that matter in jewellery", "items": [
-          {"title": "Size 60 is slower, not blocked", "body": "The largest size takes a week longer. It says \"+1 wk\" on the button instead of being greyed out, because grey reads as \"not for you\"."},
-          {"title": "Sold out means the cast", "body": "Pieces are cast in small runs. \"We cast 12 of these, and all 12 have owners\" explains a sold-out pendant better than an Out of stock label."},
-          {"title": "Teal moved off white", "body": "Firuze teal (#2BB5A8) is 2.5:1 on white. It now appears only on lapis or black. On white, the Persian names use a darker teal, #127A70, at 5.2:1."}
-        ]}
+        {
+          "type": "image",
+          "src": "img/d-engrave.jpg",
+          "alt": "Two crops of the engraving sheet: one with L & S 2027 previewed on a gold band and a 10 of 12 counter, one with an error in red because the infinity sign can't be engraved.",
+          "caption": "The preview updates as you type. The error suggests the fix.",
+          "width": "narrow"
+        },
+        {
+          "type": "image",
+          "src": "img/b-states.jpg",
+          "alt": "Three cropped mobile states: ordering with a free ring sizer in three numbered steps, a sold-out pendant with a notify-me email field, and an empty bag on lapis.",
+          "caption": "No size yet, sold out, empty. Each one ends on something the customer can do.",
+          "width": "wide"
+        },
+        {
+          "type": "callouts",
+          "heading": "Small decisions that matter in jewellery",
+          "items": [
+            {
+              "title": "Size 60 takes a week longer",
+              "body": "It says \"+1 wk\" on the button instead of being greyed out, because grey reads as \"not for you\"."
+            },
+            {
+              "title": "Sold out means the cast",
+              "body": "Pieces are cast in small runs. \"We cast 12 of these, and all 12 have owners\" explains a sold-out pendant better than an Out of stock label."
+            },
+            {
+              "title": "Teal moved off white",
+              "body": "Firuze teal (#2BB5A8) is 2.5:1 on white. It now appears only on lapis or black. On white, the Persian names use a darker teal, #127A70, at 5.2:1."
+            }
+          ]
+        }
       ]
     },
     {
       "id": "doubts",
       "nav": "Open questions",
       "blocks": [
-        {"type": "text", "heading": "I'm not sure everyone reads a museum label as luxury",
-         "body": ["Object numbers, a ruler and a grid feel precious to me. To someone else they might feel like a catalogue for spare parts. That is the risk of direction A, and B never had it.", "Before building, I'd put both product pages in front of people who have bought a ring online in the last year and ask one thing: which shop would you trust with your size? I'd also want to know how many people pick a free sizer over a guess, because if it's most of them, the sizer should be the default and not the link."]}
+        {
+          "type": "text",
+          "heading": "I'm not sure everyone reads a museum label as luxury",
+          "body": [
+            "Object numbers, a ruler and a grid feel precious to me. To someone else they might feel like a catalogue for spare parts. That is the risk of direction A, and B never had it.",
+            "I'd put both product pages in front of people who have bought a ring online in the last year and ask one thing: which shop would you trust with your size? I'd also want to know how many people pick a free sizer over a guess, because if it's most of them, the sizer should become the default."
+          ]
+        }
       ]
     }
   ],

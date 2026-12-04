@@ -15,6 +15,25 @@
   "cover": "cover.jpg",
   "thumb": "thumb.jpg",
   "summary": "Lobbe records a meeting, a lecture, an interview, a call or a voice memo, and a few minutes later gives back the summary, the decisions, the action items and the open questions. It works in Persian and English. I worked on the product design and the words in both languages, from the first welcome screen to how paying is explained.",
+  "origin": "Freelance client work, September to December 2026: Lobbe's team brought me in for the product design and the words, in Persian and English.",
+  "tldr": [
+    {
+      "label": "Problem",
+      "text": "A meeting recording is easy to make and hard to use. People need the decisions, and many of their meetings mix Persian and English."
+    },
+    {
+      "label": "What I made",
+      "text": "Product design and copy for a live AI notes app, in both languages: onboarding, sign-in, recording and upload, minutes, sharing, and how paying is explained."
+    },
+    {
+      "label": "Hardest call",
+      "text": "Making the record button the whole home screen. Recording got easier to start, and upload became a small link. I'm still not sure that was right for people who arrive with a file."
+    },
+    {
+      "label": "Limits",
+      "text": "No usage data is shown here. Every number in this case is one you can see on the screens."
+    }
+  ],
   "facts": [
     {
       "label": "Challenge",
@@ -36,11 +55,11 @@
   "chapters": [
     {
       "id": "name",
-      "nav": "The name",
+      "nav": "The gist",
       "blocks": [
         {
           "type": "text",
-          "heading": "In Persian, «لُب مطلب» is the heart of the matter. That's the whole promise",
+          "heading": "In Persian, «لُب مطلب» means the heart of the matter",
           "body": [
             "The Persian tagline is «لُب مطلب هر جلسه», the gist of every meeting. The English one says the same: \"Record your meetings; get the gist delivered.\" Everything else in the product has to earn that sentence: one way to start recording, minutes you can read in a minute, and a clear answer to \"what was decided?\"",
             "The landing page shows the result before it explains anything. A real-looking set of minutes, \"Weekly product sync\", sits next to the headline."
@@ -105,7 +124,7 @@
     },
     {
       "id": "record",
-      "nav": "Record",
+      "nav": "Record and review",
       "blocks": [
         {
           "type": "text",
@@ -126,10 +145,6 @@
           "type": "stat",
           "items": [
             {
-              "value": "1 tap",
-              "label": "to start recording. The record button is the home screen"
-            },
-            {
               "value": "5",
               "label": "kinds of recording: meeting, lecture, interview, call, voice memo"
             },
@@ -142,13 +157,7 @@
               "label": "upload formats: MP3, M4A, WAV, OGG, MP4, MOV, WebM, MKV"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "after",
-      "nav": "After the meeting",
-      "blocks": [
+        },
         {
           "type": "text",
           "heading": "Lobbe suggests a name for a voice. You decide",
@@ -186,13 +195,13 @@
     },
     {
       "id": "paying",
-      "nav": "Paying",
+      "nav": "Paying and words",
       "blocks": [
         {
           "type": "text",
           "heading": "One minute of audio, one minute of credit",
           "body": [
-            "Pricing is explained as three steps, not as a table of plans: free to start, buy minutes when you need them, and only the audio you record is deducted. Two lines under it answer the fears people bring to any paid app: \"No monthly subscription\" and \"Nothing is charged automatically\"."
+            "Pricing is explained in three steps instead of a table of plans: free to start, buy minutes when you need them, and only the audio you record is deducted. Two lines under it answer the fears people bring to any paid app: \"No monthly subscription\" and \"Nothing is charged automatically\"."
           ]
         },
         {
@@ -201,13 +210,7 @@
           "alt": "How paying works section: three cards titled Free to start, Buy minutes, and One minute of audio, one minute of credit, with two checks underneath for no monthly subscription and nothing charged automatically.",
           "caption": "\"How paying works\" on the landing page.",
           "width": "wide"
-        }
-      ]
-    },
-    {
-      "id": "words",
-      "nav": "Words",
-      "blocks": [
+        },
         {
           "type": "callouts",
           "heading": "Lines from the live product, and the rule behind each",

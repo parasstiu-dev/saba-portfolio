@@ -219,6 +219,10 @@ mark.hv{background:#DCE6F2;box-shadow:0 0 0 2px #DCE6F2,0 2px 0 2px var(--primar
 .shot>.win{transform-origin:0 0}
 .lbl{position:absolute;font:var(--label-m);letter-spacing:.4px;color:var(--on-primary-container);display:flex;gap:8px;align-items:center}
 .lbl b{font:700 11px/1 var(--font-mono);background:var(--primary);color:#fff;border-radius:4px;padding:4px 6px}
+.lbl2{position:absolute;display:flex;gap:12px;align-items:flex-start;width:528px}
+.lbl2>b{flex:none;width:28px;height:28px;border-radius:8px;background:var(--primary);color:#fff;display:grid;place-items:center;font:700 13px/1 var(--font-mono)}
+.lbl2 .t{display:block;font:600 17px/24px var(--font-body);color:#0E2340;letter-spacing:-.1px;margin-top:2px}
+.lbl2 .s{display:block;font:400 14px/20px var(--font-body);color:#4A5568}
 .crop{background:var(--board);position:relative;overflow:hidden}
 .zoom{position:absolute}
 .cap{position:absolute;font:var(--label-m);color:var(--on-primary-container);letter-spacing:.3px}
@@ -470,7 +474,7 @@ ${CMT('im','Today, 10:51','<span style="color:var(--primary);font-weight:600">@C
 ${CMT('cr','Today, 11:08','Calling her at 15:00. Leaving this one open until she confirms in writing.')}
 <div style="position:relative;margin-top:4px">
 <div class="field" style="height:auto;min-height:44px;padding:10px 12px;color:var(--on-surface);border:2px solid var(--primary)">Thanks. If it stays occupied, flag it as a risk on the summary <span style="color:var(--primary);font-weight:600">@Th</span><span style="width:1.5px;height:18px;background:var(--primary)"></span></div>
-<div class="card" style="position:absolute;left:236px;top:48px;width:232px;box-shadow:var(--e-2);padding:4px;z-index:2">
+<div class="card" style="position:absolute;left:140px;top:48px;width:232px;box-shadow:var(--e-2);padding:4px;z-index:2">
 <div style="display:flex;gap:8px;align-items:center;height:40px;padding:0 8px;border-radius:6px;background:var(--surface-dim)">${av('tn','sm')}<div style="font:var(--label-l)">Thomas Nguyen</div><span class="muted" style="font:var(--body-s);margin-left:auto">Paralegal</span></div></div>
 <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span style="font:var(--body-s);color:var(--on-surface-var)">Only people on this dossier are notified.</span><div class="btn btn-filled sm">Send<kbd>⌘↵</kbd></div></div></div></div></div>
 ${fr('nf','Lease type','Not in these documents','','—','','none')}
@@ -660,9 +664,9 @@ CROP['d-factmap']={w:800,h:560,html:`<div class="crop" style="width:800px;height
 <div style="position:absolute;left:20px;top:20px;width:140px;height:198px;background:#fff;box-shadow:var(--e-1)">${Array.from({length:18},(_,i)=>`<div style="height:3px;margin:${i?6:16}px 14px 0;background:${i===7?'var(--secondary)':i===11?'#A9B6C8':'#E4E4E4'};width:${[100,90,96,80,100,92,70,88,100,84,96,60,90,100,76,94,88,50][i]}px"></div>`).join('')}</div>
 <div style="position:absolute;left:20px;top:232px;width:140px;height:198px;background:#fff;box-shadow:var(--e-1)">${Array.from({length:18},(_,i)=>`<div style="height:3px;margin:${i?6:16}px 14px 0;background:${i===4?'var(--primary)':'#E4E4E4'};opacity:${i===4?.6:1};width:${[96,100,70,92,88,100,84,60,96,90,100,76,94,88,100,80,92,40][i]}px"></div>`).join('')}</div>
 <div class="fmap" style="zoom:1;top:20px;bottom:20px">${''}<div class="trk"></div>${[[2,'n'],[4,'s'],[6.5,'n'],[8.6,'s'],[9.3,'n'],[12.9,'s'],[16,'g'],[22,'s'],[31,'n'],[38,'g'],[44,'n'],[52,'n'],[62,'s'],[71,'g'],[79,'n'],[87,'s'],[93,'g']].map(([p,c])=>`<div class="tk ${c}" style="top:${p}%"></div>`).join('')}<div class="vp" style="top:7%;height:7%"></div></div></div>
-<div style="position:absolute;left:520px;top:${40+20+ .62*440 -14}px;background:var(--on-surface);color:#fff;border-radius:6px;padding:8px 12px;font:var(--label-m);box-shadow:var(--e-2);line-height:18px">p. 87 · Co-ownership arrears<br><span style="color:#F6B293">Check this: handwritten note</span></div>
-<div class="cap" style="left:40px;top:60px;width:220px;font:var(--body-m);color:var(--on-primary-container)"><b style="font:var(--title-s);display:block;margin-bottom:4px">The fact map</b>Every fact is a tick on the scrollbar. Orange ticks still need a person. You see where the work is in a 140-page file before you scroll.</div>
-<div class="cap" style="left:40px;bottom:40px;display:flex;flex-direction:column;gap:8px">${[['var(--primary)','Verified'],['#A9B6C8','To confirm'],['var(--secondary)','Needs you']].map(([c,t])=>`<span style="display:flex;gap:8px;align-items:center"><i style="width:12px;height:3px;border-radius:2px;background:${c};display:block"></i>${t}</span>`).join('')}</div></div>`};
+<svg style="position:absolute;left:0;top:0" width="800" height="560"><path d="M494 332.8H520" stroke="#15171C" stroke-width="1.5"/><circle cx="494" cy="332.8" r="3" fill="#15171C"/></svg><div style="position:absolute;left:520px;top:${40+20+ .62*440 -26}px;background:var(--on-surface);color:#fff;border-radius:6px;padding:8px 12px;font:var(--label-m);box-shadow:var(--e-2);line-height:18px">p. 87 · Co-ownership arrears<br><span style="color:#F6B293">Check this: handwritten note</span></div>
+<div class="cap" style="left:40px;top:60px;width:220px;font:var(--body-m);color:var(--on-primary-container)"><b style="font:600 18px/24px var(--font-body);display:block;margin-bottom:8px;color:#0E2340">The fact map</b>Every fact is a tick on the scrollbar. Orange ticks still need a person. You see where the work is in a 140-page file before you scroll.</div>
+<div class="cap" style="left:40px;top:236px;display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:1px solid #C9D3E0;width:220px">${[['var(--primary)','Verified'],['#A9B6C8','To confirm'],['var(--secondary)','Needs you']].map(([c,t])=>`<span style="display:flex;gap:8px;align-items:center"><i style="width:12px;height:3px;border-radius:2px;background:${c};display:block"></i>${t}</span>`).join('')}</div></div>`};
 
 /* option crops: confidence as % vs plain language */
 const OPT=(inner,tag)=>`<div class="crop" style="width:800px;height:440px"><div class="card" style="position:absolute;left:48px;top:48px;width:704px;padding:8px 16px;box-shadow:var(--e-2)">${inner}</div><div class="cap" style="left:48px;bottom:28px">${tag}</div></div>`;
@@ -684,20 +688,30 @@ ${fr('todo','Mortgage','€210,000','','p. 3').replace('class="lb"','class="lb" 
 /* ===================== BOARDS ===================== */
 const BOARD={};
 function slot(id,x,y,s){return `<div class="shot" data-src="${id}" data-s="${s}" style="left:${x}px;top:${y}px;width:${1440*s}px;height:${900*s}px"></div>`}
-BOARD['b-hero']={w:1200,h:800,html:`<div class="board" style="width:1200px;height:800px">${slot('f-review',72,64,0.73)}
-<div class="shot" data-crop="d-keys" style="left:780px;top:520px;width:384px;height:250px;border-radius:12px"></div></div>`};
-BOARD['b-flow']={w:1200,h:840,html:`<div class="board" style="width:1200px;height:840px">
-${slot('f-dossiers',48,72,0.36)}${slot('f-review',624,72,0.36)}${slot('f-edit',48,476,0.36)}${slot('f-export',624,476,0.36)}
-<div class="lbl" style="left:48px;top:36px"><b>1</b>Pick the dossier with the closest hearing</div>
-<div class="lbl" style="left:624px;top:36px"><b>2</b>Work the queue: what needs you comes first</div>
-<div class="lbl" style="left:48px;top:440px"><b>3</b>Fix a value with the source still in view</div>
-<div class="lbl" style="left:624px;top:440px"><b>4</b>Export one page, every fact cited</div></div>`};
-BOARD['b-states']={w:1200,h:840,html:`<div class="board" style="width:1200px;height:840px">
-${slot('f-processing',48,72,0.36)}${slot('f-scan',624,72,0.36)}${slot('f-empty',48,476,0.36)}${slot('f-viewer',624,476,0.36)}
-<div class="lbl" style="left:48px;top:36px"><b>A</b>Processing: real counts, work starts before reading ends</div>
-<div class="lbl" style="left:624px;top:36px"><b>B</b>Unreadable scan: three ways forward</div>
-<div class="lbl" style="left:48px;top:440px"><b>C</b>Empty workspace: one action, one sample</div>
-<div class="lbl" style="left:624px;top:440px"><b>D</b>View-only: same facts, no actions</div></div>`};
+BOARD['b-hero']={w:1200,h:800,html:`<div class="board" style="width:1200px;height:800px">${slot('f-review',148,64,0.7)}
+<div style="position:absolute;left:48px;top:478px;width:292px;background:#fff;border-radius:16px;padding:20px 20px 12px;box-shadow:0 2px 4px rgba(14,35,64,.06),0 24px 56px rgba(14,35,64,.22)">
+ <div style="display:flex;align-items:center;gap:8px;font:var(--title-s);color:var(--on-surface)">${ic('key',18,'#1F3A5F')}The whole review, four keys</div>
+ <div style="font:var(--body-s);color:var(--on-surface-var);margin:4px 0 8px 26px">Each one is printed next to its button.</div>
+ ${[['J','Next fact that needs you'],['K','Previous fact'],['↵','Accept, then move on'],['E','Edit in place']].map(([k,t],i)=>`<div style="display:flex;align-items:center;gap:12px;height:40px;${i?'border-top:1px solid var(--outline-var)':''}"><kbd style="min-width:28px;height:26px;font-size:13px">${k}</kbd><span style="font:var(--body-m);color:var(--on-surface)">${t}</span></div>`).join('')}
+</div></div>`};
+/* crop slot: a window scaled by s, showing the source region starting at (ox,oy), in a w*h box */
+function cslot(id,x,y,w,h,s,ox,oy,m=''){const g={l:'90deg',r:'270deg',t:'180deg',b:'0deg'};const mk=[...m].map(e=>`linear-gradient(${g[e]},transparent 0,#000 64px)`);
+ const ms=mk.length?`-webkit-mask-image:${mk.join(',')};-webkit-mask-composite:source-in;box-shadow:none;`:'';
+ return `<div class="shot" data-src="${id}" data-s="${s}" data-ox="${ox}" data-oy="${oy}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:14px;${ms}"></div>`}
+const BL=(x,y,n,t,sub)=>`<div class="lbl2" style="left:${x}px;top:${y}px"><b>${n}</b><span><span class="t">${t}</span><span class="s">${sub}</span></span></div>`;
+function grid4(cells){/* 2x2: label block 56 high, crop 528x316 */
+  const X=[48,624],Y=[40,436];
+  return cells.map((c,i)=>{const x=X[i%2],y=Y[i>>1];return BL(x,y,c.n,c.t,c.sub)+cslot(c.id,x,y+60,528,316,c.s,c.ox,c.oy,c.m)}).join('')}
+BOARD['b-flow']={w:1200,h:840,html:`<div class="board" style="width:1200px;height:840px">${grid4([
+ {n:'1',t:'Pick the dossier with the closest hearing',sub:'Sorted by key date. What is left is said in words.',id:'f-dossiers',s:.44,ox:240,oy:134},
+ {n:'2',t:'Work the queue: what needs you comes first',sub:'Each open fact quotes the sentence it came from.',id:'f-review',s:.71,ox:696,oy:104,m:'l'},
+ {n:'3',t:'Fix a value with the source still in view',sub:'Docket’s value stays, struck through.',id:'f-edit',s:.528,ox:440,oy:150,m:'l'},
+ {n:'4',t:'Export one page, every fact cited',sub:'Anything unverified is labelled on the page.',id:'f-export',s:.5,ox:196,oy:96,m:'r'}])}</div>`};
+BOARD['b-states']={w:1200,h:840,html:`<div class="board" style="width:1200px;height:840px">${grid4([
+ {n:'A',t:'Processing',sub:'Real counts. Checking starts before reading ends.',id:'f-processing',s:.445,ox:249,oy:104},
+ {n:'B',t:'A page Docket can’t read',sub:'It names the two facts it affects, and three ways forward.',id:'f-scan',s:.44,ox:170,oy:180,m:'r'},
+ {n:'C',t:'Empty workspace',sub:'One action, one sample, a plain answer about training.',id:'f-empty',s:.5,ox:316,oy:150},
+ {n:'D',t:'View-only',sub:'Same facts and sources. No actions, and who can give access.',id:'f-viewer',s:.7,ox:686,oy:104,m:'l'}])}</div>`};
 
 /* ===================== COVER + THUMB ===================== */
 function rng(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return (s-1)/2147483646}}
@@ -749,20 +763,56 @@ function cover(W,H,o){
 }
 const CARDS5=[{l:'Starting bid',v:'€180,000',p:'p. 12',line:4},{l:'Hearing',v:'21 Jan 2027 · 13:30',p:'p. 2',line:10},{l:'Occupancy',v:'Occupied · tenant',p:'PV p. 4',line:17,sig:1},{l:'Overbid window',v:'10 days after sale',p:'p. 12',line:25},{l:'Mortgage',v:'€210,000',p:'État p. 3',line:33}];
 const C={};
-C['cover']={w:1200,h:750,html:cover(1200,750,{seed:11,px:96,py:96,pw:424,ph:600,fs:7.2,lh:13,pad:34,head:28,fadeA:52,fadeB:98,cx:760,cw:344,ch:78,cg:14,cr:14,nfrag:900,cards:CARDS5,s:x=>x,
- extra:`<div style="position:absolute;left:96px;top:40px;display:flex;gap:12px;align-items:center">${LOGO(28).replace('fill="#1F3A5F"','fill="#E8612C"').replace('stroke="#E8612C"','stroke="#fff"')}<span style="font:600 20px/1 var(--font-body);color:#fff;letter-spacing:-.2px">Docket</span></div>
- <div style="position:absolute;left:760px;top:88px;font:500 12px/16px var(--font-body);letter-spacing:.6px;text-transform:uppercase;color:#9FB2CC">Lot 3 · 14 rue Gabriel Péri, Saint-Denis</div>
- <div style="position:absolute;left:96px;bottom:24px;font:400 13px/18px var(--font-body);color:#9FB2CC">140 pages in. The facts that matter out, each one traced to its sentence.</div>`})};
-C['thumb']={w:800,h:600,html:cover(800,600,{seed:5,px:56,py:64,pw:330,ph:470,fs:6,lh:11,pad:26,head:22,fadeA:50,fadeB:98,cx:478,cw:276,ch:72,cg:12,cr:12,nfrag:620,cards:CARDS5.slice(0,3).map((c,i)=>({...c,line:[5,15,25][i]})),cy0:150,s:x=>x*.92,
- extra:`<div style="position:absolute;left:478px;top:118px;font:500 11px/14px var(--font-body);letter-spacing:.6px;text-transform:uppercase;color:#9FB2CC">Lot 3 · Saint-Denis</div><div style="position:absolute;left:478px;top:440px;display:flex;gap:10px;align-items:center">${LOGO(24).replace('fill="#1F3A5F"','fill="#E8612C"').replace('stroke="#E8612C"','stroke="#fff"')}<span style="font:600 18px/1 var(--font-body);color:#fff">Docket</span></div>`})};
+/* cover: one product moment. Page 87 has two totals, typed and in pen; a person decides.
+   One orange leader line joins the pen note to the choice (the sentence-to-fact link is the product). */
+function cover87(H){
+  const vpH=H-160, z=1.15;
+  const kb=(k,dark)=>`<kbd style="${dark?'background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff;box-shadow:none':''}">${k}</kbd>`;
+  const row=(n,lab,sub,val,on)=>`<div ${on?'id="cv-pen"':''} style="display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;${on?'background:#FFF4EE;box-shadow:inset 0 0 0 2px #E8612C':'background:#F3F5F8'}">
+   <span style="flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px ${on?'#E8612C':'#8A93A3'};display:grid;place-items:center">${on?'<i style="width:10px;height:10px;border-radius:50%;background:#E8612C"></i>':''}</span>
+   <span style="flex:1;min-width:0"><span style="display:block;font:500 15px/20px var(--font-body);color:#15171C;white-space:nowrap">${lab}</span><span style="display:block;font:400 13px/18px var(--font-body);color:#5C5F66">${sub}</span></span>
+   <span style="font:500 18px/24px var(--font-mono);color:#15171C;letter-spacing:-.4px">${val}</span>${kb(n)}</div>`;
+  return `<div class="cv" style="position:relative;width:1200px;height:${H}px;background:linear-gradient(180deg,#10284B 0,#0C1F3A 100%);overflow:hidden">
+  <div style="position:absolute;left:72px;top:44px;display:flex;gap:12px;align-items:center">${LOGO(28).replace('fill="#1F3A5F"','fill="#E8612C"').replace('stroke="#E8612C"','stroke="#fff"')}<span style="font:600 20px/1 var(--font-body);color:#fff;letter-spacing:-.2px">Docket</span></div>
+  <div style="position:absolute;left:72px;top:112px;width:640px;height:${vpH}px;border-radius:14px;overflow:hidden;background:#E4E9F0;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 30px 80px rgba(0,0,0,.45)">
+   <div style="height:44px;background:#fff;border-bottom:1px solid #DCE1E8;display:flex;align-items:center;gap:10px;padding:0 16px;font:var(--label-m);color:#15171C">${ic('file',16,'#5C5F66')}<span style="font-weight:600">État des sommes dues</span><span style="color:#5C5F66;font-weight:400">· Annexe 6 · scan</span><span style="margin-left:auto;font:400 12px/1 var(--font-mono);color:#5C5F66">p. 87 / 140</span></div>
+   <div style="position:absolute;left:0;top:44px;right:0;bottom:0;overflow:hidden"><div style="zoom:${z};position:absolute;left:0;top:0;width:700px;height:900px">${scanPage(-128).replace('class="page" style="','class="page" style="left:22px;box-shadow:0 2px 6px rgba(14,35,64,.12);')}</div></div>
+  </div>
+  <svg id="cv-lead" style="position:absolute;left:0;top:0;overflow:visible" width="1200" height="${H}"></svg>
+  <div style="position:absolute;left:768px;top:112px;width:360px">
+   <div style="font:500 13px/16px var(--font-body);letter-spacing:.8px;text-transform:uppercase;color:#A9BBD3">Lot 3 · Saint-Denis · page 87</div>
+   <div style="font:600 54px/56px var(--font-body);letter-spacing:-1.6px;color:#fff;margin-top:14px">Two totals.<br>One is right.</div>
+   <div style="margin-top:36px;background:#fff;border-radius:16px;padding:20px 20px 16px;box-shadow:0 24px 56px rgba(0,0,0,.36)">
+    <div style="display:flex;align-items:center;gap:10px">${ST.chk}<span style="font:600 17px/24px var(--font-body);color:#15171C">Co-ownership arrears</span><span style="margin-left:auto;font:400 12px/1 var(--font-mono);color:#5C5F66">p. 87</span></div>
+    <div style="font:400 14px/20px var(--font-body);color:#3E434C;margin:6px 0 0 30px"><b style="font-weight:600;color:#A63E17">Check this:</b> two figures on one page.</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
+     ${row('1','Typed total','7 Oct','€6,412.38',false)}
+     ${row('2','In pen, beside it','18 Oct','€6,941.20',true)}
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid #E6E9EE">
+     <span class="btn btn-filled sm" style="height:36px">Save and verify${kb('↵',1)}</span>
+     <span style="margin-left:auto;display:flex;align-items:center;gap:8px;font:var(--body-s);color:#5C5F66">${av('im','sm')}Saved as yours</span></div>
+   </div></div>
+  <div style="position:absolute;left:768px;bottom:44px;font:400 14px/20px var(--font-body);color:#A9BBD3">Concept · web app for auction file review</div>
+  </div>`}
+function drawLead(frame){
+  const c=frame.querySelector('.cv'); if(!c) return;
+  const cr=c.getBoundingClientRect(), k=1200/cr.width;
+  const m=frame.querySelector('.cv mark.hs').getBoundingClientRect(), r=frame.querySelector('#cv-pen').getBoundingClientRect();
+  const x1=(m.right-cr.left)*k+4, y1=(m.top+m.height/2-cr.top)*k, x2=(r.left-cr.left)*k-6, y2=(r.top+r.height/2-cr.top)*k;
+  const mx=(x1+x2)/2;
+  frame.querySelector('#cv-lead').innerHTML=`<path d="M${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" stroke="#E8612C" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="4" fill="#E8612C" stroke="#fff" stroke-width="1.5"/><circle cx="${x2}" cy="${y2}" r="4" fill="#E8612C" stroke="#fff" stroke-width="1.5"/>`;
+}
+C['cover']={w:1200,h:750,html:cover87(750)};
+C['thumb']={w:800,h:600,html:`<div style="zoom:${800/1200}">${cover87(900)}</div>`};
 
 /* ===================== MOUNT ===================== */
 const ALL={...FR,...CROP,...BOARD,...C};
 const root=document.getElementById('root');
 for(const [id,f] of Object.entries(ALL)){const d=document.createElement('div');d.className='frame';d.id=id;d.style.width=f.w+'px';d.style.height=f.h+'px';d.innerHTML=f.html;root.appendChild(d)}
-document.querySelectorAll('.shot[data-src]').forEach(s=>{const src=document.querySelector('#'+s.dataset.src+' .win').cloneNode(true);src.style.transform=`scale(${s.dataset.s})`;s.appendChild(src)});
+document.querySelectorAll('.shot[data-src]').forEach(s=>{const src=document.querySelector('#'+s.dataset.src+' .win').cloneNode(true);src.style.transform=`scale(${s.dataset.s}) translate(${-(+s.dataset.ox||0)}px,${-(+s.dataset.oy||0)}px)`;s.appendChild(src)});
 document.querySelectorAll('.shot[data-crop]').forEach(s=>{const src=document.querySelector('#'+s.dataset.crop+' .sheet').cloneNode(true);src.style.cssText+=';left:0;top:0;position:relative;transform:scale(.6);transform-origin:0 0;box-shadow:none';s.style.background='#fff';s.appendChild(src)});
-function show(){const id=(location.hash||'#f-dossiers').slice(1);document.querySelectorAll('.frame').forEach(f=>f.classList.toggle('on',f.id===id))}
+function show(){const id=(location.hash||'#f-dossiers').slice(1);document.querySelectorAll('.frame').forEach(f=>f.classList.toggle('on',f.id===id));const f=document.getElementById(id);if(f&&f.querySelector('#cv-lead'))(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>drawLead(f))}
 show();addEventListener('hashchange',show);
 window.FRAMES=Object.fromEntries(Object.entries(ALL).map(([k,v])=>[k,[v.w,v.h]]));
 </script>
