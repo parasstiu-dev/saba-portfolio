@@ -1,6 +1,6 @@
 # Saba Looalian — Portfolio
 
-Product designer and UX writer, Paris.
+Product designer and UX writer, Paris. Live site: https://sabalooalian.my · Résumé: `Saba-Looalian-Resume.pdf`
 
 - `index.html` — work: Lobbe case study and self-initiated concepts (whoami yoga, ZOOR gym, Kai café, zibb)
 - `about.html` — about, experience, education, stage work
