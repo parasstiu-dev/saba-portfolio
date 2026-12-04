@@ -14,7 +14,7 @@
   "tint": "#FFC51F",
   "cover": "cover.jpg",
   "thumb": "thumb.jpg",
-  "summary": "Kai is a Persian tea house: samovar tea, baklava out of the oven at 07:00, Tehran breakfast until 13:00. Its order-ahead site is for regulars who want to order on the way and walk in when it's ready. I made the identity and the whole pickup flow, on mobile and desktop, with its states and its words.",
+  "summary": "Kai is a Persian tea house off Karimkhan Street in Tehran: samovar tea, baklava out of the oven at 07:00, breakfast until 13:00. Its order-ahead site is for regulars who want to order on the way and walk in when it's ready. I made the identity and the whole pickup flow, on mobile and desktop, in English and Persian, with its states and its words.",
   "origin": "Designed for Kai, a Persian tea house. The screens shown here are my design for its order-ahead site for pickup.",
   "tldr": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "label": "What I made",
-      "text": "The identity and the full pickup flow: 6 desktop and 6 mobile screens, 4 states, 3 pickup-time patterns and the microcopy."
+      "text": "The identity and the full pickup flow: 6 desktop and 6 mobile screens, 3 of them again in Persian, 4 states, 3 pickup-time patterns and the microcopy."
     },
     {
       "label": "Hardest call",
@@ -41,11 +41,11 @@
     },
     {
       "label": "Made",
-      "value": "6 desktop and 6 mobile screens, 4 states, 3 pickup-time patterns, a small UI kit, microcopy"
+      "value": "6 desktop and 6 mobile screens, 3 Persian (RTL) screens, 4 states, 3 pickup-time patterns, a small UI kit, microcopy"
     },
     {
       "label": "Identity",
-      "value": "Saffron, pomegranate, pistachio and rose. Material 3 Expressive shapes. English with Persian names"
+      "value": "Saffron, pomegranate, pistachio and rose. Material 3 Expressive shapes. English and Persian (RTL) versions, prices in toman"
     },
     {
       "label": "Status",
@@ -121,10 +121,11 @@
         },
         {
           "type": "text",
-          "heading": "What Starbucks, Sweetgreen and the delivery apps already do",
+          "heading": "What Tehran already does when you order ahead",
           "body": [
-            "Starbucks Mobile Order & Pay gives an estimate and no choice: fast, but you can't order for later. Sweetgreen lets you pick a pickup window and greys out the full ones, which is honest but adds a step for people who just want it now. Uber Eats and Deliveroo pickup keep a live status screen after payment, so nobody has to ask at the counter.",
-            "So Kai defaults to \"as soon as it's ready\" with a real estimate, offers 15-minute slots as the second choice, and keeps one status screen alive until the bag is on the counter."
+            "Snappfood is where most people in Tehran already order food, so its habits are the ones Kai's customers bring: every vendor shows a time range before you add anything, and after paying there is a live status screen, so nobody has to call. Kai keeps both, for pickup instead of delivery.",
+            "The other habit is older. Before Yalda, bakeries take orders by Instagram DM: you send a card-to-card transfer, post a screenshot of the receipt, and hope someone read it. It works, but nobody can see which times are already full, and the receipt is the only proof of the order. The counter itself has the same gap: you can ask, but only once you're there.",
+            "So Kai defaults to \"as soon as it's ready\" with a real estimate, offers 15-minute slots as the second choice for the big orders, and keeps one status screen alive until the bag is on the counter. Payment goes through the bank's page, so there is no screenshot to send."
           ]
         }
       ]
@@ -151,7 +152,7 @@
             },
             {
               "title": "C. Now only",
-              "body": "Simplest of the three. But nobody can order a Yalda tin or a breakfast for the office the day before, and those are the biggest orders a small café gets.",
+              "body": "Simplest of the three. But nobody can order a Yalda tin a few days ahead, or Friday breakfast for the family on Thursday night, and those are the biggest orders a small tea house gets.",
               "verdict": "rejected",
               "src": "img/o-c.jpg"
             }
@@ -166,14 +167,14 @@
         {
           "type": "image",
           "src": "img/b-flow1.jpg",
-          "alt": "Three mobile screens on green: home with an Open until 18:00 chip and a red Order ahead card, a menu list with quantity steppers and a View bag bar, and an item page with piece sizes that change the price.",
+          "alt": "Three mobile screens on green: home with an Open until 22:00 chip and a red Order ahead card, a menu list with quantity steppers and a View bag bar, and an item page with piece sizes that change the price.",
           "caption": "Open, add, choose a size. The price on the Add to bag button changes with the size.",
           "width": "full"
         },
         {
           "type": "image",
           "src": "img/b-flow2.jpg",
-          "alt": "Three mobile screens on pink: the bag with items and total, checkout with pickup time choices, and an order status screen with a large order number K-27.",
+          "alt": "Three mobile screens on pink: the bag with items, total in toman and the pickup place, checkout with pickup time choices and payment by bank card or Kai credit, and an order status screen with a large order number K-27.",
           "caption": "Bag, pickup time, status. K-27 is big enough to show across the counter.",
           "width": "full"
         },
@@ -196,7 +197,7 @@
             {
               "src": "img/g-checkout.jpg",
               "alt": "Desktop checkout with pickup time options, slot chips and an order summary.",
-              "caption": "Checkout: €19.00, ready about 10:45"
+              "caption": "Checkout: 460,000 toman, ready about 10:45"
             },
             {
               "src": "img/g-status.jpg",
@@ -249,13 +250,13 @@
             {
               "context": "Sold out",
               "before": "Out of stock",
-              "after": "We baked 40 this morning and they're gone. The next batch is ready on Tuesday at 08:00.",
+              "after": "We baked 40 this morning and they're gone. The next batch is ready on Saturday at 08:00.",
               "why": "A reason and a time. The row stays in the menu so regulars aren't left guessing."
             },
             {
               "context": "Closed",
               "before": "We are closed",
-              "after": "The samovar is off for tonight. We open tomorrow, Tuesday, at 08:00. Order now and it'll be waiting for you.",
+              "after": "The samovar is off for tonight. We open tomorrow, Friday, at 09:00. Order now and it'll be waiting for you.",
               "why": "Answers \"when?\" and keeps the order."
             }
           ]
@@ -263,7 +264,7 @@
         {
           "type": "image",
           "src": "img/b-states.jpg",
-          "alt": "Four cropped mobile states: the 11:30 slot filled with full slots struck through, a Yalda tin sold out until Tuesday, the café closed at night with Persian «شب بخیر», and an empty bag offering tea and baklava for €9.00.",
+          "alt": "Four cropped mobile states: the 11:30 slot filled with full slots struck through, a Yalda tin sold out until Saturday, the tea house closed at night with Persian «شب بخیر», and an empty bag offering tea and baklava for 210,000 toman.",
           "caption": "A slot fills, a tin sells out, the café is closed, the bag is empty. Each one still ends on a button.",
           "width": "full"
         },
@@ -284,6 +285,77 @@
             {
               "title": "The radio I couldn't see",
               "body": "On the dark card, the selected radio disappeared in my first pass. It has its own saffron ring now."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "persian",
+      "nav": "In Persian",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "Toman on the screen, rials at the bank",
+          "body": [
+            "Kai's customers read Persian first, so the menu, checkout and status screens exist again in Persian, right to left. I mirrored the layout: back arrows, steppers, the order of the steps. The photos, the logo and the phone's status bar stay as they are.",
+            "My first idea was wrong. I translated the English screens line by line, and they read like a form from a bank. \"It's in the oven\" became something nobody says about tea. I threw that out and wrote the Persian as the person at the counter would say it: «چای داره دم می‌کشه، رویا.»",
+            "Prices are in toman, because that's how everyone in Tehran says a price. But the bank's payment page shows rials, ten times the number. Seeing 4,600,000 after 460,000 looks like a mistake at the worst moment, so one line under the pay button says the bank will show the same amount in rials."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/b-fa.jpg",
+          "alt": "Three Persian mobile screens on dark brown, right to left: the menu with chips, steppers and a bag bar «سبد خرید», checkout «تکمیل سفارش» with a pay button for ۴۶۰٬۰۰۰ تومان and a note about rials, and the status screen with a large «۲۷» and «نوش جان».",
+          "caption": "Menu, checkout, status in Persian. The order number is set in Persian digits, big enough to read across the counter.",
+          "width": "full"
+        },
+        {
+          "type": "compare",
+          "heading": "Same checkout, English and Persian",
+          "before": {
+            "src": "img/c-en.jpg",
+            "caption": "English: the price in toman, with the rial line under the pay button."
+          },
+          "after": {
+            "src": "img/c-fa.jpg",
+            "caption": "Persian: everything flips except the photos and the status bar. The digits are Persian, the phone number too."
+          }
+        },
+        {
+          "type": "copy",
+          "heading": "Translated, and written",
+          "items": [
+            {
+              "context": "Status headline",
+              "before": "در فر است.",
+              "after": "چای داره دم می‌کشه، رویا.",
+              "why": "The literal line was about an oven. Tea brews, and saying her name makes it hers."
+            },
+            {
+              "context": "Phone field",
+              "before": "شماره تلفن (اختیاری)",
+              "after": "شمارهٔ موبایل، اگر خواستی",
+              "why": "Says it's a mobile and that it's her choice, in the way people actually ask."
+            },
+            {
+              "context": "Under the pay button",
+              "before": "مبالغ به ریال پرداخت می‌شوند.",
+              "after": "صفحهٔ بانک همین مبلغ را ۴٬۶۰۰٬۰۰۰ ریال نشان می‌دهد.",
+              "why": "Gives the exact number she'll see, so the bank page doesn't look like a different price."
+            }
+          ]
+        },
+        {
+          "type": "callouts",
+          "items": [
+            {
+              "title": "I'm not sure about the mix",
+              "body": "The headline is spoken Persian and the lines under it are written Persian. That's how most Tehran apps talk, but I'd test whether it reads as warm or as careless."
+            },
+            {
+              "title": "The status bar stays left to right",
+              "body": "It belongs to the phone, not to Kai, so I didn't flip it. The clock keeps Latin digits there."
             }
           ]
         }

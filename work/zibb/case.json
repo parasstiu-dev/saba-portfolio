@@ -13,7 +13,7 @@
   "tint": "#EEF0F6",
   "cover": "cover.jpg",
   "thumb": "thumb.jpg",
-  "summary": "zibb («زیب», ornament) is an Iranian jewellery brand that makes pieces to order and numbers every one. I took two visual directions to a full product page, chose one, and designed the parts that decide whether a ring sale works online: choosing a size, engraving, delivery dates, and what happens when something can't be done.",
+  "summary": "zibb («زیب», ornament) is an Iranian jewellery brand in Tehran that makes pieces to order and numbers every one. I took two visual directions to a full product page, chose one, and designed the parts that decide whether a ring sale works online: choosing a size, engraving, delivery dates, the price of gold on the day, and what happens when something can't be done. Three key screens exist again in Persian.",
   "origin": "Designed for zibb, an Iranian jewellery brand. The screens shown here are my design for its online shop, where a ring is made to order.",
   "tldr": [
     {
@@ -22,7 +22,7 @@
     },
     {
       "label": "What I made",
-      "text": "Two visual directions taken to a full product page, then one carried through on desktop and mobile: ring size, engraving with a live preview, delivery dates, bag, checkout and the states."
+      "text": "Two visual directions taken to a full product page, then one carried through on desktop and mobile: ring size, engraving with a live preview, delivery dates, bag, checkout and the states. The product page, engraving and confirmation also in Persian."
     },
     {
       "label": "Hardest call",
@@ -40,7 +40,7 @@
     },
     {
       "label": "Made",
-      "value": "6 desktop screens, 5 mobile screens, 4 states, a second direction (home, product, mobile product)"
+      "value": "6 desktop screens, 5 mobile screens, 3 Persian (RTL) screens, 4 states, a second direction (home, product, mobile product)"
     },
     {
       "label": "Directions",
@@ -73,14 +73,15 @@
           },
           "after": {
             "src": "img/c-after.jpg",
-            "caption": "Now: French ring sizes with a plain explanation, a free sizer, engraving with a preview, and a date."
+            "caption": "Now: ring sizes in millimetres with a plain explanation, a free sizer, engraving with a preview, and a date."
           }
         },
         {
           "type": "text",
-          "heading": "What Mejuri, Monica Vinader and Catbird already solved",
+          "heading": "What Mejuri, Monica Vinader and Catbird solved, and what Tehran gold shops show",
           "body": [
             "All three treat ring size as something they help with: size guides with a chart, and ring sizers you can get before you buy. Engraving fields come with a character limit you can see. I took both ideas and pushed them one step: the sizer is offered right under the sizes, and the engraving shows a preview of the inside of the band while you type.",
+            "Iranian online gold shops add something those three don't need: every piece lists its weight in grams, its karat and the making charge, and the price follows the day's gold rate. A buyer in Tehran checks those numbers before the photo. So zibb shows 18k, 9.6 g and an 18% making charge under the name, and says when the price is fixed: when you pay.",
             "From museum labels I borrowed the format of the object number and the scale bar. A photo of a ring on a white table tells you nothing about size. A 2 cm ruler under it does."
           ]
         }
@@ -136,7 +137,7 @@
         {
           "type": "image",
           "src": "img/b-pdp.jpg",
-          "alt": "Desktop product page for object 011, Pavé stack, with a scale ruler under the photo, French ring sizes 48 to 60 with 52 selected, an engraving field reading L & S 2027 with a gold band preview, and a delivery date of Friday 8 January.",
+          "alt": "Desktop product page for object 011, Pavé stack, priced 168,400,000 toman, with a scale ruler under the photo, ring sizes 48 to 60 in millimetres with 52 selected, an engraving field reading L & S 2027 with a gold band preview, and a delivery date of Thursday 17 Dey (7 January).",
           "caption": "Size, engraving and a date, in the order people decide them. The price on the button includes the engraving.",
           "width": "wide"
         },
@@ -146,19 +147,19 @@
           "items": [
             {
               "title": "Object 011",
-              "body": "Number, Persian name (سنگ‌فرش, cobblestones), English name, price. The Persian is live text in Dibaj, set right to left."
+              "body": "Number, Persian name (سنگ‌فرش, cobblestones), English name, price in toman, then 18k, 9.6 g and the making charge. The Persian is live text in Dibaj, set right to left."
             },
             {
-              "title": "Ring size (French)",
-              "body": "French sizes, because a French size is the inside circumference in millimetres. The line under them says it: \"Size 52 = 52 mm around the inside.\" Size 60 shows \"+1 wk\" instead of being disabled."
+              "title": "Ring size (mm)",
+              "body": "EU sizes, because an EU size is the inside circumference in millimetres, and it's the number Iranian jewellers already use. The line under them says it: \"Size 52 = 52 mm around.\" Size 60 shows \"+1 wk\" instead of being disabled."
             },
             {
               "title": "Engraving",
-              "body": "Optional, +€40, 12 characters, with a counter. The gold band under the field is a flat preview of the inside of the ring."
+              "body": "Optional, +650,000 toman, 12 characters, with a counter. Persian or Latin letters. The gold band under the field is a flat preview of the inside of the ring."
             },
             {
               "title": "When it arrives",
-              "body": "\"Made for you in about 3 weeks. Arrives by Fri 8 January.\" A date people can plan around."
+              "body": "\"Made for you in about 3 weeks. Arrives by Thursday 17 Dey (7 Jan).\" A date people can plan around, with an insured courier in Tehran and insured Post to other cities."
             }
           ]
         },
@@ -175,17 +176,17 @@
           "items": [
             {
               "src": "img/g-size.jpg",
-              "alt": "Size guide side sheet with a table of French sizes, inside diameter in millimetres and US sizes, and three ways to find a size.",
+              "alt": "Size guide side sheet with a table of ring sizes and inside diameters in millimetres, the thread method, and a free sizer that arrives next day in Tehran or in 2 to 4 days by Post.",
               "caption": "Three ways to find a size, the table first"
             },
             {
               "src": "img/g-bag.jpg",
-              "alt": "Bag with the ring, its size and engraving, a gift option and a summary totalling €3,440.",
+              "alt": "Bag with the ring, its size, weight, karat and engraving, a gift option and a summary totalling 169,050,000 toman, making charge and VAT included.",
               "caption": "Bag: the return rule is said before checkout"
             },
             {
               "src": "img/g-checkout.jpg",
-              "alt": "Checkout delivery step with insured courier or atelier pickup, an address form and a four-step timeline to Friday 8 January.",
+              "alt": "Checkout delivery step with insured courier in Tehran or pickup at the atelier in Yousef Abad, an address form with a Tehran address and postal code, and a four-step timeline to Thursday 17 Dey.",
               "caption": "Checkout: what happens on which day"
             }
           ]
@@ -218,13 +219,13 @@
             {
               "context": "Size selector label",
               "before": "Select size",
-              "after": "Ring size (French). Size 52 = 52 mm around the inside.",
-              "why": "Names the system and explains it in one line, so nobody has to open a chart to understand a number."
+              "after": "Ring size (mm around the inside). Size 52 = 52 mm around, the number any Iranian jeweller uses.",
+              "why": "Names the unit and links it to what buyers already know from the bazaar, so nobody has to open a chart to understand a number."
             },
             {
               "context": "Customer doesn't know their size",
               "before": "Size guide",
-              "after": "Not sure? We post a free sizer first.",
+              "after": "Not sure? We send a free sizer first.",
               "why": "Answers the doubt where it appears, and offers something to do about it."
             },
             {
@@ -235,8 +236,8 @@
             },
             {
               "context": "Delivery estimate",
-              "before": "Ships in 15–20 business days",
-              "after": "Made for you in about 3 weeks. Arrives by Fri 8 January.",
+              "before": "Ships in 15 to 20 business days",
+              "after": "Made for you in about 3 weeks. Arrives by Thursday 17 Dey (7 Jan).",
               "why": "People plan around dates, not business days. \"Made for you\" also explains why it takes three weeks."
             },
             {
@@ -248,7 +249,7 @@
             {
               "context": "Character that can't be engraved",
               "before": "Invalid character",
-              "after": "We can't engrave ∞ by hand. Try &, or a full stop: LÉA & SAM.",
+              "after": "We can't engrave ∞ by hand. Try &: LALEH & SINA.",
               "why": "Names the character, says why, and rewrites their text for them."
             },
             {
@@ -275,7 +276,7 @@
         {
           "type": "image",
           "src": "img/b-states.jpg",
-          "alt": "Three cropped mobile states: ordering with a free ring sizer in three numbered steps, a sold-out pendant with a notify-me email field, and an empty bag on lapis.",
+          "alt": "Three cropped mobile states: ordering with a free ring sizer in three numbered steps (next day in Tehran, 2 to 4 days by Post), a pendant sold out until the next cast after Nowruz with a notify-me email field, and an empty bag on lapis.",
           "caption": "No size yet, sold out, empty. Each one ends on something the customer can do.",
           "width": "wide"
         },
@@ -293,7 +294,54 @@
             },
             {
               "title": "Teal moved off white",
-              "body": "Firuze teal (#2BB5A8) is 2.5:1 on white. It now appears only on lapis or black. On white, the Persian names use a darker teal, #127A70, at 5.2:1."
+              "body": "Firuze teal (#2BB5A8) is 2.5:1 on white and 4.47:1 on lapis, just under the line. It stays for the big Persian words on lapis. Small text on lapis uses a lighter teal, #5FE0D2 (7.1:1), and on white the Persian names use #127A70 (5.2:1)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "persian",
+      "nav": "In Persian",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "The ring page in Persian, where the sizes run right to left",
+          "body": [
+            "zibb's buyers read Persian first, so the product page, the engraving sheet and the confirmation exist again in Persian. The layout mirrors: sizes go ۴۸ to ۶۰ from the right, arrows point the other way. The photos, the ruler and the logo don't flip.",
+            "My first idea was wrong. I kept the dates as \"7 January\" with Persian digits, and it looked translated. A ring bought in Tehran arrives on 17 Dey. The Persian screens use Jalali dates only. The English screens keep both, Jalali first.",
+            "Engraving was the hard part. The Latin preview is letter-spaced like a hallmark, «L & S 2027». Persian letters join, and spacing them out breaks the joins, so the Persian preview «ل و س ۱۴۰۵» is set without letter-spacing, the way the engraver will cut it."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/b-fa.jpg",
+          "alt": "Three Persian mobile screens on lapis: the product page «سنگ‌فرش» with 18 عیار, 9.6 گرم and sizes ۴۸ to ۶۰, the engraving sheet with «ل و س ۱۴۰۵» on a gold band and a ۱۰ از ۱۲ counter, and the confirmation «حلقه‌تان روی میز کار است.» with a timeline from 13 Azar to 17 Dey.",
+          "caption": "Product, engraving, confirmation. Weight and karat sit right under the name, where a Tehran buyer looks first.",
+          "width": "full"
+        },
+        {
+          "type": "compare",
+          "heading": "Same product page, English and Persian",
+          "before": {
+            "src": "img/c-en.jpg",
+            "caption": "English: price in toman, date in Dey with the Gregorian date after it."
+          },
+          "after": {
+            "src": "img/c-fa.jpg",
+            "caption": "Persian: Persian digits, Jalali date only, and the size row read from the right."
+          }
+        },
+        {
+          "type": "callouts",
+          "items": [
+            {
+              "title": "I'm not sure when to fix the price",
+              "body": "The price follows the day's gold rate and is fixed when you pay. For a piece that takes three weeks, the atelier carries the risk if gold goes up. I'd ask the owner whether a deposit makes more sense."
+            },
+            {
+              "title": "Persian engraving needs its own limit",
+              "body": "Twelve Latin letters and twelve Persian letters don't take the same space on a band. I kept one limit for now. The engraver should check it on real rings."
             }
           ]
         }
