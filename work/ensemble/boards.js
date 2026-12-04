@@ -5,7 +5,8 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const BRANDS = ['docket', 'kin', 'ligne'];
 const NAME = { docket: 'Docket', kin: 'Kin', ligne: 'Ligne' };
 const FONT = { docket: 'General Sans', kin: 'Young Serif', ligne: 'Big Shoulders' };
-const PLATFORM = { docket: 'B2B web app', kin: 'Mobile, iOS + Android', ligne: 'Mobile, iOS + Android' };
+/* Platforms, people, places and numbers below match work/docket, work/kin and work/ligne case.json. Names never cross products. */
+const PLATFORM = { docket: 'Web app (desktop)', kin: 'iOS app + nurse web view', ligne: 'iOS app, widgets, Live Activity' };
 
 /* ---------- WCAG contrast, computed from live tokens ---------- */
 function hexOf(v) {
@@ -36,25 +37,25 @@ window.__contrast = [];
 /* ---------- content per brand ---------- */
 const C = {
   docket: {
-    field: ['Lease reference', '<span class="field-value is-mono">BX-2291</span>', 'From the data room index'],
-    chips: [['All clauses', 1], ['Needs review', 0], ['Signed', 0]],
-    row: [ic('doc'), 'Break clause', 'Every 36 months', '<span class="badge badge-signal">' + ic('spark') + 'Check</span>'],
-    banner: ['4 values need a second look', 'AI read them from scans.'],
+    field: ['Co-ownership arrears', '<span class="field-value is-mono">€6,941.20</span>', 'Handwritten note, page 87'],
+    chips: [['Needs you', 1], ['To confirm', 0], ['Verified', 0]],
+    row: [ic('doc'), 'Deposit to bid', '€18,000 · calculated, p. 12', '<span class="badge badge-signal">' + ic('spark') + 'Check this</span>'],
+    banner: ['Page 87 has two totals', 'One typed, one in pen.'],
     cta: 'Confirm 12 values',
   },
   kin: {
-    field: ['Temperature', '<span class="field-value">37.8 °C</span>', 'Taken at 21:40'],
-    chips: [['Nausea', 1], ['Fatigue', 0], ['Pain', 0]],
-    row: ['<span class="avatar avatar-sm" style="width:40px;height:40px">AL</span>', 'Amélie Laurent', 'Nurse · replied at 09:12', ic('cr')],
-    banner: ['Amélie reads check-ins daily', 'Every morning before 10:00.'],
-    cta: 'Start evening check-in',
+    field: ['Check-in reminder', '<span class="field-value">9:00</span>', 'Every morning, after breakfast'],
+    chips: [['Tiredness', 1], ['Mouth sores', 0], ['Pain', 0]],
+    row: ['<span class="avatar avatar-sm" style="width:40px;height:40px">CM</span>', 'Claire Martin', 'Nurse · read at 10:42', ic('cr')],
+    banner: ['Claire read your check-in', 'Today at 10:42 · Nurse, day unit'],
+    cta: 'Start check-in',
   },
   ligne: {
-    field: ['To', '<span class="field-value">La Défense</span>', 'Leaving from Châtelet'],
-    chips: [['Fastest', 1], ['Fewer changes', 0], ['Step-free', 0]],
-    row: [ic('train'), 'Line 1, direct', 'Leaves 08:42 · 19 min', '<span class="badge badge-success">On time</span>'],
-    banner: ['RER A: 1 train in 2 today', 'Strike until 20:00. Line 1 runs.'],
-    cta: 'See other routes',
+    field: ['To', '<span class="field-value">Parvis de La Défense</span>', 'From Saint-Denis'],
+    chips: [['Plan B', 1], ['Plan C', 0], ['Usual', 0]],
+    row: [ic('train'), 'Metro 12, then 1', 'Leave 07:53 · 59 min', '<span class="badge badge-success">Runs</span>'],
+    banner: ['RER B: 1 train in 3', 'Strike until 20:00 today.'],
+    cta: 'Start Plan B',
   },
 };
 function fieldHTML(b, extra = '') {
@@ -92,9 +93,9 @@ build.cover = () => {
 
 build.thumb = () => {
   const t = {
-    docket: ['Confirm value', 'Needs review', '<span class="badge badge-signal">' + ic('spark') + 'AI read</span>'],
-    kin: ['Send check-in', 'Nausea', '<span class="badge badge-primary">Seen by nurse</span>'],
-    ligne: ['See routes', 'Fastest', '<span class="badge badge-warning">' + ic('alert') + '1 in 2</span>'],
+    docket: ['Confirm 12 values', 'Needs you', '<span class="badge badge-signal">' + ic('spark') + 'Check this</span>'],
+    kin: ['Start check-in', 'Tiredness', '<span class="badge badge-primary">Read by Claire</span>'],
+    ligne: ['Start Plan B', 'Plan B', '<span class="badge badge-warning">' + ic('alert') + '1 train in 3</span>'],
   };
   $('#th-cards').innerHTML = BRANDS.map(b => `
     <div class="th-card" data-brand="${b}">
@@ -109,9 +110,9 @@ build.thumb = () => {
 
 build.scope = () => {
   const S = {
-    docket: ['Paralegals and asset managers checking leases before a property sale.', 'At a desk, two screens, 40 documents in a data room, a closing date on Friday.', 'Make AI-read values fast to check and impossible to trust blindly.'],
-    kin: ['Patients between chemotherapy cycles, the people caring for them, and their nurses.', 'On the sofa at 22:00, tired, maybe nauseous, typing with one thumb.', 'Ask about symptoms without frightening anyone. Flag what a nurse must see.'],
-    ligne: ['People commuting in Paris on strike days and during engineering works.', 'Walking fast to a platform, one hand on a bag, signal coming and going.', 'Say what runs and the next best route in a single glance.'],
+    docket: ['Analysts and paralegals preparing bids on seized property at court auctions in Île-de-France.', 'At a desk, a 140-page auction file open, a hearing at Bobigny in seven weeks.', 'Show each fact the AI read next to its sentence, and the name of who checked it.'],
+    kin: ['People between chemotherapy sessions, the family who help them, and the nurses who follow them.', 'At home in the morning, tired, maybe nauseous, answering with one thumb.', 'Four plain questions a day. If an answer needs a call, say who to call.'],
+    ligne: ['Paris commuters on strike days, works and incidents.', 'At home at 06:30, before leaving. Then walking to Metro 12 with one hand free.', 'Give one time to leave and a plan B before you reach the platform.'],
   };
   $('#scope-cards').innerHTML = BRANDS.map(b => `
     <div class="tile sc-card" data-brand="${b}">
@@ -202,7 +203,7 @@ build.fixes = () => {
 
 
 /* ===================== round 2 builders ===================== */
-const SB = `<div class="sb"><span>9:41</span><span class="sb-r">
+const SB = (t = '9:41') => `<div class="sb"><span>${t}</span><span class="sb-r">
   <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
   <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0113 0M4 7a6 6 0 018 0"/><circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg>
   <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2.5" y="2.5" width="17" height="8" rx="2" fill="currentColor"/><rect x="25" y="4.5" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".45"/></svg>
@@ -213,12 +214,12 @@ const radio = (on) => `<span style="width:22px;height:22px;border-radius:50%;box
 
 build.type = () => {
   const rows = [
-    ['display-s', '36 / 44', 'brand', { docket: 'Review 12 leases', kin: 'Good evening, Inès', ligne: 'Leave by 08:42' }],
-    ['headline-m', '28 / 36', 'brand', { docket: 'Break clause', kin: 'How is the nausea?', ligne: 'Line 13 is disrupted' }],
-    ['title-l', '22 / 28', 'shared', { docket: 'Lease BX-2291', kin: 'Evening check-in', ligne: 'Châtelet to La Défense' }],
-    ['body-l', '16 / 24', 'shared', { docket: 'The tenant may leave at the end of each three-year period with six months’ notice.', kin: 'Pick the answer closest to how today feels. There are no wrong answers.', ligne: 'Line 1 runs normally. It takes 5 minutes longer and is less crowded.' }],
-    ['label-l', '14 / 20', 'shared', { docket: 'Extracted from page 12', kin: 'Seen by Amélie at 09:12', ligne: 'Updated 08:31' }],
-    ['data', '14 / 20 mono', 'shared', { docket: '€51,000 a year', kin: '37.8 °C · 21:40', ligne: '08:42 → 09:01' }],
+    ['display-s', '36 / 44', 'brand', { docket: '12 need you', kin: 'Good morning, Mina.', ligne: 'Leave at 07:53' }],
+    ['headline-m', '28 / 36', 'brand', { docket: 'Deposit to bid', kin: 'How are you today?', ligne: 'RER B: 1 train in 3' }],
+    ['title-l', '22 / 28', 'shared', { docket: 'Lot 3, Saint-Denis', kin: 'Today’s check-in', ligne: 'Home to work' }],
+    ['body-l', '16 / 24', 'shared', { docket: 'The page gives a rule, not an amount: 10% of the €180,000 starting bid.', kin: 'Claire’s team reads check-ins on weekdays, usually before noon.', ligne: 'Metro 12 and Metro 1 run normally. Leave 12 min earlier than usual.' }],
+    ['label-l', '14 / 20', 'shared', { docket: 'Handwritten note · p. 87', kin: 'Read by Claire at 10:42', ligne: 'Updated 07:30' }],
+    ['data', '14 / 20 mono', 'shared', { docket: '€6,941.20', kin: '38.0 °C · 8:53', ligne: '07:53 → 08:52' }],
   ];
   let h = `<div class="hd"></div>${BRANDS.map(b => `<div class="hd" data-brand="${b}" style="flex-direction:column;align-items:flex-start;gap:6px"><span style="font:var(--headline-s)">${NAME[b]}</span><span class="nm">${FONT[b]}${b === 'docket' ? ' 600' : b === 'kin' ? ' 400' : ' 700'}</span></div>`).join('')}`;
   for (const [t, size, kind, ex] of rows) {
@@ -255,8 +256,8 @@ function tag(o, t, x, y) { o.insertAdjacentHTML('beforeend', `<div class="rl-tag
 
 build.anatomy = () => {
   $('#an-btn').innerHTML = `<div class="an-spec" style="left:48px;top:38px" data-brand="docket"><button class="btn btn-filled" id="a-btn">${ic('check')}<span id="a-btn-l">Confirm 12 values</span></button></div>`;
-  $('#an-field').innerHTML = `<div class="an-spec" style="left:56px;top:34px;width:236px" data-brand="kin"><div class="field" id="a-f"><label class="field-label" id="a-fl">Temperature</label><div class="field-control" id="a-fc"><span class="field-value" id="a-fv">37.8</span><span style="font:var(--body-l);color:var(--on-surface-var)" id="a-fu">°C</span></div><p class="field-helper" id="a-fh">Use the thermometer from your kit.</p></div></div>`;
-  $('#an-row').innerHTML = `<div class="an-spec" style="left:40px;top:44px;width:290px" data-brand="ligne"><div class="list-row" id="a-r" style="box-shadow:0 0 0 1px var(--outline-var);border-radius:2px"><span class="list-lead" id="a-rl">${ic('train')}</span><span class="list-body" id="a-rb"><span class="list-title">Line 1, direct</span><span class="list-sub">08:42 · 19 min</span></span><span class="list-trail" id="a-rt"><span class="badge badge-success">On time</span></span></div></div>`;
+  $('#an-field').innerHTML = `<div class="an-spec" style="left:56px;top:34px;width:236px" data-brand="kin"><div class="field" id="a-f"><label class="field-label" id="a-fl">Note for Mina</label><div class="field-control" id="a-fc"><span class="field-value" id="a-fv">Rest when you can</span></div><p class="field-helper" id="a-fh">Mina sees this with your name.</p></div></div>`;
+  $('#an-row').innerHTML = `<div class="an-spec" style="left:40px;top:44px;width:290px" data-brand="ligne"><div class="list-row" id="a-r" style="box-shadow:0 0 0 1px var(--outline-var);border-radius:2px"><span class="list-lead" id="a-rl">${ic('train')}</span><span class="list-body" id="a-rb"><span class="list-title">Metro 12, then 1</span><span class="list-sub">Leave 07:53 · 59 min</span></span><span class="list-trail" id="a-rt"><span class="badge badge-success">Runs</span></span></div></div>`;
 };
 window.after = window.after || {};
 window.after.anatomy = () => {
@@ -293,9 +294,9 @@ build.states = () => {
     ['Tonal', st => btn('tonal', st), 'is-loading', 'Loading'],
     ['Outlined', st => btn('outlined', st), 'is-loading', 'Loading'],
     ['Text', st => btn('text', st), 'is-loading', 'Loading'],
-    ['Field', st => st === 'is-pressed' ? '<span class="na">same as focus</span>' : `<div class="field ${st.replace('is-loading', '')}"><div class="field-control">${st === 'is-hover' || st === 'is-focus' || st === 'is-error' ? '<span class="field-value is-mono">BX-2291</span>' : st === 'is-disabled' ? '<span class="field-value is-mono">BX-2291</span>' : '<span class="field-value field-placeholder">Lease ref.</span>'}</div></div>`, 'is-error', 'Error'],
-    ['Chip', st => `<span class="chip ${st}">${st === 'is-selected' ? ic('check') : ''}Signed</span>`, 'is-selected', 'Selected'],
-    ['List row', st => `<div class="list-row ${st}"><span class="list-lead">${ic('doc', 'ens-icon-sm')}</span><span class="list-body"><span class="list-title" style="font:var(--body-m)">Lease</span></span></div>`, 'is-selected', 'Selected'],
+    ['Field', st => st === 'is-pressed' ? '<span class="na">same as focus</span>' : `<div class="field ${st.replace('is-loading', '')}"><div class="field-control">${st === 'is-hover' || st === 'is-focus' || st === 'is-error' ? '<span class="field-value is-mono">RG 26/00412</span>' : st === 'is-disabled' ? '<span class="field-value is-mono">RG 26/00412</span>' : '<span class="field-value field-placeholder">Case number</span>'}</div></div>`, 'is-error', 'Error'],
+    ['Chip', st => `<span class="chip ${st}">${st === 'is-selected' ? ic('check') : ''}Needs you</span>`, 'is-selected', 'Selected'],
+    ['List row', st => `<div class="list-row ${st}"><span class="list-lead">${ic('doc', 'ens-icon-sm')}</span><span class="list-body"><span class="list-title" style="font:var(--body-m)">Sale terms</span></span></div>`, 'is-selected', 'Selected'],
   ];
   const states = ['', 'is-hover', 'is-focus', 'is-pressed', 'is-disabled'];
   let h = `<div></div>${cols.map((c, i) => `<div class="ch">${c}</div>`).join('')}`;
@@ -304,15 +305,15 @@ build.states = () => {
   }
   $('#st').innerHTML = h.replace('<div class="rh">Filled', '<div class="rh">Filled');
   $('#st').querySelectorAll('.rh .lab').forEach(x => x.remove());
-  const strip = ['kin', 'ligne'].map(b => `<div class="rh" style="font:600 15px/20px 'General Sans'">Filled<div class="lab" style="font-size:12px">${NAME[b]}</div></div>` + [...states, 'is-loading'].map(st => `<div class="cell" data-brand="${b}" style="background:none">${btn('filled', st, b === 'kin' ? 'Send' : 'Go')}</div>`).join('')).join('');
+  const strip = ['kin', 'ligne'].map(b => `<div class="rh" style="font:600 15px/20px 'General Sans'">Filled<div class="lab" style="font-size:12px">${NAME[b]}</div></div>` + [...states, 'is-loading'].map(st => `<div class="cell" data-brand="${b}" style="background:none">${btn('filled', st, b === 'kin' ? 'Send' : 'Start')}</div>`).join('')).join('');
   $('#st-strip').outerHTML = `<div class="tile st" style="margin-top:20px;padding-top:22px;padding-bottom:22px"><div style="grid-column:1/-1" class="lab">The same filled row, Kin and Ligne. No extra work per brand.</div>${strip}</div>`;
 };
 
 build.swap = () => {
   const S = {
-    docket: { banner: ['Signature page missing', 'Page 31 has no signature. Ask the notary for the signed copy.'], toast: ['12 values confirmed', 'Undo'], btn: ['Confirm value', 'Edit'], chips: ['Needs review', 'Signed'], field: ['Rent review date', '31/02/2027', 'That date doesn’t exist. Check the day and month.'], tabs: ['Clauses', 'Parties', 'Source'] },
-    kin: { banner: ['Dose not logged since Tuesday', 'Log today’s tablets so Amélie sees the full week.'], toast: ['Check-in sent to Amélie', 'View'], btn: ['Send check-in', 'Not now'], chips: ['Nausea', 'Fatigue'], field: ['Temperature', '73.8 °C', 'That looks too high. Check the number and try again.'], tabs: ['Today', 'This week', 'Notes'] },
-    ligne: { banner: ['Line 13: 1 train in 3', 'Strike until 20:00. Line 14 runs normally.'], toast: ['Route saved', 'Undo'], btn: ['Start route', 'Other routes'], chips: ['Fastest', 'Step-free'], field: ['From', 'Chatelet Les Hals', 'No station with that name. Pick one from the list.'], tabs: ['Routes', 'Lines', 'Saved'] },
+    docket: { banner: ['We couldn’t read page 47', 'Two facts are missing. Upload a clearer copy or type them in.'], toast: ['12 values confirmed', 'Undo'], btn: ['Save and verify', 'Cancel'], chips: ['Needs you', 'Verified'], field: ['Hearing date', '31/02/2027', 'No such date. Check the day and month.'], tabs: ['Facts', 'Comments', 'History'] },
+    kin: { banner: ['Not sent yet', 'You’re offline. Your answers are safe on this phone for now.'], toast: ['Sent to Claire’s team', 'View'], btn: ['Start check-in', 'Finish later'], chips: ['Tiredness', 'Pain'], field: ['Call logged at', '25:10', 'No such time. Use 24-hour time, like 9:19.'], tabs: ['Today', 'My weeks', 'Care team'] },
+    ligne: { banner: ['RER B: 1 train in 3', 'Strike until 20:00. Metro 12 and Metro 1 run normally.'], toast: ['Plan B started', 'Undo'], btn: ['Start Plan B', 'Compare'], chips: ['Plan B', 'Usual'], field: ['From', 'Front Populare', 'No station with that name. Pick one from the list.'], tabs: ['Today', 'Lines', 'Routines'] },
   };
   $('#swp').innerHTML = BRANDS.map(b => { const s = S[b]; return `
     <div class="swc" data-brand="${b}">
@@ -330,17 +331,17 @@ build.a11y = () => {
   const fr = BRANDS.map(b => fmt(ratio(tok(b, '--focus'), tok(b, '--surface-dim'))));
   $('#ay').innerHTML = `
   <div class="tile"><div><h3 class="h3">A focus ring you can see in every brand</h3><p class="p">2 px, offset 2 px, in the brand’s focus colour. On each brand’s dimmed surface: ${fr.join(', ')}. Docket clears 3:1 by a hair, so it’s on the watch list.</p></div>
-    <div class="demo" style="background:none;padding:0;gap:12px;display:grid;grid-template-columns:repeat(3,1fr)">${BRANDS.map(b => `<div data-brand="${b}" style="background:var(--surface-dim);border-radius:14px;padding:22px 18px;flex:1;display:grid;place-items:center"><button class="btn btn-outlined is-focus btn-compact">${{ docket: 'Open page 12', kin: 'Call the unit', ligne: 'Start route' }[b]}</button></div>`).join('')}</div></div>
+    <div class="demo" style="background:none;padding:0;gap:12px;display:grid;grid-template-columns:repeat(3,1fr)">${BRANDS.map(b => `<div data-brand="${b}" style="background:var(--surface-dim);border-radius:14px;padding:22px 18px;flex:1;display:grid;place-items:center"><button class="btn btn-outlined is-focus btn-compact">${{ docket: 'Open page 87', kin: 'Call the day unit', ligne: 'Start Plan B' }[b]}</button></div>`).join('')}</div></div>
   <div class="tile"><div><h3 class="h3">48 dp targets, even when the shape is smaller</h3><p class="p">The chip is 32 tall and the icon button 40 wide, but each one catches a tap across the full 48.</p></div>
     <div class="demo" data-brand="kin" style="gap:36px;justify-content:center">
-      <span style="display:grid;justify-items:center;gap:10px"><span class="hit" style="height:48px;padding:0"><span class="chip">Fatigue</span></span><span class="hit-lab">32 → 48</span></span>
+      <span style="display:grid;justify-items:center;gap:10px"><span class="hit" style="height:48px;padding:0"><span class="chip">Tiredness</span></span><span class="hit-lab">32 → 48</span></span>
       <span style="display:grid;justify-items:center;gap:10px"><span class="hit" style="width:48px;height:48px"><button class="icon-btn">${ic('more')}</button></span><span class="hit-lab">40 → 48</span></span>
       <span style="display:grid;justify-items:center;gap:10px"><span class="hit" style="height:48px"><button class="btn btn-text">Skip</button></span><span class="hit-lab">48</span></span>
     </div></div>
   <div class="tile"><div><h3 class="h3">Never colour alone</h3><p class="p">Every status has a word, and usually an icon. Selected chips get a check. Errors get an icon and a sentence.</p></div>
     <div class="demo" data-brand="docket" style="gap:10px">
-      <span class="badge badge-signal">${ic('spark')}Check</span><span class="badge badge-success">${ic('check')}Confirmed</span><span class="badge badge-warning">${ic('alert')}Expires soon</span><span class="badge badge-error">${ic('error')}Missing</span>
-      <span class="chip is-selected">${ic('check')}Needs review</span>
+      <span class="badge badge-signal">${ic('spark')}Check this</span><span class="badge badge-success">${ic('check')}Verified</span><span class="badge badge-warning">${ic('alert')}2 sources</span><span class="badge badge-error">${ic('error')}Not found</span>
+      <span class="chip is-selected">${ic('check')}Needs you</span>
     </div></div>
   <div class="tile"><div><h3 class="h3">Text can grow, motion can stop</h3><p class="p">Rows use min-height, never a fixed height, so 200% text wraps instead of clipping. Animations respect the system setting.</p></div>
     <pre class="code"><span class="k">.list-row</span>{ min-height:56px; }  <span class="c">/* not height */</span>
@@ -350,68 +351,68 @@ build.a11y = () => {
 };
 
 build['pattern-docket'] = () => {
-  const rows = [['Tenant', 'Maison Verlaine SAS', 1, 'ok'], ['Annual rent', '€51,000', 4, 'ok'], ['Indexation', 'ILC, every year', 4, 'check'], ['Break clause', 'Every 3 years, 6 months’ notice', 12, 'check', 1], ['Deposit', '3 months’ rent', 6, 'ok'], ['Lease ends', '30 Sep 2033', 2, 'ok']];
-  $('#pd-spec').innerHTML = `<div class="win" data-brand="docket" style="position:relative"><div class="win-bar"><i></i><i></i><i></i><span class="url">app.docket.example/leases/bx-2291</span></div>
+  const rows = [['Starting bid', '€180,000', '12', 'ok'], ['Deposit to bid', '€18,000, calculated', '12', 'check'], ['Hearing', '21 Jan 2027', '2', 'ok'], ['Hearing time', '13:30, handwritten', '2', 'check'], ['Occupancy', 'Vacant or occupied', 'PV 4', 'check'], ['Co-ownership arrears', '€6,412.38', '87', 'check', 1]];
+  $('#pd-spec').innerHTML = `<div class="win" data-brand="docket" style="position:relative"><div class="win-bar"><i></i><i></i><i></i><span class="url">docket.concept/dossiers/saint-denis-gabriel-peri-14/review</span></div>
     <div style="padding:20px 24px 24px;display:grid;gap:16px">
-      <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font:var(--label-m);color:var(--on-surface-var)">Lease BX-2291 · 14 rue de Rivoli, 75001</div><div style="font:var(--headline-s);margin-top:2px">Extracted values</div></div><span class="badge badge-signal" data-pin="3">${ic('spark')}2 to check</span></div>
-      <table class="table table-compact" style="border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--outline-var)"><thead><tr><th>Clause</th><th>Value</th><th class="num">Page</th><th>Status</th></tr></thead><tbody>
-      ${rows.map(r => `<tr class="${r[4] ? 'is-selected' : ''}"><td style="font-weight:500">${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td><td>${r[3] === 'ok' ? `<span class="badge badge-success">${ic('check')}Confirmed</span>` : `<span class="badge badge-signal" ${r[4] ? 'data-pin="1"' : ''}>${ic('spark')}Check</span>`}</td></tr>`).join('')}
+      <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font:var(--label-m);color:var(--on-surface-var)">Lot 3 · 14 rue Gabriel Péri, Saint-Denis · TJ Bobigny</div><div style="font:var(--headline-s);margin-top:2px">Facts</div></div><span class="badge badge-signal" data-pin="3">${ic('spark')}12 need you</span></div>
+      <table class="table table-compact" style="border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--outline-var)"><thead><tr><th>Fact</th><th>Value</th><th class="num">Page</th><th>Status</th></tr></thead><tbody>
+      ${rows.map(r => `<tr class="${r[4] ? 'is-selected' : ''}"><td style="font-weight:500">${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td><td>${r[3] === 'ok' ? `<span class="badge badge-success">${ic('check')}Verified</span>` : `<span class="badge badge-signal" ${r[4] ? 'data-pin="1"' : ''}>${ic('spark')}Check this</span>`}</td></tr>`).join('')}
       </tbody></table>
       <div class="card" style="display:grid;gap:14px;padding:20px;box-shadow:inset 0 0 0 1px var(--outline-var), inset 4px 0 0 var(--secondary)">
-        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font:var(--title-m)">Break clause</span><a class="btn btn-text btn-compact" style="min-height:32px">${ic('link', 'ens-icon-sm')}Open page 12</a></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-          <div><div class="lab" style="margin-bottom:6px">AI read</div><div style="font:var(--body-l)">Every 3 years, with 6 months’ notice</div></div>
-          <div data-pin="2" data-side="l"><div class="lab" style="margin-bottom:6px">Lease says, page 12</div><div style="font:italic 400 14px/21px var(--font-body);color:var(--on-surface-var);padding-left:12px;box-shadow:inset 2px 0 0 var(--outline)">« Le preneur aura la faculté de donner congé à l’expiration de chaque période triennale, avec un préavis de six mois. »</div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font:var(--title-m)">Co-ownership arrears</span><a class="btn btn-text btn-compact" style="min-height:32px">${ic('link', 'ens-icon-sm')}Open page 87</a></div>
+        <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:16px">
+          <div><div class="lab" style="margin-bottom:6px">AI read</div><div style="font:var(--body-l)">€6,412.38, the typed total</div><div style="font:var(--body-m);color:var(--secondary-ink);margin-top:6px;font-weight:600">Check this: handwritten note beside the amount</div></div>
+          <div data-pin="2" data-side="l"><div class="lab" style="margin-bottom:6px">Letter from the managing agent, page 87</div><div style="font:italic 400 14px/21px var(--font-body);color:var(--on-surface-var);padding-left:12px;box-shadow:inset 2px 0 0 var(--outline)">« Total dû : 6 412,38 € »<br>In pen, beside it: « 6 941,20 € au 18/10 »</div></div>
         </div>
-        <div style="display:flex;gap:8px"><button class="btn btn-filled btn-compact" data-pin="4">${ic('check', 'ens-icon-sm')}Confirm value</button><button class="btn btn-outlined btn-compact">Edit value</button></div>
+        <div style="display:flex;gap:8px"><button class="btn btn-filled btn-compact">${ic('check', 'ens-icon-sm')}Accept</button><button class="btn btn-outlined btn-compact" data-pin="4">${ic('edit', 'ens-icon-sm')}Edit</button></div>
       </div></div></div>`;
   $('#pd-notes').innerHTML = pinsHTML([
-    ['Orange means one thing', 'A machine read this and no person has confirmed it. Once confirmed, the orange goes.'],
-    ['The proof sits next to the claim', 'The clause in the lease’s own words, with its page, one click from the original.'],
-    ['No confidence score', '“87% sure” invites trust nobody can calibrate. A value is checked, or it isn’t.'],
-    ['The button names the act', 'Confirm value, not OK. Edit value stays one step away.'],
+    ['Orange means one thing', 'A person is needed. Once someone accepts or edits the fact, the orange goes.'],
+    ['The proof sits next to the claim', 'The typed total and the pen note from page 87, one click from the scan.'],
+    ['A reason, not a score', '“Check this: handwritten note” says what to look at. A percentage wouldn’t.'],
+    ['Two keys, two acts', 'Accept or Edit. Both have a shortcut, so the hand stays on the keyboard.'],
   ]) + builtHTML(['table', 'badge-signal', 'card', 'btn-filled', 'btn-outlined', 'btn-text']);
 };
 
 build['pattern-kin'] = () => {
-  const opts = [['None', 'No nausea at all'], ['Mild', 'I notice it, but I’m eating as usual'], ['Moderate', 'I’m eating less than usual'], ['Severe', 'I can barely eat or drink', 1]];
-  $('#pk-phone').innerHTML = SB + `
-    <div class="top-bar" style="min-height:56px;padding-top:0"><button class="icon-btn">${ic('cl')}</button><span class="top-bar-title" style="font:var(--title-m)">Evening check-in</span><span style="font:var(--label-l);color:var(--on-surface-var);margin-right:16px">3 of 5</span></div>
-    <div style="padding:0 20px"><div class="progress-steps"><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i></i><i></i></div></div>
-    <div style="padding:28px 20px 8px"><h1 style="margin:0;font:var(--headline-m)">How is the nausea right now?</h1><p style="margin:8px 0 0;font:var(--body-l);color:var(--on-surface-var)">Pick the one closest to tonight.</p></div>
-    <div class="list" style="padding:8px 4px">${opts.map((o, i) => `<div class="list-row ${o[2] ? 'is-selected' : ''}" ${i === 1 ? 'data-pin="1" data-side="l"' : o[2] ? 'data-pin="2" data-side="l"' : ''} style="border-radius:16px;margin:2px 0"><span class="list-body"><span class="list-title" style="font-weight:${o[2] ? 600 : 400}">${o[0]}</span><span class="list-sub">${o[1]}</span></span><span class="list-trail">${radio(o[2])}</span></div>`).join('')}</div>
-    <div style="padding:8px 20px 0"><div class="banner">${ic('heart')}<div class="banner-body"><p class="banner-title" data-pin="3" data-side="l2">Amélie will see this by 10:00 tomorrow</p><p class="banner-text" data-pin="4" data-side="l2">If you can’t keep fluids down for 24 hours, call the day unit. The number is in Care team.</p></div></div></div>
-    <div style="position:absolute;left:20px;right:20px;bottom:34px"><button class="btn btn-filled btn-block">Next: fatigue</button></div><div class="hi"></div>`;
+  const opts = [['About as usual', 'Close to my normal'], ['Tired, but managing', 'Slower than usual', 1], ['Not good', 'Struggling today'], ['Very unwell', 'I need help today']];
+  $('#pk-phone').innerHTML = SB('8:51') + `
+    <div class="top-bar" style="min-height:56px;padding-top:0"><button class="icon-btn">${ic('cl')}</button><span class="top-bar-title" style="font:var(--title-m)">Today’s check-in</span><span style="font:var(--label-l);color:var(--on-surface-var);margin-right:16px">1 of 4</span></div>
+    <div style="padding:0 20px"><div class="progress-steps"><i class="is-done"></i><i></i><i></i><i></i></div></div>
+    <div style="padding:28px 20px 8px"><h1 style="margin:0;font:var(--headline-m)" data-pin="1" data-side="l">How are you today, Mina?</h1></div>
+    <div style="padding:8px 20px 0"><div class="banner" data-pin="3" data-side="l">${ic('heart')}<div class="banner-body"><p class="banner-title">Claire’s team reads this</p><p class="banner-text">On weekdays, usually before noon. Feeling worse before then? Call the day unit.</p></div></div></div>
+    <div class="list" style="position:absolute;left:4px;right:4px;bottom:96px">${opts.map((o, i) => `<div class="list-row ${o[2] ? 'is-selected' : ''}" ${i === 3 ? 'data-pin="2" data-side="l"' : ''} style="border-radius:16px;margin:2px 0"><span class="list-body"><span class="list-title" style="font-weight:${o[2] ? 600 : 400}">${o[0]}</span><span class="list-sub">${o[1]}</span></span><span class="list-trail">${radio(o[2])}</span></div>`).join('')}</div>
+    <div style="position:absolute;left:20px;right:20px;bottom:34px"><button class="btn btn-text btn-block" data-pin="4" data-side="l">${ic('mic')}Say it instead</button></div><div class="hi"></div>`;
   $('#pk-notes').innerHTML = pinsHTML([
-    ['Words, not a 0 to 10 scale', 'Each step says what it means for eating, loosely after the CTCAE nausea grades, so two people mean the same thing by “moderate”.'],
-    ['No red for a symptom', 'Severity is carried by order and words. Red is kept for one case only: call now.'],
-    ['Say who sees it, and when', '“Amélie will see this by 10:00 tomorrow” replaces “Your answer has been recorded”.'],
-    ['One clear threshold', 'The banner gives the single rule that changes what to do tonight, and where the number is.'],
-  ]) + builtHTML(['top-bar', 'progress-steps', 'list-row', 'banner', 'btn-filled']);
+    ['Her normal, not a scale', 'Each answer compares today with her usual day. No 0 to 10, no clinical grades to learn.'],
+    ['No red for a symptom', 'Even “Very unwell” is a plain row. Only the call screen gets colour, and its button stays green.'],
+    ['Say who reads it, and when', 'A team with a name and a time replaces “Your answer has been recorded”.'],
+    ['One tap moves on', 'Answers sit low, in thumb reach, and advance to question 2. Voice is always there.'],
+  ]) + builtHTML(['top-bar', 'progress-steps', 'banner', 'list-row', 'btn-text']);
 };
 
 build['pattern-ligne'] = () => {
-  const routes = [['train', 'Line 1, direct', '19 min · every 3 min', '<span class="badge badge-success">Runs normally</span>', 1], ['train', 'RER A', '14 min · 1 train in 2', '<span class="badge badge-warning" data-pin="2">' + ic('alert') + 'Strike</span>'], ['walk', 'Line 14, then Line 1', '24 min · 1 change', '<span class="badge badge-success">Runs normally</span>']];
-  $('#pl-phone').innerHTML = SB + `
-    <div class="top-bar" style="min-height:56px;padding-top:0"><button class="icon-btn">${ic('cl')}</button><span class="top-bar-title" style="font:var(--title-m)">Châtelet → La Défense</span><button class="icon-btn">${ic('swap')}</button></div>
-    <div style="padding:12px 20px 0"><div style="font:var(--label-l);color:var(--on-surface-var)">Best route now</div><div style="font:var(--display-m);margin-top:6px;display:inline-block" data-pin="1">Leave 08:42</div><div style="font:var(--body-l);color:var(--on-surface-var);margin-top:6px" ><span data-pin="4">Arrive 09:01 · Line 1, direct</span></div></div>
-    <div style="padding:20px 20px 4px"><div class="banner banner-warning" data-pin="3" data-side="l">${ic('alert')}<div class="banner-body"><p class="banner-title">RER A: 1 train in 2 until 20:00</p><p class="banner-text">Strike today. Platforms at Châtelet are crowded.</p></div></div></div>
+  const routes = [['route', 'Plan B: Metro 12, then 1', 'Arrive 08:52–08:59 · not on strike', '<span class="badge badge-success">Runs</span>', 1], ['train', 'Usual: RER B, then RER A', 'Arrive 08:50–09:25 · 1 train in 3', '<span class="badge badge-warning" data-pin="2">' + ic('alert') + 'Strike</span>'], ['walk', 'Plan C: Metro 13, then 1', 'Arrive 08:55–09:08 · 16 min walk', '<span class="badge badge-success">Runs</span>']];
+  $('#pl-phone').innerHTML = SB('07:31') + `
+    <div class="top-bar" style="min-height:56px;padding-top:0"><button class="icon-btn">${ic('cl')}</button><span class="top-bar-title" style="font:var(--title-m)">Home → Work</span><button class="icon-btn">${ic('swap')}</button></div>
+    <div style="padding:12px 20px 0"><div style="font:var(--label-l);color:var(--on-surface-var)">Be there by 09:00 · best plan today</div><div style="font:var(--display-m);margin-top:6px;display:inline-block" data-pin="1">Leave at 07:53</div><div style="font:var(--body-l);color:var(--on-surface-var);margin-top:6px" ><span data-pin="4">12 min earlier than usual</span></div></div>
+    <div style="padding:20px 20px 4px"><div class="banner banner-warning" data-pin="3" data-side="l">${ic('alert')}<div class="banner-body"><p class="banner-title">RER B: 1 train in 3 until 20:00</p><p class="banner-text">Strike today. Your usual route could pass your 09:10 limit.</p></div></div></div>
     <div class="list" style="padding:4px 4px 0">${routes.map(r => `<div class="list-row ${r[4] ? 'is-selected' : ''}" style="border-radius:16px;margin:2px 0;padding-right:12px"><span class="list-lead" ${r[4] ? 'style="background:var(--primary);color:var(--on-primary)"' : ''}>${ic(r[0])}</span><span class="list-body"><span class="list-title" style="font-weight:${r[4] ? 600 : 400}">${r[1]}</span><span class="list-sub">${r[2]}</span></span><span class="list-trail">${r[3]}</span></div>`).join('')}</div>
-    <div style="position:absolute;left:0;right:0;bottom:0"><div style="padding:0 20px 16px"><button class="btn btn-filled btn-block">Start route</button></div>
-    <nav class="nav-bar" style="height:84px;padding-bottom:22px"><a class="nav-item is-selected"><span class="nav-pill">${ic('route')}</span>Routes</a><a class="nav-item"><span class="nav-pill">${ic('train')}</span>Lines</a><a class="nav-item"><span class="nav-pill">${ic('pin')}</span>Saved</a></nav></div><div class="hi"></div>`;
+    <div style="position:absolute;left:0;right:0;bottom:0"><div style="padding:0 20px 16px"><button class="btn btn-filled btn-block">Start Plan B</button></div>
+    <nav class="nav-bar" style="height:84px;padding-bottom:22px"><a class="nav-item is-selected"><span class="nav-pill">${ic('clock')}</span>Today</a><a class="nav-item"><span class="nav-pill">${ic('train')}</span>Lines</a><a class="nav-item"><span class="nav-pill">${ic('route')}</span>Routines</a></nav></div><div class="hi"></div>`;
   $('#pl-notes').innerHTML = pinsHTML([
-    ['The answer first', '“Leave 08:42” is what someone walking to the platform needs. The reason comes second.'],
+    ['The answer first', '“Leave at 07:53” is what someone at home at 06:30 needs. The reason comes second.'],
     ['Disruption lives on the route', 'The strike shows where it changes a decision, not in a separate alerts tab.'],
     ['The same warning as everywhere', 'Docket and Kin use this exact banner. Status is learnt once, across products.'],
-    ['Numbers people say', '24-hour times, minutes as numerals, lines named the way Parisians name them.'],
+    ['Numbers people say', '24-hour times, minutes as numerals, lines named the way Parisians say them: RER&nbsp;B, Metro&nbsp;12.'],
   ]) + builtHTML(['top-bar', 'banner-warning', 'list-row', 'badge', 'btn-filled', 'nav-bar']);
 };
 
 build.voice = () => {
   const V = {
     docket: ['Precise, calm, accountable', [.2, .3, .55], 'Couldn’t save 3 edits. You’re offline. Keep this tab open and they’ll save when you reconnect.'],
-    kin: ['Warm, plain, steady', [.6, .85, .35], 'Your check-in isn’t sent yet. It’s safe on this phone and will go to Amélie when you’re back online.'],
-    ligne: ['Quick, direct, practical', [.75, .45, .95], 'No signal. Times are from 08:31. Pull to refresh when you’re back above ground.'],
+    kin: ['Warm, plain, steady', [.6, .85, .35], 'Saved on your phone. Kin will send it to Claire’s team as soon as you’re back online.'],
+    ligne: ['Quick, direct, practical', [.75, .45, .95], 'No signal. Plan saved at 08:14. It still works: get off at Concorde.'],
   };
   const ends = [['Formal', 'Casual'], ['Reserved', 'Warm'], ['Explains', 'Brief']];
   $('#vc').innerHTML = BRANDS.map(b => `<div class="tile vc" data-brand="${b}"><div><div class="nm">${NAME[b]}</div><div class="tone">${V[b][0]}</div></div>
@@ -425,8 +426,8 @@ build.rules = () => {
     ['Buttons say what happens', 'A verb plus the thing. People should know the result before they tap.', 'Confirm 12 values', 'OK'],
     ['Say what to do next', 'An error with no next step is a dead end.', 'That date doesn’t exist. Check the day and month.', 'Invalid date format.'],
     ['No blame', 'Describe the problem, not the person who met it.', 'That code has expired. We’ve sent a new one.', 'You entered the wrong code.'],
-    ['Numerals, with units', 'Digits are faster to scan, and units stop guessing.', 'Leave in 4 min · €51,000 a year', 'Leave in four minutes · 51000/yr'],
-    ['Key word first', 'People read the first two words. Put the fact there.', 'Line 13: 1 train in 3 until 20:00', 'Due to a social movement, traffic on line 13 is disrupted'],
+    ['Numerals, with units', 'Digits are faster to scan, and units stop guessing.', 'Leave in 3 min · €180,000 starting bid', 'Leave in three minutes · 180000 start'],
+    ['Key word first', 'People read the first two words. Put the fact there.', 'RER B: 1 train in 3 until 20:00', 'Due to a social movement, traffic on RER B is disrupted'],
   ];
   $('#ru').innerHTML = Rr.map((r, i) => `<div class="tile"><span class="rn">0${i + 1}</span><h3>${r[0]}</h3><p class="why">${r[1]}</p>
     <div class="dd do"><svg class="ens-icon"><use href="#i-check"/></svg><span>${r[2]}</span></div>
@@ -440,10 +441,10 @@ build.copyui = () => {
       `<div class="dlg"><h4>Confirm 12 values?</h4><p>You can still edit them until you export the report.</p><div class="acts"><button class="btn btn-text btn-compact">Keep reviewing</button><button class="btn btn-filled btn-compact">Confirm 12 values</button></div></div>`],
     ['kin',
       `<div class="banner banner-error">${ic('error')}<div class="banner-body"><p class="banner-title">WARNING: Severe symptom detected!</p><p class="banner-text">Please contact your healthcare provider immediately.</p></div></div>`,
-      `<div class="banner">${ic('heart')}<div class="banner-body"><p class="banner-title">Amélie will see this by 10:00 tomorrow</p><p class="banner-text">If you can’t keep fluids down for 24 hours, don’t wait for her.</p><div class="banner-actions"><button class="btn btn-text">Call the day unit</button></div></div></div>`],
+      `<div class="banner">${ic('phone')}<div class="banner-body"><p class="banner-title">Please call the day unit this morning.</p><p class="banner-text">You told us you feel very unwell. We’ve also sent your answers to Claire’s team. Calling is still the fastest way.</p><div class="banner-actions"><button class="btn btn-text">Call the day unit</button></div></div></div>`],
     ['ligne',
-      `<div class="banner banner-warning">${ic('alert')}<div class="banner-body"><p class="banner-title">Traffic information</p><p class="banner-text">Due to a social movement, traffic is disrupted on line 13. We apologise for the inconvenience.</p></div></div>`,
-      `<div class="banner banner-warning">${ic('alert')}<div class="banner-body"><p class="banner-title">Line 13: 1 train in 3 until 20:00</p><p class="banner-text">Line 14 runs normally. It’s 4 minutes longer.</p><div class="banner-actions"><button class="btn btn-text">Use Line 14</button></div></div></div>`],
+      `<div class="banner banner-warning">${ic('alert')}<div class="banner-body"><p class="banner-title">Traffic information</p><p class="banner-text">Due to a social movement, traffic is disrupted on RER B. We apologise for the inconvenience.</p></div></div>`,
+      `<div class="banner banner-warning">${ic('alert')}<div class="banner-body"><p class="banner-title">RER B: 1 train in 3 until 20:00</p><p class="banner-text">Plan B via Metro 12 and 1 runs normally. Leave at 07:53, 12 min earlier.</p><div class="banner-actions"><button class="btn btn-text">Start Plan B</button></div></div></div>`],
   ];
   $('#cu').innerHTML = rows.map(([b, before, after]) => `<div class="cu" data-brand="${b}" style="background:none"><span class="bn">${NAME[b]}</span>
     <div class="stage before"><span class="bl2">Before</span>${before}</div><svg class="ens-icon arrow"><use href="#i-ar"/></svg><div class="stage"><span class="bl2">After</span>${after}</div></div>`).join('');

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>zibb case boards</title>
+<style>
+@font-face{font-family:'ZB Shoulders';src:url('fonts/BigShoulders-Bold.ttf');font-weight:700}
+@font-face{font-family:'ZB General';src:url('fonts/GeneralSans-Medium.otf');font-weight:500}
+@font-face{font-family:'ZB Mono';src:url('fonts/GeistMono-Regular.ttf');font-weight:400}
+@font-face{font-family:'ZB Dibaj';src:url('fonts/Dibaj-HighContrastBlack.ttf');font-weight:900}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#444;padding:20px;display:flex;flex-direction:row;flex-wrap:wrap;width:2700px;gap:20px;align-items:flex-start;font-family:'ZB General';-webkit-font-smoothing:antialiased}
+.board{position:relative;overflow:hidden;flex:none}
+img{display:block;width:100%}
+.ph{position:absolute;width:var(--w);padding:calc(var(--w)*.028);background:#0B0B0C;border-radius:calc(var(--w)*.141);box-shadow:0 30px 60px -24px rgba(5,10,40,.6),inset 0 0 0 1.5px rgba(255,255,255,.14)}
+.ph img{border-radius:calc(var(--w)*.115);aspect-ratio:390/844;object-fit:cover;object-position:top}
+.br{position:absolute;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -24px rgba(5,10,40,.5)}
+.br .bar{height:32px;background:#ECEEF3;display:flex;align-items:center;gap:7px;padding:0 14px}
+.br .bar i{width:10px;height:10px;border-radius:50%;background:#C9CCD6}
+.br .bar b{margin-left:auto;margin-right:auto;width:280px;height:18px;border-radius:9px;background:#fff;font:400 10px/18px 'ZB Mono';color:#5C5F68;text-align:center}
+.br .vp{overflow:hidden}
+.lbl{position:absolute;font:500 15px/20px 'ZB General';display:flex;gap:10px;align-items:center}
+.lbl .n{width:28px;height:28px;display:grid;place-items:center;font:400 13px 'ZB Mono'}
+.k .n{background:#0B0B0C;color:#fff}.k{color:#0B0B0C}
+.w .n{background:#fff;color:#1B2F8F}.w{color:#fff}
+.crop{position:absolute;overflow:hidden;border-radius:12px;box-shadow:0 24px 48px -24px rgba(0,0,0,.6)}
+.crop img{position:absolute;left:0;width:calc(390px*var(--k));top:calc(var(--y)*-1px*var(--k))}
+.tag{position:absolute;font:400 12px/16px 'ZB Mono';letter-spacing:.06em;text-transform:uppercase}
+</style></head><body>
+
+<!-- COVER 1200x750 -->
+<section class="board" id="cover" style="width:1200px;height:750px;background:#1B2F8F">
+  <div style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,1fr)"><i style="border-right:1px solid rgba(255,255,255,.1)"></i><i style="border-right:1px solid rgba(255,255,255,.1)"></i><i style="border-right:1px solid rgba(255,255,255,.1)"></i><i style="border-right:1px solid rgba(255,255,255,.1)"></i><i style="border-right:1px solid rgba(255,255,255,.1)"></i><i style="border-right:1px solid rgba(255,255,255,.1)"></i><i style="border-right:1px solid rgba(255,255,255,.1)"></i><i style="border-right:1px solid rgba(255,255,255,.1)"></i><i style="border-right:1px solid rgba(255,255,255,.1)"></i><i style="border-right:1px solid rgba(255,255,255,.1)"></i><i style="border-right:1px solid rgba(255,255,255,.1)"></i><i></i></div>
+  <div class="br" style="left:56px;top:96px;width:720px"><div class="bar"><i></i><i></i><i></i><b>zibb.paris/cabinet/011</b></div><div class="vp" style="height:472px"><img src="out/a-pdp.png"></div></div>
+  <div class="ph" style="--w:232px;left:760px;top:72px;transform:rotate(-3deg)"><img src="out/m-pdp.png"></div>
+  <div class="ph" style="--w:232px;left:928px;top:168px;transform:rotate(4deg)"><img src="out/m-engrave.png"></div>
+</section>
+
+<!-- THUMB 800x600 -->
+<section class="board" id="thumb" style="width:800px;height:600px;background:#0B0B0C">
+  <div class="ph" style="--w:224px;left:168px;top:44px;transform:rotate(-4deg)"><img src="out/m-home.png"></div>
+  <div class="ph" style="--w:224px;left:416px;top:84px;transform:rotate(4deg)"><img src="out/m-pdp.png"></div>
+</section>
+
+<!-- A HOME, full -->
+<section class="board" id="b-home" style="width:1200px;height:1560px;background:#EEF0F6">
+  <div class="br" style="left:48px;top:48px;width:1104px"><div class="bar"><i></i><i></i><i></i><b>zibb.paris</b></div><div class="vp"><img src="out/a-home.png"></div></div>
+</section>
+
+<!-- A COLLECTION -->
+<section class="board" id="b-collection" style="width:1200px;height:976px;background:#1B2F8F">
+  <div class="br" style="left:48px;top:48px;width:1104px"><div class="bar"><i></i><i></i><i></i><b>zibb.paris/cabinet</b></div><div class="vp"><img src="out/a-collection.png"></div></div>
+</section>
+
+<!-- A PDP -->
+<section class="board" id="b-pdp" style="width:1200px;height:860px;background:#EEF0F6">
+  <div class="br" style="left:48px;top:48px;width:1104px"><div class="bar"><i></i><i></i><i></i><b>zibb.paris/cabinet/011</b></div><div class="vp"><img src="out/a-pdp.png"></div></div>
+</section>
+
+<!-- galleries 800x600 -->
+<section class="board" id="g-size" style="width:800px;height:600px;background:#1B2F8F">
+  <div class="br" style="left:40px;top:44px;width:720px"><div class="bar"><i></i><i></i><i></i><b>zibb.paris/cabinet/011</b></div><div class="vp"><img src="out/a-size.png"></div></div>
+</section>
+<section class="board" id="g-bag" style="width:800px;height:600px;background:#EEF0F6">
+  <div class="br" style="left:40px;top:44px;width:720px"><div class="bar"><i></i><i></i><i></i><b>zibb.paris/bag</b></div><div class="vp"><img src="out/a-bag.png"></div></div>
+</section>
+<section class="board" id="g-checkout" style="width:800px;height:600px;background:#0B0B0C">
+  <div class="br" style="left:40px;top:36px;width:720px"><div class="bar"><i></i><i></i><i></i><b>zibb.paris/checkout</b></div><div class="vp"><img src="out/a-checkout.png"></div></div>
+</section>
+<section class="board" id="g-collection-m" style="width:800px;height:600px;background:#1B2F8F">
+  <div class="br" style="left:40px;top:60px;width:720px"><div class="bar"><i></i><i></i><i></i><b>zibb.paris/cabinet</b></div><div class="vp" style="height:448px"><img src="out/a-collection.png"></div></div>
+</section>
+
+<!-- FLOW: 5 phones -->
+<section class="board" id="b-flow" style="width:1200px;height:700px;background:#EEF0F6">
+  <div class="ph" style="--w:200px;left:52px;top:56px"><img src="out/m-home.png"></div>
+  <div class="ph" style="--w:200px;left:276px;top:56px"><img src="out/m-pdp.png"></div>
+  <div class="ph" style="--w:200px;left:500px;top:56px"><img src="out/m-engrave.png"></div>
+  <div class="ph" style="--w:200px;left:724px;top:56px"><img src="out/m-bag.png"></div>
+  <div class="ph" style="--w:200px;left:948px;top:56px"><img src="out/m-confirm.png"></div>
+  <div class="lbl k" style="left:52px;top:584px;width:200px"><span class="n">1</span>Open the cabinet</div>
+  <div class="lbl k" style="left:276px;top:584px;width:200px"><span class="n">2</span>Size, with help</div>
+  <div class="lbl k" style="left:500px;top:584px;width:200px"><span class="n">3</span>Engrave, see it</div>
+  <div class="lbl k" style="left:724px;top:584px;width:200px"><span class="n">4</span>Bag, honest rules</div>
+  <div class="lbl k" style="left:948px;top:584px;width:200px"><span class="n">5</span>On the bench</div>
+</section>
+
+<!-- STATES: frameless crops of the part that changes -->
+<section class="board" id="b-states" style="width:1200px;height:640px;background:#0B0B0C">
+  <div class="crop" style="--k:.8;--y:100;left:60px;top:48px;width:312px;height:480px"><img src="out/s-sizer.png"></div>
+  <div class="crop" style="--k:.9;--y:92;left:420px;top:48px;width:351px;height:457px"><img src="out/s-soldout.png"></div>
+  <div class="crop" style="--k:.7;--y:150;left:819px;top:48px;width:273px;height:329px"><img src="out/s-empty.png"></div>
+  <div class="lbl w" style="left:60px;top:556px"><span class="n">A</span>No size yet: post a sizer first</div>
+  <div class="lbl w" style="left:420px;top:532px"><span class="n">B</span>The cast is sold out</div>
+  <div class="lbl w" style="left:819px;top:404px"><span class="n">C</span>Empty bag</div>
+</section>
+
+<!-- ENGRAVING DETAIL: preview vs error, cropped to the sheet -->
+<section class="board" id="d-engrave" style="width:800px;height:600px;background:#1B2F8F">
+  <div class="crop" style="--k:.9;--y:300;left:37px;top:48px;width:351px;height:432px"><img src="out/m-engrave.png"></div>
+  <div class="crop" style="--k:.9;--y:300;left:412px;top:48px;width:351px;height:432px"><img src="out/s-engrave-err.png"></div>
+  <div class="lbl w" style="left:37px;top:512px"><span class="n">1</span>Preview updates as you type</div>
+  <div class="lbl w" style="left:412px;top:512px"><span class="n">2</span>Says what to type instead</div>
+</section>
+
+<!-- DIRECTIONS (options) -->
+<section class="board" id="o-a" style="width:800px;height:600px;background:#1B2F8F">
+  <span class="tag" style="left:40px;top:32px;color:#fff">Direction A · The cabinet</span>
+  <div class="br" style="left:40px;top:72px;width:600px"><div class="bar"><i></i><i></i><i></i><b>zibb.paris</b></div><div class="vp" style="height:440px"><img src="out/a-home.png"></div></div>
+  <div class="ph" style="--w:184px;left:576px;top:136px"><img src="out/m-home.png"></div>
+</section>
+<section class="board" id="o-b" style="width:800px;height:600px;background:#0D3A2C">
+  <span class="tag" style="left:40px;top:32px;color:#fff">Direction B · The boutique</span>
+  <div class="br" style="left:40px;top:72px;width:600px;background:#0A0B0A"><div class="bar"><i></i><i></i><i></i><b>zibb.paris</b></div><div class="vp" style="height:440px"><img src="out/b-home.png"></div></div>
+  <div class="ph" style="--w:184px;left:576px;top:136px"><img src="out/mb-pdp.png"></div>
+</section>
+
+<!-- COMPARE: same PDP, A vs B -->
+<section class="board" id="c-a" style="width:800px;height:600px;background:#EEF0F6">
+  <span class="tag" style="left:40px;top:28px;color:#0B0B0C">A · Same ring, same content</span>
+  <div class="br" style="left:40px;top:60px;width:720px"><div class="bar"><i></i><i></i><i></i><b>zibb.paris/cabinet/011</b></div><div class="vp" style="height:480px"><img src="out/a-pdp.png"></div></div>
+</section>
+<section class="board" id="c-b" style="width:800px;height:600px;background:#0D3A2C">
+  <span class="tag" style="left:40px;top:28px;color:#fff">B · Same ring, same content</span>
+  <div class="br" style="left:40px;top:60px;width:720px;background:#0A0B0A"><div class="bar"><i></i><i></i><i></i><b>zibb.paris/rings/pave-stack</b></div><div class="vp" style="height:480px"><img src="out/b-pdp.png"></div></div>
+</section>
+
+<!-- FIRST PASS vs REVISED -->
+<section class="board" id="c-before" style="width:800px;height:600px;background:#CFD3D8">
+  <span class="tag" style="left:40px;top:28px;color:#0B0B0C">First pass</span>
+  <div class="br" style="left:40px;top:60px;width:720px"><div class="bar"><i></i><i></i><i></i><b>first pass</b></div><div class="vp" style="height:480px"><img src="frame-product.jpg"></div></div>
+</section>
+<section class="board" id="c-after" style="width:800px;height:600px;background:#1B2F8F">
+  <span class="tag" style="left:40px;top:28px;color:#fff">Revised</span>
+  <div class="br" style="left:40px;top:60px;width:720px"><div class="bar"><i></i><i></i><i></i><b>zibb.paris/cabinet/011</b></div><div class="vp" style="height:480px"><img src="out/a-pdp.png"></div></div>
+</section>
+</body></html>

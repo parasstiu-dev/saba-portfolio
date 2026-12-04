@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>zibb — screens (A: Cabinet, B: Boutique)</title>
+<style>
+@font-face{font-family:'ZB Shoulders';src:url('fonts/BigShoulders-Bold.ttf');font-weight:700}
+@font-face{font-family:'ZB Shoulders';src:url('fonts/BigShoulders-Regular.ttf');font-weight:400}
+@font-face{font-family:'ZB Mono';src:url('fonts/GeistMono-Regular.ttf');font-weight:400}
+@font-face{font-family:'ZB Mono';src:url('fonts/GeistMono-Bold.ttf');font-weight:700}
+@font-face{font-family:'ZB General';src:url('fonts/GeneralSans-Regular.otf');font-weight:400}
+@font-face{font-family:'ZB General';src:url('fonts/GeneralSans-Medium.otf');font-weight:500}
+@font-face{font-family:'ZB General';src:url('fonts/GeneralSans-Semibold.otf');font-weight:600}
+@font-face{font-family:'ZB Dibaj';src:url('fonts/Dibaj-HighContrastBlack.ttf');font-weight:900}
+@font-face{font-family:'ZB DibajM';src:url('fonts/Dibaj-MediumContrastBold.ttf');font-weight:700}
+@font-face{font-family:'ZB Gloock';src:url('fonts/Gloock-Regular.ttf');font-weight:400}
+@font-face{font-family:'ZB Golpa';src:url('fonts/SD-Golpayegani-Bold.ttf');font-weight:700}
+</style>
+<style>
+/* M3 type: DL 57/64 · DM 45/52 · DS 36/44 · HM 28/36 · HS 24/32 · TL 22/28 · TM 16/24 · BL 16/24 · BM 14/20 · LL 14/20 · LM 12/16.
+   8dp grid; desktop margin 24, mobile 16; targets ≥48.
+   Contrast: teal #2BB5A8 only on lapis/ink (≥4.5 on ink, 4.5 on lapis at large size); text teal on white = #127A70 (5.2:1). Error #B3261E (6.5:1). */
+:root{--lapis:#1B2F8F;--lapisD:#13226C;--ink:#0B0B0C;--fir:#2BB5A8;--firT:#127A70;--g:rgba(11,11,12,.9);--gS:rgba(11,11,12,.16);--gL:rgba(255,255,255,.24);
+  --mute:#5C5F68;--err:#B3261E;--wash:#EEF0F6;
+  --disp:'ZB Shoulders',sans-serif;--mono:'ZB Mono',monospace;--sans:'ZB General',sans-serif;--fa:'ZB Dibaj',serif;--faM:'ZB DibajM',serif;
+  --bk:#0A0B0A;--bline:#2A2E2C;--bwhite:#F4F5F4;--bgrey:#9BA09D;--emer:#0D3A2C;--bfir:#40D3C3;--bphoto:#E3E6E5;--gloock:'ZB Gloock',serif;--golpa:'ZB Golpa',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d9dade;padding:64px;display:flex;flex-direction:row;flex-wrap:wrap;width:3200px;gap:64px;align-items:flex-start;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+.scr{position:relative;overflow:hidden;background:#fff;flex:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.abs{position:absolute}
+.row{display:flex;align-items:center}.col{display:flex;flex-direction:column}.sb{justify-content:space-between}.f1{flex:1}
+.g8{gap:8px}.g12{gap:12px}.g16{gap:16px}.g24{gap:24px}
+.m{font:400 12px/16px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.mm{font:400 14px/20px var(--mono);letter-spacing:.02em}
+.d{font-family:var(--disp);font-weight:700;text-transform:uppercase}
+.dl{font-size:57px;line-height:64px}.dm{font-size:45px;line-height:52px}.ds{font-size:36px;line-height:44px}
+.hm{font-size:28px;line-height:36px}.hs{font-size:24px;line-height:32px}.tl{font-size:22px;line-height:28px}
+.tm{font:500 16px/24px var(--sans)}.bl{font:400 16px/24px var(--sans)}.bm{font:400 14px/20px var(--sans)}.ts{font:500 14px/20px var(--sans)}
+.mute{color:var(--mute)}
+.fa{font-family:var(--fa);font-weight:900;direction:rtl;unicode-bidi:isolate;line-height:1}
+.faM{font-family:var(--faM);font-weight:700;direction:rtl;unicode-bidi:isolate}
+.lap{background:var(--lapis);color:#fff}
+.ink{background:var(--ink);color:#fff}
+.line-b{border-bottom:1px solid var(--g)}.line-t{border-top:1px solid var(--g)}.line-r{border-right:1px solid var(--g)}.line-l{border-left:1px solid var(--g)}
+.u{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i24{width:24px;height:24px}
+.frame{border:1px solid rgba(255,255,255,.45);padding:8px;background:var(--lapisD)}
+.cols{position:absolute;inset:48px 0 0 0;display:grid;grid-template-columns:repeat(12,1fr);pointer-events:none}
+.cols i{border-right:1px solid rgba(255,255,255,.1)}
+.cta{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;height:48px;padding:0 24px;background:#fff;color:var(--lapis);font:500 14px/20px var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.cta.k{background:var(--ink);color:#fff}.cta.l{background:var(--lapis);color:#fff}
+.cta.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+
+/* desktop bar A */
+.bar{position:absolute;left:0;top:0;width:100%;height:48px;display:grid;grid-template-columns:240px 1fr 1fr 1fr 240px;border-bottom:1px solid var(--g);z-index:4;background:inherit}
+.bar>div{display:flex;align-items:center;gap:8px;padding:0 24px;border-right:1px solid var(--g);font:400 12px/16px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.bar>div:last-child{border-right:0;justify-content:flex-end}
+.bar .brand .d{font-size:24px;line-height:32px}
+.bar .cur{background:var(--ink);color:#fff}
+.lap .bar,.lap .bar>div{border-color:var(--gL)}
+.lap .bar .cur{background:#fff;color:var(--lapis)}
+
+/* shared bits */
+.meta{display:flex;justify-content:space-between;border-top:1px solid var(--g);padding-top:12px;font:600 16px/24px var(--sans);text-transform:uppercase}
+.sz{display:grid;grid-template-columns:repeat(7,1fr);height:64px;border-bottom:1px solid var(--g)}
+.sz>div{display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid var(--g);font:500 16px/24px var(--mono)}
+.sz>div:last-child{border-right:0}
+.sz>div small{font:400 11px/16px var(--mono);color:var(--mute)}
+.sz .on{background:var(--ink);color:#fff}.sz .on small{color:#C8CAD2}
+.field{height:56px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 16px;font:500 18px/24px var(--mono);letter-spacing:.12em}
+.field.err{border:2px solid var(--err)}
+.field .cnt{font:400 12px/16px var(--mono);letter-spacing:.04em;color:var(--mute)}
+.band{height:72px;border-radius:4px;background:linear-gradient(180deg,#8A6A2A 0%,#E9C877 18%,#F7E2A6 34%,#D3AC5A 62%,#9C7832 100%);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:inset 0 0 0 1px rgba(60,40,10,.35)}
+.band span{font:400 22px/28px 'ZB Mono';letter-spacing:.32em;color:#5A4217;text-shadow:0 1px 0 rgba(255,240,200,.7),0 -1px 0 rgba(60,40,10,.35)}
+.chip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid var(--ink);font:400 12px/16px var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.note{display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--wash)}
+.radio{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink);flex:none;position:relative}
+.radio.on::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--ink)}
+.check{width:20px;height:20px;background:var(--ink);display:grid;place-items:center;flex:none;color:#fff}
+.box{width:20px;height:20px;box-shadow:inset 0 0 0 2px var(--ink);flex:none}
+
+/* mobile */
+.mob{width:390px;height:844px}
+.status{position:absolute;left:0;right:0;top:0;height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 24px 0 32px;font:600 15px/20px var(--sans);z-index:8}
+.mbar{position:absolute;left:0;right:0;top:44px;height:48px;display:grid;grid-template-columns:1fr 56px 56px;border-top:1px solid var(--g);border-bottom:1px solid var(--g);z-index:7;background:inherit}
+.mbar>div{display:flex;align-items:center;gap:8px;padding:0 16px;border-right:1px solid var(--g)}
+.mbar>div:nth-child(n+2){justify-content:center;padding:0}.mbar>div:last-child{border-right:0}
+.mbar .d{font-size:22px;line-height:28px}
+.lap .mbar,.lap .mbar>div{border-color:var(--gL)}
+.homeind{position:absolute;left:50%;bottom:8px;width:136px;height:5px;border-radius:3px;transform:translateX(-50%);z-index:9;background:var(--ink)}
+.lap .homeind,.ink .homeind,.bk .homeind{background:#fff}
+.mfoot{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 34px;background:#fff;border-top:1px solid var(--g)}
+.scrim{position:absolute;inset:0;background:rgba(11,11,12,.55);z-index:5}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;padding:8px 16px 34px}
+.grab{width:32px;height:4px;border-radius:2px;background:#C4C6CE;margin:0 auto 16px}
+
+/* direction B */
+.bk{background:var(--bk);color:var(--bwhite)}
+.bk .gl{font-family:var(--gloock);font-weight:400}
+.bk .gp{font-family:var(--golpa);font-weight:700;direction:rtl;unicode-bidi:isolate;color:var(--bfir)}
+.bnav{height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 32px;border-bottom:1px solid var(--bline)}
+.bbtn{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 24px;background:var(--bwhite);color:var(--bk);font:500 14px/20px var(--sans)}
+.bk .g{color:var(--bgrey)}
+.bsz{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.bsz>div{height:48px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--bline);font:400 14px/20px var(--mono)}
+.bsz .on{box-shadow:inset 0 0 0 1px var(--bwhite);background:#1A1D1B}
+.bk .field{border-color:#5B605D;color:var(--bwhite)}
+.bk .field .cnt{color:var(--bgrey)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14v12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="ring" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6.5"/><path d="M9.5 5.5L12 3l2.5 2.5L12 8z"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="ruler" viewBox="0 0 24 24"><path d="M3 15L15 3l6 6L9 21z"/><path d="M7 11l2 2M10 8l2 2M13 5l2 2"/></symbol>
+  <symbol id="gift" viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13"/><path d="M12 7C10 3 6 4 7.5 7M12 7c2-4 6-3 4.5 0"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="card" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="sig" viewBox="0 0 64 12"><g fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/><rect x="38" y="1" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="40" y="3" width="16" height="7" rx="1.5"/></g></symbol>
+</defs></svg>
+
+<!-- ===================== A · HOME ===================== -->
+<div class="scr" id="a-home" style="width:1440px;height:1840px">
+  <section class="abs lap" style="left:0;top:0;width:1440px;height:800px">
+    <div class="bar"><div class="brand"><span class="d">zibb</span></div><div class="cur">Cabinet</div><div>Atelier</div><div>Sizing &amp; care</div><div>Bag <svg class="i"><use href="#bag"/></svg></div></div>
+    <div class="cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="abs fa" lang="fa" dir="rtl" style="left:24px;top:96px;font-size:400px;color:#fff">زیب</div>
+    <p class="abs" style="left:24px;top:568px;width:480px;font:500 24px/32px var(--sans)">Jewellery made by hand in Paris, numbered like museum pieces and made to your size.</p>
+    <a class="abs cta" style="left:24px;top:680px;width:312px">Open the cabinet <svg class="i"><use href="#arrow"/></svg></a>
+    <div class="abs frame" style="left:840px;top:96px;width:576px;height:624px"><img src="photos/p01.jpg" style="object-position:50% 60%"></div>
+    <div class="abs row sb m" style="left:840px;top:736px;width:576px;height:32px"><span style="color:var(--fir)">Obj. 001 — Torsade hoops</span><span>€1 120</span></div>
+  </section>
+  <div class="abs row line-b" style="left:0;top:800px;width:1440px;height:64px;padding:0 24px;gap:48px">
+    <span class="row g8 ts"><svg class="i"><use href="#ruler"/></svg>Made to your size</span>
+    <span class="row g8 ts"><svg class="i"><use href="#pen"/></svg>Engraving inside, up to 12 characters</span>
+    <span class="row g8 ts"><svg class="i"><use href="#truck"/></svg>Free insured delivery in Europe</span>
+    <span class="row g8 ts"><svg class="i"><use href="#clock"/></svg>Made in about 3 weeks</span>
+  </div>
+  <div class="abs row sb line-b" style="left:0;top:864px;width:1440px;height:80px;padding:0 24px"><span class="d ds">Cabinet Nº 1</span><span class="m row g8">All 48 objects <svg class="i"><use href="#arrow"/></svg></span></div>
+  <div class="abs" style="left:0;top:944px;width:1440px;height:440px;display:grid;grid-template-columns:repeat(3,1fr)">
+    <div class="line-r line-b" style="position:relative"><span class="abs d ds" style="left:24px;top:24px">011</span><span class="abs fa" style="right:24px;top:28px;font-size:28px;color:var(--lapis)" lang="fa">سنگ‌فرش</span><div class="abs" style="left:120px;top:96px;width:240px;height:256px"><img src="photos/p11.jpg"></div><div class="abs meta" style="left:24px;right:24px;bottom:24px"><span>Pavé stack</span><span>€3 400</span></div></div>
+    <div class="line-r line-b" style="position:relative"><span class="abs d ds" style="left:24px;top:24px">014</span><span class="abs fa" style="right:24px;top:28px;font-size:28px;color:var(--lapis)" lang="fa">ریگ</span><div class="abs" style="left:120px;top:96px;width:240px;height:256px"><img src="photos/p03.jpg" style="object-position:50% 55%"></div><div class="abs meta" style="left:24px;right:24px;bottom:24px"><span>Galets ring</span><span>€890</span></div></div>
+    <div class="lap line-b" style="position:relative;border-color:var(--g)"><span class="abs d ds" style="left:24px;top:24px">021</span><span class="abs fa" style="right:24px;top:28px;font-size:28px;color:var(--fir)" lang="fa">هلال</span><div class="abs" style="left:120px;top:96px;width:240px;height:256px"><img src="photos/p14.jpg" style="object-position:50% 68%"></div><div class="abs meta" style="left:24px;right:24px;bottom:24px;border-color:var(--gL)"><span>Croissant pendant</span><span>€1 450</span></div></div>
+  </div>
+  <section class="abs line-b" style="left:0;top:1384px;width:1440px;height:232px">
+    <div class="abs line-r" style="left:0;top:0;width:720px;height:232px"><img src="photos/p05.jpg" style="object-position:50% 30%"></div>
+    <div class="abs d ds" style="left:744px;top:24px">Made by hand,<br><span style="color:var(--lapis)">in one room in Paris.</span></div>
+    <div class="abs row g24 m mute" style="left:744px;bottom:24px"><span>01 Drawn</span><span>02 Cast</span><span>03 Set &amp; engraved</span><span>04 Numbered</span></div>
+  </section>
+  <footer class="abs lap" style="left:0;top:1616px;width:1440px;height:224px;overflow:hidden">
+    <div class="abs d" style="left:16px;bottom:24px;font-size:216px;line-height:.75;color:#fff">zibb</div>
+    <div class="abs col m" style="right:24px;bottom:24px;text-align:right;gap:16px;color:#fff"><span>Atelier · Le Marais, Paris 3e<br>Visits by appointment</span><span class="u">Letters from the bench</span></div>
+  </footer>
+</div>
+
+<!-- ===================== A · COLLECTION ===================== -->
+<div class="scr" id="a-collection" style="width:1440px;height:1104px">
+  <div class="bar"><div class="brand"><span class="d">zibb</span></div><div class="cur">Cabinet</div><div>Atelier</div><div>Sizing &amp; care</div><div>Bag (0) <svg class="i"><use href="#bag"/></svg></div></div>
+  <div class="abs line-b" style="left:0;top:48px;width:1440px;height:208px;overflow:hidden">
+    <div class="abs" style="left:24px;top:48px;width:560px"><h1 class="d dl">The cabi<span style="color:var(--lapis)">net</span></h1><p class="bl mute" style="margin-top:8px">48 objects. Each one is made to order, in your size, in about 3 weeks.</p></div>
+    <div class="abs line-l" style="left:600px;top:0;bottom:0"></div>
+    <div class="abs fa" lang="fa" style="right:24px;top:8px;font-size:200px;line-height:1.05;color:var(--lapis)">گنجینه</div>
+  </div>
+  <div class="abs line-b m" style="left:0;top:256px;width:1440px;height:56px;display:grid;grid-template-columns:repeat(4,1fr) 360px">
+    <div class="row sb ink" style="padding:0 24px">All <span style="color:var(--fir)">48</span></div>
+    <div class="row sb line-r" style="padding:0 24px">Rings <span class="mute">19</span></div>
+    <div class="row sb line-r" style="padding:0 24px">Ears <span class="mute">14</span></div>
+    <div class="row sb line-r" style="padding:0 24px">Necks <span class="mute">15</span></div>
+    <div class="row sb" style="padding:0 24px">Sort: Object number <svg class="i"><use href="#chev"/></svg></div>
+  </div>
+  <div class="abs" style="left:0;top:312px;width:1440px;display:grid;grid-template-columns:repeat(4,1fr)">
+    <div class="line-r line-b" style="position:relative;height:736px"><span class="abs d ds" style="left:24px;top:24px">001</span><span class="abs fa" lang="fa" style="right:24px;top:28px;font-size:28px;color:var(--lapis)">پیچ</span><div class="abs" style="left:24px;right:24px;top:96px;height:480px"><img src="photos/p02.jpg"></div><div class="abs" style="left:24px;right:24px;bottom:24px"><div class="meta"><span>Torsade hoops</span><span>€1 120</span></div><div class="m mute" style="margin-top:8px">18k gold · 22 mm across</div></div></div>
+    <div class="line-r line-b" style="position:relative;height:736px"><span class="abs d ds" style="left:24px;top:24px">007</span><span class="abs fa" lang="fa" style="right:24px;top:28px;font-size:28px;color:var(--lapis)">جوی</span><div class="abs" style="left:24px;right:24px;top:96px;height:480px"><img src="photos/p12.jpg"></div><div class="abs" style="left:24px;right:24px;bottom:24px"><div class="meta"><span>Ruisseau chain</span><span>€1 340</span></div><div class="m mute" style="margin-top:8px">18k gold · 42 or 45 cm</div></div></div>
+    <div class="lap line-b" style="position:relative;height:736px;border-color:var(--g)"><span class="abs d ds" style="left:24px;top:24px">011</span><span class="abs fa" lang="fa" style="right:24px;top:28px;font-size:28px;color:var(--fir)">سنگ‌فرش</span><div class="abs" style="left:24px;right:24px;top:96px;height:480px"><img src="photos/p11.jpg"></div><div class="abs" style="left:24px;right:24px;bottom:24px"><div class="meta" style="border-color:var(--gL)"><span>Pavé stack</span><span>€3 400</span></div><div class="m" style="margin-top:8px;color:#C9D0EE">Sizes 48–60 · engravable</div></div></div>
+    <div class="line-b" style="position:relative;height:736px"><span class="abs d ds" style="left:24px;top:24px">014</span><span class="abs fa" lang="fa" style="right:24px;top:28px;font-size:28px;color:var(--lapis)">ریگ</span><div class="abs" style="left:24px;right:24px;top:96px;height:480px"><img src="photos/p03.jpg" style="object-position:60% 60%"></div><div class="abs" style="left:24px;right:24px;bottom:24px"><div class="meta"><span>Galets ring</span><span>€890</span></div><div class="m mute" style="margin-top:8px">Sizes 48–60 · engravable</div></div></div>
+  </div>
+  <div class="abs row sb m" style="left:0;top:1048px;width:1440px;height:56px;padding-left:24px"><span class="mute">Showing 4 of 48</span><span class="cta k" style="width:360px;height:56px">Next drawer <svg class="i"><use href="#arrow"/></svg></span></div>
+</div>
+
+<!-- ===================== A · PRODUCT (ring) ===================== -->
+<div class="scr" id="a-pdp" style="width:1440px;height:944px">
+  <div class="bar"><div class="brand"><span class="d">zibb</span></div><div class="cur">Cabinet</div><div>Atelier</div><div>Sizing &amp; care</div><div>Bag (0) <svg class="i"><use href="#bag"/></svg></div></div>
+  <div class="abs line-r" style="left:0;top:48px;width:720px;height:896px">
+    <span class="abs d dl" style="left:24px;top:24px">011</span>
+    <span class="abs m mute" style="right:24px;top:40px">Image 1 of 3 · scale below</span>
+    <div class="abs" style="left:140px;top:104px;width:440px;height:520px"><img src="photos/p11.jpg"></div>
+    <svg class="abs" style="left:140px;top:640px" width="440" height="40" viewBox="0 0 440 40"><g stroke="#0B0B0C" stroke-width="1.5" stroke-linecap="round"><path d="M1 8h438M1 2v12M439 2v12M220 2v12"/><path d="M44 5v6M88 5v6M132 5v6M176 5v6M264 5v6M308 5v6M352 5v6M396 5v6"/></g><g font-family="ZB Mono" font-size="12" fill="#0B0B0C"><text x="0" y="34">0</text><text x="220" y="34" text-anchor="middle">1 cm</text><text x="440" y="34" text-anchor="end">2 cm</text></g></svg>
+    <div class="abs" style="left:0;bottom:0;width:720px;height:184px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--g)">
+      <div class="line-r" style="box-shadow:inset 0 0 0 3px var(--ink)"><img src="photos/p11.jpg"></div><div class="line-r"><img src="photos/p10.jpg" style="object-position:30% 50%"></div><div><img src="photos/p09.jpg" style="object-position:30% 50%"></div>
+    </div>
+  </div>
+  <div class="abs col" style="left:720px;top:48px;width:720px;height:896px">
+    <div style="position:relative;height:232px;padding:24px" class="line-b">
+      <span class="m" style="color:var(--lapis)">Obj. 011 · Ring stack</span>
+      <h1 class="d dl" style="margin-top:8px">Pavé <span style="color:var(--lapis)">stack</span></h1>
+      <div class="abs fa" lang="fa" style="right:24px;top:40px;font-size:57px;line-height:64px;color:var(--firT)">سنگ‌فرش</div>
+      <p class="bl mute" style="margin-top:8px;width:440px">Three woven gold bands, each set with pavé diamonds: a disc, a heart, three bars. Like stones in an old Paris street.</p>
+      <div class="abs d ds" style="right:24px;bottom:20px">€3 400</div>
+    </div>
+    <div class="row line-b m" style="height:48px;padding:0 24px;gap:24px"><span>18k recycled gold</span><span>0.22 ct diamonds</span><span>Band 4 mm</span></div>
+    <div class="row sb" style="height:56px;padding:0 24px"><span class="tm">Ring size <span class="mute">(French)</span></span><span class="ts u row g8"><svg class="i"><use href="#ruler"/></svg>Find your size</span></div>
+    <div class="sz line-t"><div>48</div><div>50</div><div class="on">52</div><div>54</div><div>56</div><div>58</div><div>60<small>+1 wk</small></div></div>
+    <div class="row g12 bm" style="height:56px;padding:0 24px;color:var(--ink)"><svg class="i"><use href="#info"/></svg><span>Size 52 = 52 mm around the inside. Not sure? <span class="u" style="font-weight:600">We post a free sizer first.</span></span></div>
+    <div class="line-t" style="padding:20px 24px 24px">
+      <div class="row sb"><span class="tm">Engraving inside the band <span class="mute">· optional</span></span><span class="mm">+€40</span></div>
+      <div class="row g16" style="margin-top:12px">
+        <div class="field f1"><span>L &amp; S 2027</span><span class="cnt">10 / 12</span></div>
+      </div>
+      <div class="band" style="margin-top:12px"><span>L &amp; S 2027</span></div>
+      <div class="row sb m mute" style="margin-top:8px"><span>Preview · inside of the band, shown flat</span><span>Capitals, numbers, &amp; and .</span></div>
+    </div>
+    <div class="row g16 line-t" style="height:88px;padding:0 24px">
+      <svg class="i i24"><use href="#clock"/></svg>
+      <div class="f1"><div class="tm">Made for you in about 3 weeks. Arrives by Fri 8 January.</div><div class="bm mute">Free insured delivery, signed for. Free resizing within 60 days.</div></div>
+    </div>
+    <div class="row sb lap" style="height:72px;padding:0 24px;margin-top:auto"><span class="d hm">Add to bag</span><span class="row g16"><span class="mm">€3 440</span><svg class="i i24"><use href="#arrow"/></svg></span></div>
+  </div>
+</div>
+
+<!-- ===================== A · SIZE GUIDE (side sheet) ===================== -->
+<div class="scr" id="a-size" style="width:1440px;height:680px;background:#fff">
+  <div class="bar"><div class="brand"><span class="d">zibb</span></div><div class="cur">Cabinet</div><div>Atelier</div><div>Sizing &amp; care</div><div>Bag (0) <svg class="i"><use href="#bag"/></svg></div></div>
+  <div class="abs" style="left:160px;top:120px;width:440px;height:520px"><img src="photos/p11.jpg"></div>
+  <span class="abs d dl" style="left:24px;top:72px">011</span>
+  <div class="abs" style="left:0;top:48px;right:0;bottom:0;background:rgba(11,11,12,.55)"></div>
+  <aside class="abs col" style="right:0;top:0;width:640px;height:680px;background:#fff;z-index:6;box-shadow:-24px 0 48px -24px rgba(11,11,12,.4)">
+    <div class="row sb line-b" style="height:72px;padding:0 8px 0 24px"><span class="d hm">Find your size</span><span style="width:48px;height:48px;display:grid;place-items:center"><svg class="i i24"><use href="#close"/></svg></span></div>
+    <div style="padding:24px">
+      <div class="row g16"><span class="d ds" style="color:var(--lapis)">01</span><div><div class="tm">Measure a ring you already wear</div><div class="bm mute">Put it on a ruler and read the inside width, edge to edge.</div></div></div>
+      <div class="line-t line-b" style="margin-top:16px;display:grid;grid-template-columns:120px repeat(7,1fr)">
+        <div class="m row" style="height:48px;padding-left:12px">French</div><div class="mm row" style="justify-content:center">48</div><div class="mm row" style="justify-content:center">50</div><div class="mm row ink" style="justify-content:center">52</div><div class="mm row" style="justify-content:center">54</div><div class="mm row" style="justify-content:center">56</div><div class="mm row" style="justify-content:center">58</div><div class="mm row" style="justify-content:center">60</div>
+        <div class="m row line-t" style="height:48px;padding-left:12px">Inside Ø</div><div class="mm row line-t" style="justify-content:center">15.3</div><div class="mm row line-t" style="justify-content:center">15.9</div><div class="mm row line-t" style="justify-content:center;background:var(--wash)">16.6</div><div class="mm row line-t" style="justify-content:center">17.2</div><div class="mm row line-t" style="justify-content:center">17.8</div><div class="mm row line-t" style="justify-content:center">18.5</div><div class="mm row line-t" style="justify-content:center">19.1</div>
+        <div class="m row line-t" style="height:48px;padding-left:12px">US</div><div class="mm row line-t" style="justify-content:center">4½</div><div class="mm row line-t" style="justify-content:center">5¼</div><div class="mm row line-t" style="justify-content:center;background:var(--wash)">6</div><div class="mm row line-t" style="justify-content:center">6¾</div><div class="mm row line-t" style="justify-content:center">7½</div><div class="mm row line-t" style="justify-content:center">8¼</div><div class="mm row line-t" style="justify-content:center">9¼</div>
+      </div>
+      <div class="m mute" style="margin-top:8px">Inside diameter in mm. Between two sizes? Take the larger one: a wide band fits tighter.</div>
+      <div class="row g16" style="margin-top:32px"><span class="d ds" style="color:var(--lapis)">02</span><div><div class="tm">Get a free ring sizer by post</div><div class="bm mute">Order now. We start your ring when you send us your size.</div></div></div>
+      <div class="row g16" style="margin-top:24px"><span class="d ds" style="color:var(--lapis)">03</span><div><div class="tm">Choose your best guess</div><div class="bm mute">If it doesn't fit, we resize it once, for free, within 60 days.</div></div></div>
+    </div>
+    <div class="row g16 line-t" style="margin-top:auto;padding:16px 24px 24px"><span class="cta o f1" style="justify-content:center">Send me a free sizer</span><span class="cta l f1">Use size 52 <svg class="i"><use href="#arrow"/></svg></span></div>
+  </aside>
+</div>
+
+<!-- ===================== A · BAG ===================== -->
+<div class="scr" id="a-bag" style="width:1440px;height:720px">
+  <div class="bar"><div class="brand"><span class="d">zibb</span></div><div>Cabinet</div><div>Atelier</div><div>Sizing &amp; care</div><div class="cur">Bag (1) <svg class="i"><use href="#bag"/></svg></div></div>
+  <div class="abs line-r" style="left:0;top:48px;width:912px;height:672px;padding:48px 24px 0">
+    <h1 class="d dl">Your bag</h1>
+    <div class="line-t" style="margin-top:24px;display:grid;grid-template-columns:200px 1fr auto;gap:24px;padding:24px 0;border-bottom:1px solid var(--g)">
+      <div style="height:240px"><img src="photos/p11.jpg"></div>
+      <div class="col g8">
+        <span class="m" style="color:var(--lapis)">Obj. 011 · Ring stack</span>
+        <span class="d hm">Pavé stack</span>
+        <div class="col" style="margin-top:8px;gap:4px">
+          <span class="bm">18k recycled gold · Size 52</span>
+          <span class="bm row g8">Engraved inside: <span class="mm" style="letter-spacing:.16em">L &amp; S 2027</span></span>
+        </div>
+        <span class="row g8 ts" style="margin-top:8px"><svg class="i"><use href="#clock"/></svg>Made to order · arrives by Fri 8 Jan</span>
+        <div class="row g24 ts" style="margin-top:auto"><span class="u">Edit size or engraving</span><span class="u">Remove</span></div>
+      </div>
+      <div class="col" style="align-items:flex-end;gap:4px"><span class="mm">€3 400</span><span class="mm mute">+ €40</span></div>
+    </div>
+    <div class="row g16" style="height:88px;border-bottom:1px solid var(--g)">
+      <span class="check"><svg class="i" style="width:16px;height:16px;stroke-width:2.25"><use href="#check"/></svg></span>
+      <div class="f1"><div class="tm">It's a gift</div><div class="bm mute">We wrap it and leave the price off the box and the receipt.</div></div>
+      <svg class="i i24"><use href="#gift"/></svg>
+    </div>
+    <div class="note" style="margin-top:24px"><svg class="i"><use href="#info"/></svg><span class="bm">Engraved pieces can't be returned, because they're yours alone. They can always be resized, free, within 60 days.</span></div>
+  </div>
+  <aside class="abs line-l" style="right:0;top:48px;width:528px;height:672px;background:var(--wash);padding:48px 24px">
+    <span class="d hs">Summary</span>
+    <div class="row sb bm line-t" style="margin-top:16px;height:48px"><span>Pavé stack</span><span class="mm">€3 400</span></div>
+    <div class="row sb bm line-t" style="height:48px"><span>Engraving</span><span class="mm">€40</span></div>
+    <div class="row sb bm line-t" style="height:48px"><span>Insured delivery, signed for</span><span class="mm">Free</span></div>
+    <div class="row sb line-t" style="height:80px;align-items:flex-end;padding-bottom:16px"><span class="d hs">Total</span><span class="d ds">€3 440</span></div>
+    <span class="cta l" style="width:100%;height:56px">Checkout <svg class="i"><use href="#arrow"/></svg></span>
+    <div class="row g8 bm mute" style="margin-top:16px;justify-content:center"><svg class="i"><use href="#shield"/></svg>VAT included. You pay nothing more on delivery.</div>
+  </aside>
+</div>
+
+<!-- ===================== A · CHECKOUT ===================== -->
+<div class="scr" id="a-checkout" style="width:1440px;height:760px">
+  <div class="bar"><div class="brand"><span class="d">zibb</span></div><div>Cabinet</div><div>Atelier</div><div>Sizing &amp; care</div><div class="cur">Checkout</div></div>
+  <div class="abs" style="left:0;top:48px;width:912px;padding:40px 24px 0">
+    <div class="row g24 m"><span class="row g8"><span class="check" style="width:24px;height:24px"><svg class="i" style="width:16px;height:16px"><use href="#check"/></svg></span>Contact</span><span style="width:48px;height:1px;background:var(--ink)"></span><span class="row g8" style="font-weight:700"><span class="ink" style="width:24px;height:24px;display:grid;place-items:center">2</span>Delivery</span><span style="width:48px;height:1px;background:var(--gS)"></span><span class="row g8 mute"><span style="width:24px;height:24px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--mute)">3</span>Payment</span></div>
+    <h1 class="d dm" style="margin-top:32px">How should it reach you?</h1>
+    <div class="col" style="margin-top:24px">
+      <div class="row g16" style="padding:20px 24px;box-shadow:inset 0 0 0 2px var(--ink)"><span class="radio on"></span><div class="f1"><div class="tm">Insured courier to your door</div><div class="bm mute">Signed for by you. We email the tracking link when it leaves the atelier.</div></div><span class="mm">Free</span></div>
+      <div class="row g16" style="padding:20px 24px;box-shadow:inset 0 0 0 1px var(--gS);margin-top:8px"><span class="radio"></span><div class="f1"><div class="tm">Collect it at the atelier, Le Marais</div><div class="bm mute">We check the fit with you and adjust it on the spot.</div></div><span class="mm">Free</span></div>
+    </div>
+    <div style="margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="col g8"><span class="m mute">Full name</span><div class="field" style="font:400 16px/24px var(--sans);letter-spacing:0">Hélène Morel</div></div>
+      <div class="col g8"><span class="m mute">Phone, for the courier only</span><div class="field" style="font:400 16px/24px var(--sans);letter-spacing:0">06 39 98 41 27</div></div>
+      <div class="col g8" style="grid-column:1/3"><span class="m mute">Address</span><div class="field" style="font:400 16px/24px var(--sans);letter-spacing:0">14 rue des Tournelles, 75004 Paris</div></div>
+    </div>
+    <div class="row g16" style="margin-top:24px;height:56px"><span class="check"><svg class="i" style="width:16px;height:16px;stroke-width:2.25"><use href="#check"/></svg></span><div class="tm f1">Add a gift note <span class="bm mute">· handwritten at the bench, up to 200 characters</span></div></div>
+  </div>
+  <aside class="abs line-l" style="right:0;top:48px;width:528px;height:712px;background:var(--wash);padding:40px 24px">
+    <div class="row g16"><div style="width:96px;height:120px;flex:none"><img src="photos/p11.jpg"></div><div class="col g8"><span class="m" style="color:var(--lapis)">Obj. 011</span><span class="tm">Pavé stack · size 52</span><span class="bm mute">Engraved: <span class="mm" style="letter-spacing:.16em">L &amp; S 2027</span></span><span class="bm mute">Gift wrapped, no price</span></div></div>
+    <div class="col line-t" style="margin-top:24px;padding-top:24px;gap:16px">
+      <span class="m mute">What happens next</span>
+      <div class="row g12 bm"><span class="d tl" style="color:var(--lapis);width:32px">01</span>Today · we confirm your size and engraving by email</div>
+      <div class="row g12 bm"><span class="d tl" style="color:var(--lapis);width:32px">02</span>Next 3 weeks · cast, set and engraved at the bench</div>
+      <div class="row g12 bm"><span class="d tl" style="color:var(--lapis);width:32px">03</span>Wed 6 Jan · leaves the atelier, insured</div>
+      <div class="row g12 tm"><span class="d tl" style="color:var(--lapis);width:32px">04</span>By Fri 8 Jan · in your hands</div>
+    </div>
+    <div class="row sb line-t" style="margin-top:24px;height:72px"><span class="d hs">Total</span><span class="d ds">€3 440</span></div>
+    <span class="cta l" style="width:100%;height:56px">Continue to payment <svg class="i"><use href="#arrow"/></svg></span>
+  </aside>
+</div>
+
+<!-- ===================== A · MOBILE HOME ===================== -->
+<div class="scr mob lap" id="m-home">
+  <div class="status"><span>9:41</span><svg width="64" height="12" style="color:#fff"><use href="#sig"/></svg></div>
+  <div class="mbar"><div><span class="d">zibb</span></div><div><svg class="i"><use href="#bag"/></svg></div><div><svg class="i"><use href="#menu"/></svg></div></div>
+  <div class="cols" style="inset:92px 0 0 0;grid-template-columns:repeat(4,1fr)"><i></i><i></i><i></i><i></i></div>
+  <div class="abs fa" lang="fa" style="left:16px;top:104px;font-size:168px;color:#fff">زیب</div>
+  <div class="abs frame" style="left:16px;top:312px;width:358px;height:352px"><img src="photos/p01.jpg" style="object-position:50% 60%"></div>
+  <div class="abs row sb m" style="left:16px;top:672px;width:358px;height:32px"><span style="color:var(--fir)">Obj. 001 — Torsade</span><span>€1 120</span></div>
+  <a class="abs cta" style="left:16px;top:712px;width:358px">Open the cabinet <svg class="i"><use href="#arrow"/></svg></a>
+  <div class="abs m" style="left:16px;top:772px;width:358px;color:#C9D0EE">Made to your size · ready in about 3 weeks</div>
+  <i class="homeind"></i>
+</div>
+
+<!-- ===================== A · MOBILE PDP ===================== -->
+<div class="scr mob" id="m-pdp">
+  <div class="status"><span>9:41</span><svg width="64" height="12"><use href="#sig"/></svg></div>
+  <div class="mbar"><div><svg class="i"><use href="#back"/></svg><span class="m">Cabinet</span></div><div><svg class="i"><use href="#bag"/></svg></div><div><svg class="i"><use href="#menu"/></svg></div></div>
+  <div class="abs line-b" style="left:0;top:92px;width:390px;height:296px">
+    <span class="abs d ds" style="left:16px;top:16px">011</span>
+    <div class="abs" style="left:104px;top:16px;width:182px;height:216px"><img src="photos/p11.jpg"></div>
+    <svg class="abs" style="left:104px;top:244px" width="182" height="36" viewBox="0 0 182 36"><g stroke="#0B0B0C" stroke-width="1.5" stroke-linecap="round"><path d="M0 6h182M0 1v10M182 1v10M91 1v10"/></g><g font-family="ZB Mono" font-size="11" fill="#0B0B0C"><text x="0" y="30">0</text><text x="182" y="30" text-anchor="end">2 cm</text></g></svg>
+    <div class="abs col g8" style="right:16px;top:24px"><i style="width:8px;height:8px;background:var(--ink)"></i><i style="width:8px;height:8px;box-shadow:inset 0 0 0 1px var(--ink)"></i><i style="width:8px;height:8px;box-shadow:inset 0 0 0 1px var(--ink)"></i></div>
+  </div>
+  <div class="abs line-b" style="left:0;top:388px;width:390px;height:120px;padding:12px 16px">
+    <span class="m" style="color:var(--lapis)">Obj. 011 · Ring stack</span>
+    <h1 class="d dm" style="margin-top:4px">Pavé stack</h1>
+    <div class="abs fa" lang="fa" style="right:16px;top:20px;font-size:28px;line-height:36px;color:var(--firT)">سنگ‌فرش</div>
+    <div class="abs d hm" style="right:16px;bottom:12px">€3 400</div>
+    <div class="m mute" style="margin-top:4px">18k gold · 0.22 ct</div>
+  </div>
+  <div class="abs row sb" style="left:0;top:508px;width:390px;height:48px;padding:0 16px"><span class="tm">Size <span class="mute">(French)</span></span><span class="ts u">Find your size</span></div>
+  <div class="abs sz line-t" style="left:0;top:556px;width:390px;height:56px"><div>48</div><div>50</div><div class="on">52</div><div>54</div><div>56</div><div>58</div><div>60</div></div>
+  <div class="abs bm" style="left:16px;top:620px;width:358px">Not sure? <span class="u" style="font-weight:600">Get a free sizer by post.</span></div>
+  <div class="abs row g12 line-t line-b" style="left:0;top:652px;width:390px;height:56px;padding:0 16px"><svg class="i"><use href="#pen"/></svg><span class="tm f1">Add engraving</span><span class="mm mute">+€40</span><svg class="i"><use href="#chev"/></svg></div>
+  <div class="abs row g12 bm" style="left:16px;top:716px;width:358px;height:24px"><svg class="i"><use href="#clock"/></svg>Made for you · arrives by Fri 8 Jan</div>
+  <div class="abs row sb lap" style="left:0;bottom:0;width:390px;height:96px;padding:0 16px 30px"><span class="d hs">Add to bag</span><span class="row g12"><span class="mm">€3 400</span><svg class="i"><use href="#arrow"/></svg></span></div>
+  <i class="homeind" style="background:#fff"></i>
+</div>
+
+<!-- ===================== A · MOBILE ENGRAVE (sheet) ===================== -->
+<div class="scr mob" id="m-engrave">
+  <div class="status" style="color:#fff"><span>9:41</span><svg width="64" height="12"><use href="#sig"/></svg></div>
+  <div class="abs" style="left:104px;top:108px;width:182px;height:216px"><img src="photos/p11.jpg"></div>
+  <div class="scrim"></div>
+  <div class="sheet" style="height:604px">
+    <div class="grab"></div>
+    <div class="row sb"><span class="d hm">Engrave inside</span><span class="mm">+€40</span></div>
+    <p class="bm mute" style="margin-top:4px">Initials, a date, a word. Only you see it.</p>
+    <div class="band" style="margin-top:24px;height:80px"><span>L &amp; S 2027</span></div>
+    <div class="m mute" style="margin-top:8px;text-align:center">Preview · inside of the band, shown flat</div>
+    <div class="col g8" style="margin-top:24px"><span class="m">Your text</span><div class="field"><span>L &amp; S 2027<span style="display:inline-block;width:2px;height:22px;background:var(--lapis);vertical-align:-4px;margin-left:2px"></span></span><span class="cnt">10 / 12</span></div><span class="bm mute">Capital letters, numbers, spaces, &amp; and full stops.</span></div>
+    <div class="note" style="margin-top:16px"><svg class="i"><use href="#info"/></svg><span class="bm">Engraving adds 2 days. An engraved ring can't be returned, but it can be resized.</span></div>
+    <div class="row g8" style="margin-top:16px"><span class="cta o" style="width:120px;justify-content:center">Remove</span><span class="cta l f1">Save engraving <svg class="i"><use href="#check"/></svg></span></div>
+  </div>
+  <i class="homeind"></i>
+</div>
+
+<!-- ===================== A · MOBILE BAG ===================== -->
+<div class="scr mob" id="m-bag">
+  <div class="status"><span>9:41</span><svg width="64" height="12"><use href="#sig"/></svg></div>
+  <div class="mbar" style="grid-template-columns:1fr 56px"><div><svg class="i"><use href="#back"/></svg><span class="m">Your bag (1)</span></div><div><svg class="i"><use href="#close"/></svg></div></div>
+  <div class="abs" style="left:16px;top:108px;width:358px">
+    <div class="row g16 line-b" style="align-items:flex-start;padding-bottom:16px">
+      <div style="width:96px;height:120px;flex:none"><img src="photos/p11.jpg"></div>
+      <div class="col f1" style="gap:4px"><span class="m" style="color:var(--lapis)">Obj. 011</span><span class="d tl">Pavé stack</span><span class="bm">Size 52</span><span class="bm">Engraved: <span class="mm" style="letter-spacing:.14em">L &amp; S 2027</span></span><span class="ts u" style="margin-top:4px">Edit</span></div>
+      <span class="mm">€3 440</span>
+    </div>
+    <div class="row g12 bm line-b" style="height:56px"><svg class="i"><use href="#clock"/></svg>Made to order · arrives by Fri 8 Jan</div>
+    <div class="row g12 line-b" style="height:72px"><span class="check"><svg class="i" style="width:16px;height:16px;stroke-width:2.25"><use href="#check"/></svg></span><div class="f1"><div class="tm">It's a gift</div><div class="bm mute">Wrapped, no price inside</div></div></div>
+    <div class="row sb bm" style="height:40px;margin-top:8px"><span>Ring + engraving</span><span class="mm">€3 440</span></div>
+    <div class="row sb bm" style="height:40px"><span>Insured delivery</span><span class="mm">Free</span></div>
+    <div class="note" style="margin-top:8px"><svg class="i"><use href="#info"/></svg><span class="bm">Engraved pieces can't be returned. Free resizing within 60 days.</span></div>
+  </div>
+  <div class="mfoot"><div class="row sb" style="height:40px"><span class="d hs">Total</span><span class="d hm">€3 440</span></div><span class="cta l" style="width:100%;margin-top:8px">Checkout <svg class="i"><use href="#arrow"/></svg></span></div>
+  <i class="homeind"></i>
+</div>
+
+<!-- ===================== A · MOBILE CONFIRMED ===================== -->
+<div class="scr mob ink" id="m-confirm">
+  <div class="status"><span>9:41</span><svg width="64" height="12" style="color:#fff"><use href="#sig"/></svg></div>
+  <div class="abs" style="left:16px;top:76px;width:358px">
+    <span class="m" style="color:var(--fir)">Order Z-0311 · paid €3 440</span>
+    <h1 class="d dl" style="margin-top:8px">It's on<br>the bench.</h1>
+    <p class="bl" style="margin-top:8px;color:#C8CAD2">We'll email you a photo when your ring is cast, and again before it leaves.</p>
+    <div class="col" style="margin-top:24px;border-top:1px solid var(--gL)">
+      <div class="row g16" style="height:64px;border-bottom:1px solid var(--gL)"><span style="width:24px;height:24px;background:var(--fir);display:grid;place-items:center;color:var(--ink)"><svg class="i" style="width:16px;height:16px;stroke-width:2.25"><use href="#check"/></svg></span><div class="f1"><div class="tm">Ordered</div><div class="m" style="color:#A9ACB6">Fri 4 Dec</div></div></div>
+      <div class="row g16" style="height:64px;border-bottom:1px solid var(--gL)"><span style="width:24px;height:24px;box-shadow:inset 0 0 0 2px var(--fir)"></span><div class="f1"><div class="tm">Cast in 18k gold</div><div class="m" style="color:#A9ACB6">Around 11 Dec</div></div></div>
+      <div class="row g16" style="height:64px;border-bottom:1px solid var(--gL)"><span style="width:24px;height:24px;box-shadow:inset 0 0 0 2px #6B6E78"></span><div class="f1"><div class="tm">Set and engraved</div><div class="m" style="color:#A9ACB6">Around 22 Dec</div></div></div>
+      <div class="row g16" style="height:64px;border-bottom:1px solid var(--gL)"><span style="width:24px;height:24px;box-shadow:inset 0 0 0 2px #6B6E78"></span><div class="f1"><div class="tm">With you</div><div class="m" style="color:#A9ACB6">By Fri 8 Jan · signed for</div></div></div>
+    </div>
+  </div>
+  <span class="abs cta" style="left:16px;bottom:48px;width:358px">Back to the cabinet <svg class="i"><use href="#arrow"/></svg></span>
+  <i class="homeind"></i>
+</div>
+
+<!-- ===================== A · STATES ===================== -->
+<div class="scr mob" id="s-sizer">
+  <div class="status"><span>9:41</span><svg width="64" height="12"><use href="#sig"/></svg></div>
+  <div class="mbar"><div><svg class="i"><use href="#back"/></svg><span class="m">Pavé stack</span></div><div><svg class="i"><use href="#bag"/></svg></div><div><svg class="i"><use href="#menu"/></svg></div></div>
+  <div class="abs" style="left:16px;top:116px;width:358px">
+    <span class="m" style="color:var(--lapis)">Don't know your size</span>
+    <h1 class="d dm" style="margin-top:8px">We'll post you a sizer first</h1>
+    <div style="margin-top:24px;height:176px;background:var(--wash);display:grid;place-items:center">
+      <svg width="260" height="120" viewBox="0 0 260 120" fill="none" stroke="#0B0B0C" stroke-width="1.75" stroke-linecap="round"><circle cx="60" cy="60" r="40"/><circle cx="60" cy="60" r="30"/><path d="M100 60h140v20H100z"/><path d="M110 60v8M120 60v12M130 60v8M140 60v12M150 60v8M160 60v12M170 60v8M180 60v12M190 60v8M200 60v12M210 60v8M220 60v12M230 60v8"/></svg>
+    </div>
+    <div class="col" style="margin-top:16px">
+      <div class="row g16 line-b" style="height:64px"><span class="d tl" style="color:var(--lapis);width:24px">1</span><span class="bm f1">Order and pay now. Your ring is reserved.</span></div>
+      <div class="row g16 line-b" style="height:64px"><span class="d tl" style="color:var(--lapis);width:24px">2</span><span class="bm f1">The sizer arrives in 2 to 3 days. Slide it on, read the number.</span></div>
+      <div class="row g16 line-b" style="height:64px"><span class="d tl" style="color:var(--lapis);width:24px">3</span><span class="bm f1">Reply with your size. We start making it that day.</span></div>
+    </div>
+  </div>
+  <div class="mfoot"><span class="cta l" style="width:100%">Add to bag with a free sizer <svg class="i"><use href="#arrow"/></svg></span></div>
+  <i class="homeind"></i>
+</div>
+
+<div class="scr mob" id="s-engrave-err">
+  <div class="status" style="color:#fff"><span>9:41</span><svg width="64" height="12"><use href="#sig"/></svg></div>
+  <div class="scrim"></div>
+  <div class="sheet" style="height:604px">
+    <div class="grab"></div>
+    <div class="row sb"><span class="d hm">Engrave inside</span><span class="mm">+€40</span></div>
+    <p class="bm mute" style="margin-top:4px">Initials, a date, a word. Only you see it.</p>
+    <div class="band" style="margin-top:24px;height:80px"><span>LÉA SAM</span></div>
+    <div class="m mute" style="margin-top:8px;text-align:center">Preview · inside of the band, shown flat</div>
+    <div class="col g8" style="margin-top:24px"><span class="m" style="color:var(--err)">Your text</span><div class="field err"><span>LÉA ∞ SAM</span><span class="cnt" style="color:var(--err)">9 / 12</span></div>
+      <span class="bm row g8" style="color:var(--err);align-items:flex-start"><svg class="i" style="margin-top:0"><use href="#alert"/></svg>We can’t engrave ∞ by hand. Try &amp;, or a full stop: LÉA &amp; SAM.</span></div>
+    <div class="row g8" style="margin-top:24px"><span class="cta o" style="width:120px;justify-content:center">Cancel</span><span class="cta f1" style="background:#E3E4EA;color:#5C5F68">Save engraving</span></div>
+  </div>
+  <i class="homeind"></i>
+</div>
+
+<div class="scr mob" id="s-soldout">
+  <div class="status"><span>9:41</span><svg width="64" height="12"><use href="#sig"/></svg></div>
+  <div class="mbar"><div><svg class="i"><use href="#back"/></svg><span class="m">Cabinet</span></div><div><svg class="i"><use href="#bag"/></svg></div><div><svg class="i"><use href="#menu"/></svg></div></div>
+  <div class="abs line-b" style="left:0;top:92px;width:390px;height:280px">
+    <span class="abs d ds" style="left:16px;top:16px">021</span>
+    <div class="abs" style="left:104px;top:16px;width:182px;height:248px;filter:grayscale(1);opacity:.55"><img src="photos/p14.jpg" style="object-position:50% 68%"></div>
+    <span class="abs chip ink" style="left:16px;bottom:16px;border-color:var(--ink)">This cast is spoken for</span>
+  </div>
+  <div class="abs" style="left:16px;top:388px;width:358px">
+    <h1 class="d dm">Croissant pendant</h1>
+    <p class="bl" style="margin-top:8px">We cast 12 of these, and all 12 have owners. The next cast is planned for March.</p>
+    <div class="col g8" style="margin-top:24px"><span class="m">Tell me when it's back</span><div class="field" style="font:400 16px/24px var(--sans);letter-spacing:0"><span class="mute">Email address</span><svg class="i"><use href="#mail"/></svg></div><span class="bm mute">One email, when the cast opens. Nothing else.</span></div>
+  </div>
+  <div class="mfoot"><span class="cta k" style="width:100%">Notify me <svg class="i"><use href="#bell"/></svg></span></div>
+  <i class="homeind"></i>
+</div>
+
+<div class="scr mob lap" id="s-empty">
+  <div class="status"><span>9:41</span><svg width="64" height="12" style="color:#fff"><use href="#sig"/></svg></div>
+  <div class="mbar" style="grid-template-columns:1fr 56px"><div><svg class="i"><use href="#back"/></svg><span class="m">Your bag</span></div><div><svg class="i"><use href="#close"/></svg></div></div>
+  <div class="abs fa" lang="fa" style="left:0;right:0;top:168px;text-align:center;font-size:120px;color:var(--fir)">خالی</div>
+  <div class="abs" style="left:16px;top:360px;width:358px;text-align:center">
+    <h1 class="d dm">Your bag is empty</h1>
+    <p class="bl" style="margin-top:8px;color:#DDE1F3">Every object in the cabinet is made to order, in your size. Start with one.</p>
+  </div>
+  <span class="abs cta" style="left:16px;top:520px;width:358px">Open the cabinet <svg class="i"><use href="#arrow"/></svg></span>
+  <span class="abs ts u" style="left:0;right:0;top:592px;text-align:center">Find your ring size first</span>
+  <i class="homeind"></i>
+</div>
+
+<!-- ===================== B · HOME (refined) ===================== -->
+<div class="scr bk" id="b-home" style="width:1440px;height:1288px">
+  <div class="bnav"><div class="row g24 ts"><span>Rings</span><span>Necklaces</span><span>Earrings</span><span>Atelier</span></div><div class="row g12"><span class="gl" style="font-size:28px;line-height:36px">zibb</span><span class="gp" style="font-size:24px">زیب</span></div><div class="row" style="justify-content:flex-end;gap:8px"><span style="width:48px;height:48px;display:grid;place-items:center"><svg class="i"><use href="#search"/></svg></span><span style="width:48px;height:48px;display:grid;place-items:center"><svg class="i"><use href="#bag"/></svg></span></div></div>
+  <div style="position:relative;height:600px"><img src="photos-b/hero-blazer.jpg" style="object-position:50% 30%"><div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(10,11,10,0) 45%,rgba(10,11,10,.85))"></div>
+    <div class="abs row sb" style="left:32px;right:32px;bottom:40px;align-items:flex-end"><div><div class="row g16" style="align-items:baseline"><span class="gl" style="font-size:57px;line-height:64px">Made to measure</span><span class="gp" style="font-size:45px">به اندازه</span></div><p class="bl" style="margin-top:8px;color:#D5D8D6">Rings in your size, engraved inside, made in Paris in about 3 weeks.</p></div><span class="bbtn" style="width:280px">Shop rings <svg class="i"><use href="#arrow"/></svg></span></div></div>
+  <div style="padding:48px 32px 0"><div class="row sb"><span class="gl" style="font-size:36px;line-height:44px">Bestsellers</span><span class="ts u">See all 48</span></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px">
+      <div><div style="height:320px;background:var(--bphoto)"><img src="photos/p11.jpg"></div><div class="row sb" style="margin-top:12px"><span class="ts">Pavé stack</span><span class="mm">€3 400</span></div><span class="bm g">Sizes 48–60 · engravable</span></div>
+      <div><div style="height:320px;background:var(--bphoto)"><img src="photos-b/rings-tray.jpg"></div><div class="row sb" style="margin-top:12px"><span class="ts">Fleur rings</span><span class="mm">€780</span></div><span class="bm g">Sizes 48–60 · engravable</span></div>
+      <div><div style="height:320px;background:var(--bphoto)"><img src="photos-b/oval-pendant.jpg"></div><div class="row sb" style="margin-top:12px"><span class="ts">Oval pendant</span><span class="mm">€640</span></div><span class="bm g">42 or 45 cm</span></div>
+      <div><div style="height:320px;background:var(--bphoto)"><img src="photos-b/bar-pendant.jpg"></div><div class="row sb" style="margin-top:12px"><span class="ts">Bar pendant</span><span class="mm">€520</span></div><span class="bm g">Engravable, 16 characters</span></div>
+    </div></div>
+  <div class="abs row sb" style="left:0;right:0;bottom:0;height:96px;padding:0 32px;background:var(--emer)"><span class="row g16"><svg class="i"><use href="#truck"/></svg><span class="ts">Free insured delivery in Europe</span></span><span class="row g16"><svg class="i"><use href="#ruler"/></svg><span class="ts">Free ring sizer by post</span></span><span class="row g16"><svg class="i"><use href="#pen"/></svg><span class="ts">Engraving inside, by hand</span></span></div>
+</div>
+
+<!-- ===================== B · PDP (refined, same content as A) ===================== -->
+<div class="scr bk" id="b-pdp" style="width:1440px;height:840px">
+  <div class="bnav"><div class="row g24 ts"><span>Rings</span><span>Necklaces</span><span>Earrings</span><span>Atelier</span></div><div class="row g12"><span class="gl" style="font-size:28px;line-height:36px">zibb</span><span class="gp" style="font-size:24px">زیب</span></div><div class="row" style="justify-content:flex-end;gap:8px"><span style="width:48px;height:48px;display:grid;place-items:center"><svg class="i"><use href="#search"/></svg></span><span style="width:48px;height:48px;display:grid;place-items:center"><svg class="i"><use href="#bag"/></svg></span></div></div>
+  <div style="display:grid;grid-template-columns:784px 1fr;height:776px">
+    <div style="position:relative;background:var(--bphoto)"><img src="photos/p11.jpg"><div class="abs row g8" style="left:32px;bottom:32px"><i style="width:24px;height:2px;background:var(--bk)"></i><i style="width:24px;height:2px;background:rgba(10,11,10,.25)"></i><i style="width:24px;height:2px;background:rgba(10,11,10,.25)"></i></div></div>
+    <div class="col" style="padding:40px 64px">
+      <span class="gp" style="font-size:24px;line-height:32px;align-self:flex-start">سنگ‌فرش</span>
+      <h1 class="gl" style="font-size:45px;line-height:52px;margin-top:8px">Pavé stack</h1>
+      <span class="mm" style="margin-top:8px;font-size:22px;line-height:28px">€3 400</span>
+      <p class="bm g" style="margin-top:16px">Three woven gold bands with pavé diamonds: a disc, a heart, three bars. 18k recycled gold, 0.22 ct, band 4 mm.</p>
+      <div class="row sb" style="margin-top:32px"><span class="ts">Size (French)</span><span class="ts u">Find your size</span></div>
+      <div class="bsz" style="margin-top:12px"><div>48</div><div>50</div><div class="on">52</div><div>54</div><div>56</div><div>58</div><div>60</div></div>
+      <span class="bm g" style="margin-top:8px">Not sure? <span class="u" style="color:var(--bwhite)">Get a free sizer by post.</span></span>
+      <div class="row sb" style="margin-top:32px"><span class="ts">Engraving inside <span class="g">· optional</span></span><span class="mm">+€40</span></div>
+      <div class="field" style="margin-top:12px"><span>L &amp; S 2027</span><span class="cnt">10 / 12</span></div>
+      <div class="band" style="margin-top:12px;height:56px"><span style="font-size:18px">L &amp; S 2027</span></div>
+      <div class="row g12 bm" style="margin-top:32px;padding-top:16px;border-top:1px solid var(--bline)"><svg class="i"><use href="#clock"/></svg>Made for you · arrives by Fri 8 January</div>
+      <div class="row g12 bm g" style="margin-top:8px"><svg class="i"><use href="#truck"/></svg>Free insured delivery · free resizing for 60 days</div>
+      <span class="bbtn" style="margin-top:auto;width:100%">Add to bag · €3 440 <svg class="i"><use href="#arrow"/></svg></span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== B · MOBILE PDP ===================== -->
+<div class="scr mob bk" id="mb-pdp">
+  <div class="status" style="color:var(--bwhite)"><span>9:41</span><svg width="64" height="12"><use href="#sig"/></svg></div>
+  <div class="row sb" style="position:absolute;top:44px;left:4px;right:4px;height:56px"><span style="width:48px;height:48px;display:grid;place-items:center"><svg class="i"><use href="#back"/></svg></span><span class="gl" style="font-size:24px">zibb</span><span style="width:48px;height:48px;display:grid;place-items:center"><svg class="i"><use href="#bag"/></svg></span></div>
+  <div class="abs" style="left:0;top:100px;width:390px;height:340px;background:var(--bphoto)"><img src="photos/p11.jpg"></div>
+  <div class="abs" style="left:16px;top:456px;width:358px">
+    <div class="row sb" style="align-items:baseline"><span class="gl" style="font-size:28px;line-height:36px">Pavé stack</span><span class="gp" style="font-size:22px">سنگ‌فرش</span></div>
+    <span class="mm">€3 400</span>
+    <div class="row sb" style="margin-top:16px"><span class="ts">Size (French)</span><span class="ts u">Find your size</span></div>
+    <div class="bsz" style="margin-top:8px;gap:4px"><div>48</div><div>50</div><div class="on">52</div><div>54</div><div>56</div><div>58</div><div>60</div></div>
+    <div class="row g12" style="margin-top:12px;height:48px;border-top:1px solid var(--bline);border-bottom:1px solid var(--bline)"><svg class="i"><use href="#pen"/></svg><span class="ts f1">Add engraving</span><span class="mm g">+€40</span><svg class="i"><use href="#chev"/></svg></div>
+    <div class="row g12 bm g" style="margin-top:12px"><svg class="i"><use href="#clock"/></svg>Arrives by Fri 8 Jan · free delivery</div>
+  </div>
+  <div class="abs" style="left:16px;right:16px;bottom:34px"><span class="bbtn">Add to bag · €3 400 <svg class="i"><use href="#arrow"/></svg></span></div>
+  <i class="homeind"></i>
+</div>
+
+</body>
+</html>

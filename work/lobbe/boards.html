@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Lobbe case boards</title>
+<style>
+@font-face{font-family:'GS';src:url('fonts/GeneralSans-Medium.otf');font-weight:500}
+@font-face{font-family:'GS';src:url('fonts/GeneralSans-Semibold.otf');font-weight:600}
+@font-face{font-family:'GM';src:url('fonts/GeistMono-Regular.ttf');font-weight:400}
+@font-face{font-family:'KL';src:url('fonts/Kalameh-Bold.ttf');font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#444;padding:20px;display:flex;flex-wrap:wrap;width:2700px;gap:20px;align-items:flex-start;font-family:'GS';-webkit-font-smoothing:antialiased}
+.board{position:relative;overflow:hidden;flex:none}
+img{display:block;width:100%}
+/* Lobbe brand violet sampled from the live app: #4F39EE. Lavender tint #ECEAFE (cool, not cream). */
+.ph{position:absolute;width:var(--w);padding:calc(var(--w)*.028);background:#15122B;border-radius:calc(var(--w)*.141);box-shadow:0 30px 60px -24px rgba(20,10,80,.55),inset 0 0 0 1.5px rgba(255,255,255,.14)}
+.ph img{border-radius:calc(var(--w)*.115);aspect-ratio:390/844;object-fit:cover;object-position:top;background:#fff}
+.br{position:absolute;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -24px rgba(20,10,80,.45)}
+.br .bar{height:32px;background:#F1F0F8;display:flex;align-items:center;gap:7px;padding:0 14px}
+.br .bar i{width:10px;height:10px;border-radius:50%;background:#CFCCE3}
+.br .bar b{margin-left:auto;margin-right:auto;width:280px;height:18px;border-radius:9px;background:#fff;font:400 10px/18px 'GM';color:#5A5775;text-align:center}
+.card{position:absolute;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 24px 48px -24px rgba(20,10,80,.4)}
+.lbl{position:absolute;font:600 15px/20px 'GS';display:flex;gap:10px;align-items:center}
+.lbl .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:400 13px 'GM'}
+.k{color:#15122B}.k .n{background:#4F39EE;color:#fff}
+.w{color:#fff}.w .n{background:#fff;color:#4F39EE}
+.tag{position:absolute;font:400 12px/16px 'GM';letter-spacing:.06em;text-transform:uppercase}
+.fit{position:absolute;inset:40px;display:grid;place-items:center}
+.fit img{width:auto;max-width:720px;max-height:520px;border-radius:16px;box-shadow:0 24px 48px -24px rgba(20,10,80,.35)}
+</style></head><body>
+
+<!-- COVER -->
+<section class="board" id="cover" style="width:1200px;height:750px;background:#4F39EE">
+  <div class="card" style="left:404px;top:72px;width:392px;transform:rotate(-1.5deg)"><img src="raw/en-mom.png"></div>
+  <div class="ph" style="--w:236px;left:120px;top:110px;transform:rotate(-5deg)"><img src="raw/app-en-welcome.png"></div>
+  <div class="ph" style="--w:236px;left:844px;top:110px;transform:rotate(5deg)"><img src="raw/app-fa-welcome.png"></div>
+</section>
+
+<!-- THUMB -->
+<section class="board" id="thumb" style="width:800px;height:600px;background:#4F39EE">
+  <div class="ph" style="--w:224px;left:164px;top:44px;transform:rotate(-4deg)"><img src="raw/app-en-welcome.png"></div>
+  <div class="ph" style="--w:224px;left:412px;top:84px;transform:rotate(4deg)"><img src="raw/app-fa-welcome.png"></div>
+</section>
+
+<!-- ONBOARDING, EN -->
+<section class="board" id="b-onboard" style="width:1200px;height:600px;background:#ECEAFE">
+  <div class="ph" style="--w:200px;left:52px;top:48px"><img src="raw/app-en-welcome.png"></div>
+  <div class="ph" style="--w:200px;left:276px;top:48px"><img src="raw/app-en-ob0.png"></div>
+  <div class="ph" style="--w:200px;left:500px;top:48px"><img src="raw/app-en-ob1.png"></div>
+  <div class="ph" style="--w:200px;left:724px;top:48px"><img src="raw/app-en-ob2.png"></div>
+  <div class="ph" style="--w:200px;left:948px;top:48px"><img src="raw/app-en-ob3.png"></div>
+  <div class="lbl k" style="left:52px;top:508px"><span class="n">1</span>Welcome</div>
+  <div class="lbl k" style="left:276px;top:508px"><span class="n">2</span>Any conversation</div>
+  <div class="lbl k" style="left:500px;top:508px"><span class="n">3</span>Every voice</div>
+  <div class="lbl k" style="left:724px;top:508px"><span class="n">4</span>Decisions</div>
+  <div class="lbl k" style="left:948px;top:508px"><span class="n">5</span>Never forgotten</div>
+</section>
+
+<!-- BILINGUAL PAIRS -->
+<section class="board" id="b-bilingual" style="width:1200px;height:472px;background:#15122B">
+  <div class="ph" style="--w:164px;left:42px;top:56px"><img src="raw/app-en-welcome.png"></div>
+  <div class="ph" style="--w:164px;left:218px;top:56px"><img src="raw/app-fa-welcome.png"></div>
+  <div class="ph" style="--w:164px;left:430px;top:56px"><img src="raw/app-en-ob1.png"></div>
+  <div class="ph" style="--w:164px;left:606px;top:56px"><img src="raw/app-fa-ob1.png"></div>
+  <div class="ph" style="--w:164px;left:818px;top:56px"><img src="raw/app-en-auth.png"></div>
+  <div class="ph" style="--w:164px;left:994px;top:56px"><img src="raw/app-fa-auth.png"></div>
+  <div class="lbl w" style="left:42px;top:420px"><span class="n">1</span>Welcome · EN / FA</div>
+  <div class="lbl w" style="left:430px;top:420px"><span class="n">2</span>Who said what · EN / FA</div>
+  <div class="lbl w" style="left:818px;top:420px"><span class="n">3</span>Sign in · EN / FA</div>
+</section>
+
+<!-- MINUTES EN / FA -->
+<section class="board" id="b-minutes" style="width:1200px;height:760px;background:#ECEAFE">
+  <div class="card" style="left:150px;top:56px;width:420px"><img src="raw/en-mom.png"></div>
+  <div class="card" style="left:630px;top:56px;width:420px"><img src="raw/fa-mom.png"></div>
+</section>
+
+<!-- LANDING -->
+<section class="board" id="b-landing" style="width:1200px;height:820px;background:#ECEAFE">
+  <div class="br" style="left:48px;top:48px;width:1104px"><div class="bar"><i></i><i></i><i></i><b>lobbe.ai</b></div><img src="raw/en-hero.png"></div>
+</section>
+
+<!-- PRICING -->
+<section class="board" id="b-pricing" style="width:1200px;height:600px;background:#4F39EE">
+  <div class="card" style="left:80px;top:68px;width:1040px"><img src="raw/en-pricing.png"></div>
+</section>
+
+<!-- IN-APP, PERSIAN -->
+<section class="board" id="b-app-fa" style="width:1200px;height:600px;background:#15122B">
+  <div class="card" style="left:72px;top:64px;width:544px;padding:24px 0"><img src="raw/lobbe-home.png"></div>
+  <div class="card" style="left:664px;top:64px;width:464px;height:340px"><img src="raw/lobbe-upload.png"></div>
+  <span class="tag" style="left:72px;top:544px;color:#C9C3FF">Home: one big record button, five kinds of recording</span>
+  <span class="tag" style="left:664px;top:428px;color:#C9C3FF;width:464px">Upload: 8 formats. For MP4 and MOV the audio is split on the device</span>
+</section>
+
+<!-- FEATURE CARDS 800x600 -->
+<section class="board" id="g-types" style="width:800px;height:600px;background:#ECEAFE"><div class="fit"><img src="raw/en-ill/el0.png"></div></section>
+<section class="board" id="g-ask" style="width:800px;height:600px;background:#ECEAFE"><div class="fit"><img src="raw/en-ill/el3.png"></div></section>
+<section class="board" id="g-speakers" style="width:800px;height:600px;background:#ECEAFE"><div class="fit"><img src="raw/en-ill/el4.png"></div></section>
+<section class="board" id="g-capture" style="width:800px;height:600px;background:#ECEAFE"><div class="fit"><img src="raw/en-ill/el9.png"></div></section>
+<section class="board" id="g-share" style="width:800px;height:600px;background:#ECEAFE"><div class="fit"><img src="raw/en-ill/el10.png"></div></section>
+<section class="board" id="g-agent" style="width:800px;height:600px;background:#ECEAFE"><div class="fit"><img src="raw/en-ill/el11.png"></div></section>
+</body></html>

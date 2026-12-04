@@ -302,15 +302,15 @@
         {
           "type": "image",
           "src": "img/pattern-docket.jpg",
-          "alt": "Docket pattern: a value the AI read, with the source quote from page 12 and confirm or edit actions",
+          "alt": "Docket pattern: a value the AI read, with the typed total and the pen note from page 87, and accept or edit actions",
           "caption": "Docket: an AI-read value always shows its source line. No confidence score; the person checks the page, not a percentage.",
           "width": "full"
         },
         {
           "type": "image",
           "src": "img/pattern-kin.jpg",
-          "alt": "Kin pattern: a symptom question with word-based severity options and a note on who will read it",
-          "caption": "Kin: severity in words, loosely after common clinical grading. No red for symptoms, and the app says who reads the answer and when.",
+          "alt": "Kin pattern: the first of four morning questions, with answers measured against her normal day and a note on who reads them",
+          "caption": "Kin: four plain answers, measured against her own normal day, not a clinical grade. No red for symptoms, and the app says who reads the answer and when.",
           "width": "full"
         },
         {
@@ -359,15 +359,15 @@
               "why": "The button repeats the action and the count. The body says what is still possible, so confirming feels safe, not final."
             },
             {
-              "context": "Kin · after a severe answer",
+              "context": "Kin · after “Very unwell”",
               "before": "WARNING: Severe symptom detected! Please contact your healthcare provider immediately.",
-              "after": "Amélie will see this by 10:00 tomorrow. If you can't keep fluids down for 24 hours, don't wait for her. [Call the day unit]",
-              "why": "Alarm words scare without helping. A name, a time and a clear limit tell the person what happens next and when to act."
+              "after": "Please call the day unit this morning. You told us you feel very unwell. We’ve also sent your answers to Claire’s team. Calling is still the fastest way. [Call the day unit]",
+              "why": "Alarm words scare without helping. This says what to do now, who already has the answers, and why a call is still faster."
             },
             {
               "context": "Ligne · strike banner",
-              "before": "Traffic information. Due to a social movement, traffic is disrupted on line 13. We apologise for the inconvenience.",
-              "after": "Line 13: 1 train in 3 until 20:00. Line 14 runs normally. It's 4 minutes longer. [Use Line 14]",
+              "before": "Traffic information. Due to a social movement, traffic is disrupted on RER B. We apologise for the inconvenience.",
+              "after": "RER B: 1 train in 3 until 20:00. Plan B via Metro 12 and 1 runs normally. Leave at 07:53, 12 min earlier. [Start Plan B]",
               "why": "The title is the fact people need. The body gives the way around it, and the button takes it."
             }
           ]

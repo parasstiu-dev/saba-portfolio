@@ -1,0 +1,251 @@
+{
+  "slug": "lobbe",
+  "title": "Lobbe",
+  "tagline": "AI meeting notes in Persian and English: record it, get the gist.",
+  "kind": "Freelance · client work",
+  "year": "2026",
+  "role": "Product design & UX writing",
+  "platform": "Web app (phone and desktop), Android, Chrome extension, Telegram and Bale bots",
+  "tools": [
+    "Figma",
+    "AI-assisted writing, edited by hand"
+  ],
+  "accent": "#4F39EE",
+  "tint": "#ECEAFE",
+  "cover": "cover.jpg",
+  "thumb": "thumb.jpg",
+  "summary": "Lobbe records a meeting, a lecture, an interview, a call or a voice memo, and a few minutes later gives back the summary, the decisions, the action items and the open questions. It works in Persian and English. I worked on the product design and the words in both languages, from the first welcome screen to how paying is explained.",
+  "facts": [
+    {
+      "label": "Challenge",
+      "value": "A recording is easy to make and hard to use. People need the decisions from a meeting, not an hour of audio, and many of their meetings mix Persian and English."
+    },
+    {
+      "label": "Scope",
+      "value": "Onboarding, sign-in, recording and upload, minutes, sharing, pricing copy. English and Persian"
+    },
+    {
+      "label": "Status",
+      "value": "Live product, lobbe.ai"
+    },
+    {
+      "label": "Screens shown",
+      "value": "Captured from the live app and site, Nov–Dec 2026"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "name",
+      "nav": "The name",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "In Persian, «لُب مطلب» is the heart of the matter. That's the whole promise",
+          "body": [
+            "The Persian tagline is «لُب مطلب هر جلسه», the gist of every meeting. The English one says the same: \"Record your meetings; get the gist delivered.\" Everything else in the product has to earn that sentence: one way to start recording, minutes you can read in a minute, and a clear answer to \"what was decided?\"",
+            "The landing page shows the result before it explains anything. A real-looking set of minutes, \"Weekly product sync\", sits next to the headline."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/b-landing.jpg",
+          "alt": "Lobbe landing page in English: the headline The gist of every lecture, a line about recording or uploading, a list of platforms, and an example of meeting minutes with summary, decisions, action items and open questions.",
+          "caption": "Landing page, English. The example minutes on the right are the argument.",
+          "width": "wide"
+        }
+      ]
+    },
+    {
+      "id": "languages",
+      "nav": "Two languages",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "The interface comes in English and in Persian, right to left",
+          "body": [
+            "The app switches between English and Persian with one toggle, and the minutes come in either. So every screen has to work twice: in Persian the layout mirrors, the back arrow moves to the right, and each line has to read as if it was written in that language."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/b-bilingual.jpg",
+          "alt": "Three pairs of phone screens, English then Persian: the welcome screen, the onboarding slide about understanding every voice, and the sign-in screen.",
+          "caption": "Welcome, who said what, sign in. Each pair is the same screen in both languages.",
+          "width": "full"
+        },
+        {
+          "type": "image",
+          "src": "img/b-minutes.jpg",
+          "alt": "The same example minutes card in English and in Persian side by side, with summary, decisions, action items with owners and days, open questions, and export buttons for PDF, Word and email.",
+          "caption": "The same minutes in both languages. Owners and days sit next to each action, and the open questions are kept apart from the decisions.",
+          "width": "wide"
+        }
+      ]
+    },
+    {
+      "id": "first-minute",
+      "nav": "First minute",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "Four slides, then a phone number, with the 60 free minutes said before the code is sent",
+          "body": [
+            "The welcome screen has one button, \"Get started\", and one line under it: \"Your recordings stay private to you.\" Four short slides follow, each with one idea: any conversation, every voice, decisions, nothing forgotten. Each one can be skipped.",
+            "Sign-in asks for a mobile number and says why in the same place: \"We'll text a code to this number.\" Right above the button: \"You get 60 free minutes on first sign-in.\" People learn what they get before they give anything."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/b-onboard.jpg",
+          "alt": "Five English onboarding screens: welcome with the Lobbe logo, then slides titled Turn any conversation into a Lobbe, Understand every voice and word, Turn conversation into decisions, and Your meetings do not get forgotten.",
+          "caption": "Welcome and the four slides. The last button changes from Next to \"Create your first Lobbe\".",
+          "width": "full"
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "nav": "Record",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "The home screen is a record button",
+          "body": [
+            "Open the app and the biggest thing on the screen is the microphone. Under it, the kind of recording: meeting, lecture, interview, call or voice memo. It's asked before recording, while it costs one tap. An interview, for example, can get an evaluation afterwards that a lecture doesn't need.",
+            "Upload sits under the button as a link, with one sentence that answers the question people have about video: \"For MP4 and MOV we separate the audio on your own device, so the video itself is never uploaded.\""
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/b-app-fa.jpg",
+          "alt": "Two Persian app screens: the home screen with a large violet microphone button, recording types as chips, and links for upload and microphone test; and the upload screen with a dashed drop area and eight file formats.",
+          "caption": "Home and upload, in Persian, from the live web app.",
+          "width": "wide"
+        },
+        {
+          "type": "stat",
+          "items": [
+            {
+              "value": "1 tap",
+              "label": "to start recording. The record button is the home screen"
+            },
+            {
+              "value": "5",
+              "label": "kinds of recording: meeting, lecture, interview, call, voice memo"
+            },
+            {
+              "value": "60",
+              "label": "free minutes on first sign-in, said on the sign-in screen"
+            },
+            {
+              "value": "8",
+              "label": "upload formats: MP3, M4A, WAV, OGG, MP4, MOV, WebM, MKV"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "nav": "After the meeting",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "Lobbe suggests a name for a voice. You decide",
+          "body": [
+            "Speakers are recognised by voice. A known voice is marked \"By voice\". A likely match shows \"Suggested: Negar\" and waits for a person. A new voice gets a plain \"Name it\". The same rule runs through the product: the AI proposes, the person confirms, and the screen shows which is which."
+          ]
+        },
+        {
+          "type": "gallery",
+          "cols": 2,
+          "items": [
+            {
+              "src": "img/g-speakers.jpg",
+              "alt": "Name the speakers card: Sara and Amir recognised by voice, a third voice with a suggestion, a new voice to name, and a vocabulary list.",
+              "caption": "Speakers and the team's own words"
+            },
+            {
+              "src": "img/g-ask.jpg",
+              "alt": "Ask the meeting: a search across three meetings and a question, When is version 2 shipping?, answered with numbered sources and timestamps.",
+              "caption": "Ask a question, get an answer with its timestamps"
+            },
+            {
+              "src": "img/g-capture.jpg",
+              "alt": "Recording an online meeting with meeting audio and microphone toggles, plus an attached video, slides and a forwarded voice note.",
+              "caption": "Online meetings, files and forwarded voice notes"
+            },
+            {
+              "src": "img/g-share.jpg",
+              "alt": "Sharing card with PDF, Word, Email and Link options, a link that opens without an account, and talk share by speaker.",
+              "caption": "Share as PDF, Word, email or a link"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paying",
+      "nav": "Paying",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "One minute of audio, one minute of credit",
+          "body": [
+            "Pricing is explained as three steps, not as a table of plans: free to start, buy minutes when you need them, and only the audio you record is deducted. Two lines under it answer the fears people bring to any paid app: \"No monthly subscription\" and \"Nothing is charged automatically\"."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/b-pricing.jpg",
+          "alt": "How paying works section: three cards titled Free to start, Buy minutes, and One minute of audio, one minute of credit, with two checks underneath for no monthly subscription and nothing charged automatically.",
+          "caption": "\"How paying works\" on the landing page.",
+          "width": "wide"
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "nav": "Words",
+      "blocks": [
+        {
+          "type": "callouts",
+          "heading": "Lines from the live product, and the rule behind each",
+          "items": [
+            {
+              "title": "\"Your recordings stay private to you.\"",
+              "body": "Said on the very first screen, under the first button, because it's the first worry of anyone who records a meeting."
+            },
+            {
+              "title": "\"Opens without an account\"",
+              "body": "On every shared link. The person receiving the minutes shouldn't have to sign up to read them."
+            },
+            {
+              "title": "\"So the video itself is never uploaded.\"",
+              "body": "Answers the privacy question at the moment of upload, in the place where people hesitate."
+            },
+            {
+              "title": "\"Lobbe suggests • you decide\"",
+              "body": "Written under AI-made judgements, such as interview evaluations, so nobody mistakes a suggestion for a verdict."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "nav": "Open questions",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "The record button is so big that upload became a small link",
+          "body": [
+            "That was the right call for people who come to record. I'm less sure it's right for people who come with a file from Zoom or a voice note from Telegram. On the Persian home screen, \"upload file\" sits next to \"microphone test\" in small violet text, and both read like settings.",
+            "What I'd look at first is simple: how many first sessions start with an upload, and how long people spend on the home screen before they find it."
+          ]
+        }
+      ]
+    }
+  ],
+  "next": "yoga"
+}

@@ -6,434 +6,112 @@
   "year": "2026",
   "role": "Product design, UX writing, visual identity",
   "platform": "Responsive web (mobile and desktop)",
-  "duration": "2 rounds",
-  "tools": [
-    "HTML/CSS",
-    "Material 3 Expressive shapes",
-    "Headless Chrome renders"
-  ],
+  "tools": ["HTML/CSS", "Material 3 Expressive shapes", "Headless Chrome renders"],
   "accent": "#E32630",
   "tint": "#FFC51F",
   "cover": "cover.jpg",
   "thumb": "thumb.jpg",
-  "summary": "Kai is an imagined Persian tea house on rue de Charonne in Paris: samovar tea, baklava out of the oven at 7, breakfast the Tehran way. I designed its identity and a full order-ahead flow for pickup, from the landing page to the moment the bag is ready, on mobile and desktop, with every state and every word.",
+  "summary": "Kai is an imagined tea house on rue de Charonne: samovar tea, baklava out of the oven at 07:00, Tehran breakfast until 13:00. It's for regulars who want to order on the way and walk in when it's ready. I made the identity and the whole order-ahead flow for pickup, on mobile and desktop, with its states and its words.",
   "facts": [
-    {
-      "label": "Challenge",
-      "value": "Make a café site that feels like a party, while ordering for pickup stays fast and honest about time."
-    },
-    {
-      "label": "Made",
-      "value": "6 desktop and 6 mobile screens, 4 states, 3 explored pickup-time patterns, a small UI kit, microcopy"
-    },
-    {
-      "label": "Identity",
-      "value": "Saffron, pomegranate, pistachio and rose. Bold Material 3 Expressive shapes. English and Persian side by side"
-    },
-    {
-      "label": "Status",
-      "value": "Concept. Not built, not tested with customers yet"
-    }
+    {"label": "Challenge", "value": "Order-ahead pages promise speed, then hide the one thing people need: when it will be ready."},
+    {"label": "Made", "value": "6 desktop and 6 mobile screens, 4 states, 3 pickup-time patterns, a small UI kit, microcopy"},
+    {"label": "Identity", "value": "Saffron, pomegranate, pistachio and rose. Material 3 Expressive shapes. English with Persian names"},
+    {"label": "Status", "value": "Concept. Not built, not tested with customers"}
   ],
   "chapters": [
     {
-      "id": "overview",
-      "nav": "Overview",
+      "id": "slot",
+      "nav": "11:30",
       "blocks": [
-        {
-          "type": "text",
-          "kicker": "Hook",
-          "heading": "Tea first. Baklava second. The order button first of all.",
-          "body": [
-            "Most café sites are a mood board with a phone number. Kai's job is different: a morning customer on the way to the metro should be able to order a chai and two pieces of baklava in under a minute, and know exactly when to walk in.",
-            "So the identity is loud on purpose, but the product underneath is quiet and precise: one main button, a real pickup time, and clear answers when something runs out."
-          ]
-        },
-        {
-          "type": "image",
-          "src": "img/b-landing.jpg",
-          "alt": "Kai desktop landing page in a browser: saffron hero with the headline Tea first. Baklava second., an Order for pickup button, a star-shaped photo of tea on a Persian rug, a red band of today's favourites and a dark breakfast band with the Persian word sobhaneh.",
-          "caption": "Desktop landing. The pickup promise sits above the headline; opening hours are visible before anyone scrolls. Photos: Unsplash.",
-          "width": "wide"
-        }
+        {"type": "text", "heading": "\"11:30 just filled up.\" Most of Kai is about that sentence",
+         "body": ["Someone pays for a pickup at 11:30. While they type their card number, another customer books a breakfast for six, and the kitchen can't do both. What does the screen say?", "That question took longer than the logo. A café site can be as loud as it likes, but at the moment of paying it has to be exact about time: when it will be ready, which times are full, and what happens when a time disappears."]},
+        {"type": "image", "src": "img/b-landing.jpg", "alt": "Kai desktop landing page in a browser: saffron hero with the headline Tea first. Baklava second., an Order for pickup button, a star-shaped photo of tea on a Persian rug, a red band of today's favourites and a dark breakfast band with the Persian word sobhaneh.", "caption": "Desktop landing. \"Order now, ready in about 10 minutes\" sits above the headline, and the opening hours are visible before anyone scrolls. Photos: Unsplash.", "width": "wide"}
       ]
     },
     {
-      "id": "context",
-      "nav": "Context",
+      "id": "first-pass",
+      "nav": "First pass",
       "blocks": [
-        {
-          "type": "text",
-          "kicker": "Context",
-          "heading": "A small café with a short morning rush",
-          "body": [
-            "Kai is a made-up place: one counter, a samovar, a few tables, open Tuesday to Sunday from 08:00 to 18:00. Most of its trade would happen between 08:00 and 10:00, when people want something warm and sweet to take away.",
-            "The customer I designed for is a regular on a schedule. They know what they like, they don't want to queue, and they want to trust the time on the screen. The second customer is the occasional one: someone ordering a Yalda tin for a family evening, who needs to plan a day ahead."
-          ]
-        },
-        {
-          "type": "quote",
-          "text": "Design a website for a Persian café in Paris that people actually order from, not just look at.",
-          "by": "The brief I set myself"
-        }
+        {"type": "text", "heading": "My first pass was all paint",
+         "body": ["I started with the identity and drew the order screen last. It showed. The headline said \"Skip the queue.\" and the pay button said \"Pay & pick up at 10:45\", but nothing explained where 10:45 came from, the total was below the fold, and the drawer had a big empty middle.", "When I reviewed it the way I'd review a colleague's work, I wrote down eleven problems. These four mattered most."]},
+        {"type": "compare", "heading": "Order screen, first pass and now", "before": {"src": "img/c-before.jpg", "caption": "First pass: time chips with no meaning, a pay button cut off at the bottom, and a kadayif photo that wasn't kadayif."}, "after": {"src": "img/c-after.jpg", "caption": "Now: one list with add buttons, allergens, a sold-out row with its return time, and a bag bar that always shows the total."}},
+        {"type": "callouts", "items": [
+          {"title": "Saffron on red was 2.9:1", "body": "And the red word \"second.\" on saffron was 2.9:1 too. Text on red is now white (4.6:1). Red text on saffron uses a darker red, #A50E19 (5.0:1)."},
+          {"title": "Two buttons, no promise", "body": "The hero had two equal buttons and no time. Now there's one main button and a chip that says how long an order takes."},
+          {"title": "Is it even open?", "body": "Nothing said so. No closed state, no sold-out state, no full slots."},
+          {"title": "The menu didn't sell", "body": "Tiny star-shaped photos, English and Persian names out of line, no add buttons. The portion chips on mobile didn't change the price."}
+        ]}
       ]
     },
     {
-      "id": "problem",
-      "nav": "Problem",
+      "id": "borrowed",
+      "nav": "Borrowed",
       "blocks": [
-        {
-          "type": "text",
-          "kicker": "Problem",
-          "heading": "My first pass looked great and failed at its one job",
-          "body": [
-            "I started with the identity, and the first round of screens was all colour and shape. When I reviewed it as a senior designer would, the problems were in the product, not the paint."
-          ]
-        },
-        {
-          "type": "compare",
-          "heading": "First pass vs revised, desktop",
-          "before": {
-            "src": "img/c-before.jpg",
-            "caption": "First pass: a drawer with a big empty middle, a pay button with no total in view, time chips with no meaning, and a kadayif photo that wasn't kadayif."
-          },
-          "after": {
-            "src": "img/c-after.jpg",
-            "caption": "Revised: one menu list with add buttons, allergens, sold-out rows and a bag bar that always shows the total."
-          }
-        },
-        {
-          "type": "callouts",
-          "heading": "What I found in my own review",
-          "items": [
-            {
-              "title": "Contrast failed where it mattered",
-              "body": "Saffron text on pomegranate red was 2.9:1, and the red word \"second.\" on saffron was 2.9:1 too. Both are below the 4.5:1 minimum. I moved text on red to white (4.6:1) and darkened the red for text on saffron to #A50E19 (5.0:1)."
-            },
-            {
-              "title": "Two CTAs, no promise",
-              "body": "The hero had two equal buttons and never said how long an order takes. Now there is one primary button and a chip that says \"Order now, ready in about 10 minutes\"."
-            },
-            {
-              "title": "No sense of time",
-              "body": "Nothing said whether the café was open. There was no closed state, no sold-out state and no way to know if a pickup slot was full."
-            },
-            {
-              "title": "The menu didn't sell",
-              "body": "Small star-shaped thumbnails, English and Persian names out of line, no add buttons and no allergens. Mobile portion chips didn't even change the price."
-            }
-          ]
-        }
+        {"type": "text", "heading": "Starbucks gives you a time. Sweetgreen lets you choose one. Kai needs both",
+         "body": ["Starbucks Mobile Order & Pay gives an estimate and no choice: fast, but you can't order for later. Sweetgreen lets you pick a pickup window and greys out the full ones, which is honest but adds a step for people who just want it now. Uber Eats and Deliveroo pickup keep a live status screen after payment, so nobody has to ask at the counter.", "So Kai defaults to \"as soon as it's ready\" with a real estimate, offers 15-minute slots as the second choice, and keeps one status screen alive until the bag is on the counter."]}
       ]
     },
     {
-      "id": "constraints",
-      "nav": "Constraints",
+      "id": "pickup-time",
+      "nav": "Pickup time",
       "blocks": [
-        {
-          "type": "callouts",
-          "heading": "Constraints I set",
-          "items": [
-            {
-              "title": "Pickup only",
-              "body": "No delivery. Delivery is a different business, and a small café can't run both well."
-            },
-            {
-              "title": "The kitchen sets the time",
-              "body": "The customer can choose, but only among times the counter can actually meet."
-            },
-            {
-              "title": "Two languages, one hierarchy",
-              "body": "English leads for Paris. Persian names sit under each item, right-to-left, in Kalameh, never as decoration on top of the real label."
-            },
-            {
-              "title": "Accessible, even when loud",
-              "body": "Every text pair at 4.5:1 or more, 48px touch targets, and status never shown by colour alone."
-            }
-          ]
-        }
+        {"type": "options", "heading": "Three ways to choose when", "items": [
+          {"title": "A. Any time you like", "body": "A wheel of hours and minutes. It was the first one I drew, and it lets people choose 10:37 when the kitchen can't make it. It's also slow with one thumb.", "verdict": "rejected", "src": "img/o-a.jpg"},
+          {"title": "B. Now, or a 15-minute slot", "body": "\"As soon as it's ready\" is the default, with an estimate. \"Later today\" opens slots, each with a cap, and full times are struck through instead of hidden. The pay button repeats the time and the total.", "verdict": "chosen", "src": "img/o-b.jpg"},
+          {"title": "C. Now only", "body": "Simplest of the three. But nobody can order a Yalda tin or a breakfast for the office the day before, and those are the biggest orders a small café gets.", "verdict": "rejected", "src": "img/o-c.jpg"}
+        ]}
       ]
     },
     {
-      "id": "benchmarks",
-      "nav": "Benchmarks",
+      "id": "order",
+      "nav": "The order",
       "blocks": [
-        {
-          "type": "text",
-          "kicker": "What I looked at",
-          "heading": "How real apps handle \"when will it be ready?\"",
-          "body": [
-            "Starbucks Mobile Order & Pay gives an estimate and no choice of time: fast, but no planning ahead. Sweetgreen lets you pick a pickup window and greys out full ones, which is honest but adds a step for people who just want it now. Uber Eats and Deliveroo pickup show a live status after you pay, which removes the need to ask at the counter.",
-            "The pattern I took from them: default to \"as soon as possible\" with a real estimate, offer later slots as a second choice, and keep one status screen alive after payment."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "insight",
-      "nav": "Insight",
-      "blocks": [
-        {
-          "type": "text",
-          "kicker": "Insight",
-          "heading": "The time is the product",
-          "body": [
-            "People don't order ahead for the pastry; they can get that in the queue. They order ahead to buy back a few minutes. So the most important thing on every screen after the menu is a time they can trust: an estimate when ordering now, a slot that won't be overbooked when ordering later, and an honest message when something changes."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "explorations",
-      "nav": "Explorations",
-      "blocks": [
-        {
-          "type": "options",
-          "heading": "Three ways to choose a pickup time",
-          "items": [
-            {
-              "title": "A. Free time picker",
-              "body": "Any hour and minute. Flexible, but it lets people choose 10:37 when the kitchen can't make it, and it's slow on a phone.",
-              "verdict": "rejected",
-              "src": "img/o-a.jpg"
-            },
-            {
-              "title": "B. Now, or a 15-minute slot",
-              "body": "\"As soon as it's ready\" is the default, with an estimate. \"Later today\" opens 15-minute slots, each with a cap, so full times look full. The pay button repeats the time and the total.",
-              "verdict": "chosen",
-              "src": "img/o-b.jpg"
-            },
-            {
-              "title": "C. As soon as possible only",
-              "body": "The simplest. But there's no way to order a Yalda tin or a team breakfast ahead, which is where a small café earns the most per order.",
-              "verdict": "rejected",
-              "src": "img/o-c.jpg"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "solution",
-      "nav": "Solution",
-      "blocks": [
-        {
-          "type": "image",
-          "src": "img/b-flow1.jpg",
-          "alt": "Three mobile screens on green: home with an Open until 18:00 chip and a red Order ahead card, a menu list with quantity steppers and a View bag bar, and an item page with piece sizes that change the price.",
-          "caption": "Open, add, choose. The order card is the hero; the menu adds without detours; size changes the price on the button.",
-          "width": "full"
-        },
-        {
-          "type": "steps",
-          "heading": "The flow, step by step",
-          "items": [
-            {
-              "title": "1. Open",
-              "body": "A live chip says if Kai is open and until when. The red card promises \"Ready in about 10 min\" and starts an order."
-            },
-            {
-              "title": "2. Add from the list",
-              "body": "Every row has a + button that becomes a stepper. Allergens sit next to the price. Sold-out items stay in the list, dimmed, with the time they come back."
-            },
-            {
-              "title": "3. Choose a size",
-              "body": "2, 6 or a box of 12. The price on the Add to bag button updates at once. A pairing suggestion offers chai, at its real price."
-            },
-            {
-              "title": "4. Review the bag",
-              "body": "Quantities, a clear total, and the first chance to choose a time."
-            },
-            {
-              "title": "5. Pick a time and pay",
-              "body": "\"As soon as it's ready\" with an estimate, or a 15-minute slot. Full slots are struck through, not hidden."
-            },
-            {
-              "title": "6. Follow the order",
-              "body": "One status screen: received, being made, ready. The order number is big enough to show at the counter."
-            }
-          ]
-        },
-        {
-          "type": "image",
-          "src": "img/b-flow2.jpg",
-          "alt": "Three mobile screens on pink: the bag with items and total, checkout with pickup time choices, and an order status screen with a large order number K-27.",
-          "caption": "Bag, pickup time, status. The total and the time travel with the customer to the last screen.",
-          "width": "full"
-        },
-        {
-          "type": "image",
-          "src": "img/b-menu.jpg",
-          "alt": "Desktop menu page with category tabs, a list of items with English and Persian names, allergens, prices and add buttons, and a sticky bag panel on the right.",
-          "caption": "Desktop menu. English and Persian names now share one baseline grid; the bag stays visible while browsing.",
-          "width": "wide"
-        },
-        {
-          "type": "gallery",
-          "cols": 3,
-          "items": [
-            {
-              "src": "img/g-item.jpg",
-              "alt": "Desktop item dialog for rose-water baklava with sizes, allergens and an add button showing the price.",
-              "caption": "Item detail, desktop"
-            },
-            {
-              "src": "img/g-checkout.jpg",
-              "alt": "Desktop checkout with pickup time options, slot chips and an order summary.",
-              "caption": "Checkout and pickup time"
-            },
-            {
-              "src": "img/g-status.jpg",
-              "alt": "Desktop order status page with progress steps and the order list.",
-              "caption": "Order status"
-            }
-          ]
-        },
-        {
-          "type": "compare",
-          "heading": "First pass vs revised, mobile",
-          "before": {
-            "src": "img/c-before-m.jpg",
-            "caption": "First pass: portion chips that didn't change the price and a heart icon nobody asked for."
-          },
-          "after": {
-            "src": "img/c-after-m.jpg",
-            "caption": "Revised: sizes with prices, allergens as labels, a pairing with its real price, and the total on the button."
-          }
-        }
+        {"type": "image", "src": "img/b-flow1.jpg", "alt": "Three mobile screens on green: home with an Open until 18:00 chip and a red Order ahead card, a menu list with quantity steppers and a View bag bar, and an item page with piece sizes that change the price.", "caption": "Open, add, choose a size. The price on the Add to bag button changes with the size.", "width": "full"},
+        {"type": "image", "src": "img/b-flow2.jpg", "alt": "Three mobile screens on pink: the bag with items and total, checkout with pickup time choices, and an order status screen with a large order number K-27.", "caption": "Bag, pickup time, status. K-27 is big enough to show across the counter.", "width": "full"},
+        {"type": "image", "src": "img/b-menu.jpg", "alt": "Desktop menu page with category tabs, a list of items with English and Persian names, allergens, prices and add buttons, and a sticky bag panel on the right.", "caption": "Desktop menu. English and Persian names share one baseline, and the bag stays in view while you browse.", "width": "wide"},
+        {"type": "gallery", "cols": 3, "items": [
+          {"src": "img/g-item.jpg", "alt": "Desktop item dialog for rose-water baklava with sizes, allergens and an add button showing the price.", "caption": "Item: 2, 6 or 12 pieces"},
+          {"src": "img/g-checkout.jpg", "alt": "Desktop checkout with pickup time options, slot chips and an order summary.", "caption": "Checkout: €19.00, ready about 10:45"},
+          {"src": "img/g-status.jpg", "alt": "Desktop order status page with progress steps and the order list.", "caption": "Status: received 10:33, being made"}
+        ]}
       ]
     },
     {
       "id": "words",
       "nav": "Words",
       "blocks": [
-        {
-          "type": "text",
-          "kicker": "Words",
-          "heading": "Short, warm, and always about time",
-          "body": [
-            "The voice is a friendly person behind the counter: short sentences, no exclamation marks on errors, and a clock time wherever a vague word would do. The Persian sign-off «نوش جان» (enjoy) appears once, on the ready screen, where it means something."
-          ]
-        },
-        {
-          "type": "copy",
-          "heading": "Ordering and pickup copy",
-          "items": [
-            {
-              "context": "Main button on the landing page",
-              "before": "Order now",
-              "after": "Order for pickup",
-              "why": "Says what happens and rules out delivery before anyone looks for it."
-            },
-            {
-              "context": "Hero promise",
-              "before": "Skip the queue.",
-              "after": "Order now, ready in about 10 minutes",
-              "why": "A real estimate is a stronger promise than a slogan, and it sets the expectation the status screen must meet."
-            },
-            {
-              "context": "A slot fills while paying",
-              "before": "Error: slot unavailable.",
-              "after": "11:30 just filled up. Someone ordered a breakfast for six. We moved you to 11:45, or pick another time.",
-              "why": "Says what happened, why, what we did, and that the choice is still theirs. No blame, no dead end."
-            },
-            {
-              "context": "Cancelling",
-              "before": "Orders cannot be refunded.",
-              "after": "Cancel for free until we start making it.",
-              "why": "States the real rule in the positive, and tells people the exact moment it changes."
-            },
-            {
-              "context": "Notifications",
-              "before": "Enable notifications for updates",
-              "after": "We text you once, when it's ready. Nothing else.",
-              "why": "Promises how often, so saying yes feels safe."
-            },
-            {
-              "context": "Sold out",
-              "before": "Out of stock",
-              "after": "We baked 40 this morning and they're gone. The next batch is ready on Tuesday at 08:00. [Reserve one for Tuesday]",
-              "why": "A reason, a time and a way forward. Sold-out rows stay in the menu so regulars aren't left wondering."
-            },
-            {
-              "context": "Empty bag",
-              "before": "Your cart is empty",
-              "after": "Nothing here yet. The samovar is on, though. [Add tea and baklava · €9.00]",
-              "why": "Turns a dead end into a one-tap first order, with the price on the button."
-            },
-            {
-              "context": "Closed",
-              "before": "We are closed",
-              "after": "The samovar is off for tonight. We open tomorrow, Tuesday, at 08:00. Order now and it'll be waiting for you.",
-              "why": "Answers the next question (when?) and keeps the sale."
-            }
-          ]
-        }
+        {"type": "text", "heading": "Write a clock time wherever a vague word would fit",
+         "body": ["\"Soon\", \"shortly\" and \"in a few minutes\" all mean something different to a hungry person. Kai says 10:45, or \"about 10 minutes\" when it really is an estimate. The voice is the person behind the counter: short, warm, no exclamation marks on errors. «نوش جان» (enjoy it) appears once, on the ready screen, with its meaning under it."]},
+        {"type": "copy", "heading": "The usual line, and the one I wrote", "items": [
+          {"context": "Hero promise (my first pass)", "before": "Skip the queue.", "after": "Order now, ready in about 10 minutes", "why": "An estimate is a promise the status screen has to keep. A slogan isn't."},
+          {"context": "Main button", "before": "Order now", "after": "Order for pickup", "why": "Rules out delivery before anyone goes looking for it."},
+          {"context": "A slot fills while paying", "before": "Error: slot unavailable.", "after": "11:30 just filled up. Someone ordered a breakfast for six. We moved you to 11:45, or pick another time.", "why": "What happened, why, what we did, and that the choice is still theirs."},
+          {"context": "Cancelling", "before": "Orders cannot be refunded.", "after": "Cancel for free until we start making it.", "why": "The real rule, said in the positive, with the exact moment it changes."},
+          {"context": "Phone number field", "before": "Enable notifications for updates", "after": "We text you once, when it's ready. Nothing else.", "why": "Says how often, so giving a number feels safe."},
+          {"context": "Sold out", "before": "Out of stock", "after": "We baked 40 this morning and they're gone. The next batch is ready on Tuesday at 08:00.", "why": "A reason and a time. The row stays in the menu so regulars aren't left guessing."},
+          {"context": "Closed", "before": "We are closed", "after": "The samovar is off for tonight. We open tomorrow, Tuesday, at 08:00. Order now and it'll be waiting for you.", "why": "Answers \"when?\" and keeps the order."}
+        ]}
       ]
     },
     {
       "id": "states",
-      "nav": "States",
+      "nav": "When it goes wrong",
       "blocks": [
-        {
-          "type": "image",
-          "src": "img/b-states.jpg",
-          "alt": "Four mobile screens on a dark background: empty bag, an item sold out for today, the café closed on Monday, and a pickup slot that just filled up.",
-          "caption": "Empty bag, sold out, closed, slot full. Every state tells people what they can still do.",
-          "width": "full"
-        },
-        {
-          "type": "image",
-          "src": "img/g-system.jpg",
-          "alt": "A small UI kit on saffron: colours with contrast ratios, the type scale, buttons, chips, the radio on dark cards and the clip-path shapes.",
-          "caption": "The small kit behind it, with the contrast ratio of every text pair written next to it.",
-          "width": "wide"
-        },
-        {
-          "type": "callouts",
-          "heading": "Details that carry the identity safely",
-          "items": [
-            {
-              "title": "Shapes frame photos, not text",
-              "body": "The cookie, sunny, flower and burst shapes only ever clip food photos. Text never sits inside a shape, so it never gets cut."
-            },
-            {
-              "title": "Persian is real text",
-              "body": "Item names in Persian are set right-to-left in Kalameh, as live text, so they can be read aloud and translated."
-            },
-            {
-              "title": "Status never by colour alone",
-              "body": "Open, sold out and full all have words and icons, not just a green or grey dot."
-            },
-            {
-              "title": "Radio on dark cards",
-              "body": "The selected radio was invisible on the ink card in my first pass. It now has its own saffron ring."
-            }
-          ]
-        }
+        {"type": "image", "src": "img/b-states.jpg", "alt": "Four cropped mobile states: the 11:30 slot filled with full slots struck through, a Yalda tin sold out until Tuesday, the café closed at night with Persian «شب بخیر», and an empty bag offering tea and baklava for €9.00.", "caption": "A slot fills, a tin sells out, the café is closed, the bag is empty. Each one still ends on a button.", "width": "full"},
+        {"type": "image", "src": "img/g-system.jpg", "alt": "A small UI kit on saffron: colours with contrast ratios, the type scale, buttons, chips, the radio on dark cards and the clip-path shapes.", "caption": "The kit, with the contrast ratio written next to every text pair.", "width": "wide"},
+        {"type": "callouts", "items": [
+          {"title": "Shapes hold photos, never text", "body": "The cookie, sunny, flower and burst shapes only clip food photos, so no word ever gets cut by a petal."},
+          {"title": "The radio I couldn't see", "body": "On the dark card, the selected radio disappeared in my first pass. It has its own saffron ring now."},
+          {"title": "Status in words", "body": "Open, sold out and full each have a label, not only a green or grey dot."}
+        ]}
       ]
     },
     {
-      "id": "next",
-      "nav": "Next",
+      "id": "open-questions",
+      "nav": "Open questions",
       "blocks": [
-        {
-          "type": "text",
-          "kicker": "What I'd validate",
-          "heading": "Assumptions to test before building",
-          "body": [
-            "I'd test whether people trust \"about 10 minutes\" more or less than a fixed time, by showing both to morning commuters in a quick unmoderated test. I'd measure how often a slot fills during checkout, because if it's frequent the \"we moved you\" message needs to become a choice instead of a change.",
-            "If Kai were real, the numbers I'd watch are simple: share of orders picked up within two minutes of the promised time, and how many people order a second time within a week."
-          ]
-        },
-        {
-          "type": "text",
-          "kicker": "Reflection",
-          "heading": "Loud is easy. Clear is the work.",
-          "body": [
-            "The first pass was fun to make and would have been frustrating to use. The second pass kept every colour and shape, and moved them out of the way of the time, the price and the next step."
-          ]
-        }
+        {"type": "text", "heading": "Should Kai move someone to 11:45 without asking?",
+         "body": ["Right now, when a slot fills during payment, Kai moves the order to the next free time and says so. It saves a tap. It also decides for someone who might have a train at 11:50. I keep going back and forth, and I think the answer depends on how often it happens, which I can't know without a real kitchen.", "The other thing I'd check first is whether people trust \"about 10 minutes\" more or less than a fixed time like 10:45. I'd show both to people ordering on their phone in the morning and see which one they plan around."]}
       ]
     }
   ],

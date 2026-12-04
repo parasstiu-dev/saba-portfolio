@@ -1,2 +1,0 @@
-[{"url":"site.html","out":"out","width":2400,"height":1400,"wait":2500,"selector":".scr","all":true},
- {"url":"boards.html","out":"bo","width":1300,"height":1000,"wait":3500,"selector":".board","all":true}]

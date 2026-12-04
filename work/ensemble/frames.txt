@@ -17,7 +17,7 @@ pattern-kin     1200  1000  img/pattern-kin.jpg
 pattern-ligne   1200  1000  img/pattern-ligne.jpg
 voice           1200  900   img/voice.jpg
 rules           1200  944   img/rules.jpg
-copyui          1200  950  img/copy-ui.jpg
+copyui          1200  1000  img/copy-ui.jpg
 governance      1200  1120  img/governance.jpg
 figma           1200  920   img/figma.jpg
 opt-modes       800   560   img/opt-modes.jpg
