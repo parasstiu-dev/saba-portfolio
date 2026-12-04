@@ -23,7 +23,7 @@
         "A legal team reading leases, a patient between chemotherapy cycles and a commuter on a strike morning have nothing in common. Their apps should not look alike. But the people building them are the same few designers and engineers.",
         "If each product grows its own buttons, the team pays three times for every fix, and a person who uses two of the apps learns two sets of controls. Ensemble is my answer: share everything people learn by using a control, and let each brand own the parts people feel."
       ]},
-      {"type": "image", "src": "img/scope.jpg", "alt": "Board showing Docket on desktop, Kin and Ligne on phones, all built from the same components", "caption": "The three products Ensemble serves. Same components, three moods.", "width": "full"},
+      {"type": "image", "src": "img/scope.jpg", "alt": "Three product cards for Docket, Kin and Ligne: who each is for, the moment of use, and what the UI must do, plus the needs all three share", "caption": "Different people and moments, the same jobs underneath: forms, lists, status, sheets and words that have to be right.", "width": "full"},
       {"type": "quote", "text": "Structure is shared. A brand swaps only its colour roles and its display font.", "by": "The brief"}
     ]},
     {"id": "looked-at", "nav": "What I looked at", "blocks": [
@@ -72,13 +72,13 @@
         {"title": "Brand faces ship different weights", "body": "Young Serif, Kin's display face, only comes in 400. The shared 600 made the browser fake a bold. A --display-weight token lets each brand say what its face can do: Docket 600, Kin 400, Ligne 700."},
         {"title": "Status text needs its own role", "body": "Green text on its pale container was 4.23:1. --on-success-container (and its siblings) brings it to 6.17:1, while icons keep the base colour."}
       ]},
-      {"type": "image", "src": "img/a11y.jpg", "alt": "Accessibility board: touch targets, focus ring, text alternatives and reduced motion", "caption": "Accessibility rules that hold for every brand: 48dp targets, a 2px focus ring with offset, no meaning by colour alone.", "width": "full"}
+      {"type": "image", "src": "img/a11y.jpg", "alt": "Accessibility board: focus ring per brand, 48dp tap areas, status never by colour alone, text that can grow and motion that can stop", "caption": "Accessibility rules that hold for every brand: 48dp targets, a 2px focus ring with offset, no meaning by colour alone.", "width": "full"}
     ]},
     {"id": "type", "nav": "Type & scales", "blocks": [
       {"type": "text", "kicker": "Type", "heading": "Same sizes, three voices.", "body": [
         "Every brand uses the Material 3 type sizes and General Sans for body text. Only the display face changes: General Sans for Docket, Young Serif for Kin and Big Shoulders for Ligne. Big Shoulders is narrow, so Ligne's display lines run tighter and bolder at the same size."
       ]},
-      {"type": "image", "src": "img/type.jpg", "alt": "Type ramp shown in the three display faces side by side", "caption": "16 text styles. A brand touches four of them: the display and headline sizes.", "width": "full"},
+      {"type": "image", "src": "img/type.jpg", "alt": "Type ramp shown in the three display faces side by side", "caption": "16 text styles. A brand touches six of them: the display and headline sizes.", "width": "full"},
       {"type": "image", "src": "img/scales.jpg", "alt": "Spacing, radius and elevation scales", "caption": "Space on a 4/8 grid (13 steps), 6 radii, 3 elevations. None of them change per brand.", "width": "full"}
     ]},
     {"id": "components", "nav": "Components", "blocks": [
