@@ -1,232 +1,584 @@
 {
   "slug": "kin",
   "title": "Kin",
-  "tagline": "A one-minute check-in between chemo sessions, read by a real nurse.",
+  "tagline": "A one-minute check-in between chemo sessions, read by a nurse with a name.",
   "kind": "Self-initiated concept",
   "year": "2026",
   "role": "Product design, UX writing",
   "platform": "iOS app + nurse web view",
-  "tools": ["Figma", "HTML/CSS prototypes", "Ensemble design system"],
+  "tools": [
+    "Figma",
+    "HTML/CSS prototypes",
+    "Ensemble design system"
+  ],
   "accent": "#1F6F5C",
   "tint": "#E9F0EC",
   "cover": "cover.jpg",
   "thumb": "thumb.jpg",
-  "summary": "Kin is for people having chemotherapy at a hospital day unit, and for the nurses who look after them between sessions. Patients answer four questions a day in about a minute, get one plain next step when an answer needs a call, and see the name of the nurse who read it. I designed the patient app, the caregiver mode, the nurse triage view and every word on them.",
+  "summary": "For people having chemotherapy at a hospital day unit, and the nurses who follow them between sessions. Patients answer four questions a day in about a minute. If an answer needs a call, they get one plain next step. And they see the name of the nurse who read it. I designed the patient app, a caregiver mode, the nurse's triage view and all the words on them.",
   "facts": [
-    {"label": "Challenge", "value": "Make a daily symptom check-in that a tired, nauseous person can finish one-handed, and that someone actually reads."},
-    {"label": "Hardest problem", "value": "Telling someone to call their unit about a fever without frightening them or falsely reassuring them."},
-    {"label": "What I made", "value": "23 iOS screens, a lock-screen notification, 2 nurse web views, 4 explored and rejected directions, and the full English copy."},
-    {"label": "Honesty note", "value": "A concept. No patients, nurses or hospitals took part. Clinical rules shown are placeholders a care team would set."}
+    {
+      "label": "Challenge",
+      "value": "A symptom diary nobody reads, or an app that turns every answer into an alarm. Either way, people stop checking in."
+    },
+    {
+      "label": "Hardest problem",
+      "value": "Telling someone to call their unit about a fever without frightening them or falsely reassuring them."
+    },
+    {
+      "label": "What I made",
+      "value": "23 iOS screens, a lock-screen notification, 2 nurse web views, 4 explored and rejected directions, and the full English copy."
+    },
+    {
+      "label": "Honesty note",
+      "value": "A concept. No patients, nurses or hospitals took part. Clinical rules shown are placeholders a care team would set."
+    }
   ],
   "chapters": [
     {
       "id": "hook",
       "nav": "Overview",
       "blocks": [
-        {"type": "text", "kicker": "Self-initiated concept · health", "heading": "The check-in is the easy part. The reply is the product.", "body": [
-          "Between two chemotherapy sessions, people go home for one to three weeks. That is when fevers, dehydration and exhaustion can turn serious, and when the care team sees them least.",
-          "Many hospitals now ask patients to report symptoms from home. The risk is a diary that patients fill in and nobody reads, or an app that turns every answer into an alarm. Kin is my answer to both: a 60-second check-in, a single calm instruction when something needs a call, and a receipt with a nurse's name on it."
-        ]},
-        {"type": "image", "src": "img/hero.jpg", "alt": "Three iPhone screens: the Today screen with a Start check-in button, the first question 'How are you today, Mina?' with four large answers, and the home screen after nurse Claire read the check-in, with her short note.", "caption": "Today, the first question, and the moment someone has read it.", "width": "full"}
+        {
+          "type": "text",
+          "heading": "The line that matters most in Kin: “Claire read your check-in at 10:42.”",
+          "body": [
+            "Between two chemotherapy sessions, people go home for one to three weeks. That is when a fever can turn serious, and when the care team sees them least. Some hospitals already ask patients to report symptoms from home.",
+            "The risk I kept coming back to is a diary that nobody reads. If you never find out whether anyone saw your answers, why would you keep answering on a day when holding the phone is hard? So I designed Kin backwards from that one notification: a person's name, and a time."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/hero.jpg",
+          "alt": "Three iPhone screens: the Today screen with a Start check-in button, the first question 'How are you today, Mina?' with four large answers, and the home screen after nurse Claire read the check-in, with her short note.",
+          "caption": "Today, the first question, and the moment someone has read it.",
+          "width": "full"
+        }
       ]
     },
     {
       "id": "context",
-      "nav": "Context",
+      "nav": "Who",
       "blocks": [
-        {"type": "text", "kicker": "Context", "heading": "Who it's for", "body": [
-          "Mina Laurent, 61, is on her third cycle of chemotherapy at an oncology day unit in Paris. She is a persona I wrote for this concept, not a real patient. Her son Théo lives nearby and helps on bad days. Claire is the day-unit nurse who follows twenty or so patients between visits.",
-          "Three people, three different needs. Mina needs it to be short and kind on days when holding a phone is effort. Théo needs to help without taking over. Claire needs to see, in a few seconds, who to call first."
-        ]},
-        {"type": "quote", "text": "Low energy, nausea, chemo brain: check-in must be one hand, big targets, six taps at most, resumable and voice-friendly.", "by": "The brief"}
-      ]
-    },
-    {
-      "id": "problem",
-      "nav": "Problem",
-      "blocks": [
-        {"type": "text", "kicker": "Problem", "heading": "Three ways a symptom app fails people in treatment", "body": [
-          "Most symptom trackers are built for curious, healthy people who enjoy logging. People in treatment are the opposite: tired, often nauseous, and sometimes foggy (the 'chemo brain' many describe). Every extra field is a reason to skip a day."
-        ]},
-        {"type": "callouts", "items": [
-          {"title": "Too much effort", "body": "Long forms and 0-10 scales ask for judgement the person doesn't have energy for. Missed days become the norm."},
-          {"title": "Alarm or silence", "body": "Apps either show red warnings for everything, or say nothing at all when a fever needs a phone call today."},
-          {"title": "Nobody reading", "body": "If patients never learn whether anyone saw their answers, they stop answering. The data dies quietly."}
-        ]}
+        {
+          "type": "text",
+          "heading": "Mina, her son Théo, and Claire at the day unit",
+          "body": [
+            "Mina Laurent, 61, is on her third cycle of chemotherapy at a day unit in Paris. She is a persona I wrote for this concept, not a real patient. Her son Théo lives nearby and helps on bad days. Claire is the nurse who follows about twenty patients between visits.",
+            "Mina needs the check-in to be short and kind. Théo wants to help without taking over. Claire needs to see, in a few seconds, who to call first.",
+            "Most symptom trackers are made for healthy, curious people who like logging. Mina is tired, often nauseous, sometimes foggy (the 'chemo brain' many patients describe). Every extra field is a reason to skip a day."
+          ]
+        },
+        {
+          "type": "callouts",
+          "heading": "Where I think this kind of app loses people",
+          "items": [
+            {
+              "title": "Too much effort",
+              "body": "Long forms and 0-10 scales ask for judgement a tired person doesn't have. Missed days become normal."
+            },
+            {
+              "title": "Alarm or silence",
+              "body": "Red warnings for everything, or nothing at all when a fever needs a phone call today."
+            },
+            {
+              "title": "Nobody reading",
+              "body": "If patients never learn whether anyone saw their answers, they stop answering. The data dies quietly."
+            }
+          ]
+        }
       ]
     },
     {
       "id": "constraints",
-      "nav": "Constraints",
+      "nav": "Rules",
       "blocks": [
-        {"type": "text", "kicker": "Constraints", "heading": "What the design had to respect", "body": [
-          "I set these before drawing anything. Each one later ruled out at least one idea."
-        ]},
-        {"type": "callouts", "items": [
-          {"title": "The care team owns the medicine", "body": "Kin never decides what is dangerous. Thresholds (like 38.0°C) and the words for each next step come from the unit. The app only carries them."},
-          {"title": "Not a replacement for calling", "body": "Every screen that touches a symptom keeps the phone number one tap away. The app must never make a patient wait for a reply."},
-          {"title": "One hand, six taps, any day", "body": "Answers sit in the thumb zone, targets are at least 48pt (answers are 76pt), and a check-in can be paused and resumed without losing anything."},
-          {"title": "Health data is sensitive", "body": "A caregiver only joins with the patient's explicit consent, sees a defined subset, and the patient can end it at any time."}
-        ]}
+        {
+          "type": "text",
+          "heading": "Rules I set before drawing anything",
+          "body": [
+            "Each one later killed at least one idea I liked."
+          ]
+        },
+        {
+          "type": "callouts",
+          "items": [
+            {
+              "title": "The care team owns the medicine",
+              "body": "Kin never decides what is dangerous. Thresholds (like 38.0°C) and the words for each next step come from the unit. The app only carries them."
+            },
+            {
+              "title": "Not a replacement for calling",
+              "body": "Every screen that touches a symptom keeps the phone number one tap away. The app must never make a patient wait for a reply."
+            },
+            {
+              "title": "One hand, six taps, any day",
+              "body": "Answers sit in the thumb zone, targets are at least 48pt (answers are 76pt), and a check-in can be paused and resumed without losing anything."
+            },
+            {
+              "title": "Health data is sensitive",
+              "body": "A caregiver only joins with the patient's explicit consent, sees a defined subset, and the patient can end it at any time."
+            }
+          ]
+        }
       ]
     },
     {
       "id": "benchmarks",
-      "nav": "Benchmarks",
+      "nav": "Looked at",
       "blocks": [
-        {"type": "text", "kicker": "What I looked at", "heading": "Good ideas, in the wrong context", "body": [
-          "Bearable and Apple Health's symptom logging show how flexible tracking can be, with many symptoms and severity levels. That flexibility is the problem here: too many choices for a tired person, and no one on the other end.",
-          "How We Feel shows a check-in can feel personal and quick. Medisafe shows how much reminder timing matters for daily health habits. Patient portals like MyChart prove patients value messages from their own clinic, but those messages live behind a login and an inbox.",
-          "And the counter-example: streaks, as made famous by Duolingo. They work for learning a language. For someone who skipped a check-in because they were vomiting, a broken streak is a small cruelty."
-        ]}
+        {
+          "type": "text",
+          "heading": "Good ideas, in the wrong context",
+          "body": [
+            "Bearable and Apple Health show how flexible symptom logging can be: many symptoms, many levels. For a tired person that flexibility is the problem, and there is no one on the other end.",
+            "How We Feel shows a check-in can feel personal and quick. Medisafe shows how much reminder timing matters. MyChart and other patient portals show that people value messages from their own clinic, but those messages sit behind a login and an inbox.",
+            "Then the counter-example: streaks, made famous by Duolingo. They work for learning a language. For someone who skipped a check-in because they were vomiting, a broken streak is a small cruelty."
+          ]
+        }
       ]
     },
     {
       "id": "insight",
       "nav": "Insight",
       "blocks": [
-        {"type": "text", "kicker": "Insight", "heading": "Design the loop, not the form", "body": [
-          "A check-in only works if each part of the loop is visible: I answer, something happens, someone reads it. So I designed backwards from the moment Mina sees 'Claire read your check-in at 10:42', and from the moment Claire sees who needs a call first.",
-          "That changed three things. The questions got fewer and plainer. The alert moved from the end of the check-in to the exact second an answer crosses a line. And the nurse view shows not just answers but what the app told the patient, so the two sides never disagree."
-        ]},
-        {"type": "stat", "items": [
-          {"value": "4", "label": "questions in a daily check-in"},
-          {"value": "5–6", "label": "taps from opening to sent"},
-          {"value": "1", "label": "action on the alert screen"}
-        ]}
+        {
+          "type": "text",
+          "heading": "Start from the reply, then work back to the questions",
+          "body": [
+            "A check-in only works if the whole loop is visible: I answer, something happens, someone reads it. I started from the moment Mina sees Claire's name, and from the moment Claire sees who needs a call.",
+            "Working backwards cut the questions down to four plain ones. It also put the patient's screen inside the nurse's view: Claire sees exactly what Kin told Mina, so the two of them never hear different stories."
+          ]
+        },
+        {
+          "type": "stat",
+          "items": [
+            {
+              "value": "4",
+              "label": "questions in a daily check-in"
+            },
+            {
+              "value": "5–6",
+              "label": "taps from opening to sent"
+            },
+            {
+              "value": "1",
+              "label": "action on the alert screen"
+            }
+          ]
+        }
       ]
     },
     {
       "id": "explorations",
       "nav": "Explorations",
       "blocks": [
-        {"type": "options", "heading": "How should an alert look?", "items": [
-          {"title": "Severity colours and a risk score", "body": "A traffic-light gauge, 'HIGH', 8.2 out of 10, a red OK button and a diagnosis in the warning. It looks rigorous, but the score is invented precision, red reads as panic, and 'OK' gives the person nothing to do. It also names a condition the app cannot diagnose.", "verdict": "rejected", "src": "img/optScale.jpg"},
-          {"title": "One plain next step", "body": "The heading is the instruction: 'Please call the day unit now.' One sentence of why, the number inside the button, and the emergency line kept apart. Soft coral for attention, green for the action. No score at all.", "verdict": "chosen", "src": "img/optPlain.jpg"}
-        ]},
-        {"type": "options", "heading": "How should people answer?", "items": [
-          {"title": "Nine 0–10 sliders", "body": "The format many clinical questionnaires use. Precise on paper, but nine fine-motor decisions on a bad day, and 'worst imaginable' is a hard thing to rate while feeling it.", "verdict": "rejected", "src": "img/optSliders.jpg"},
-          {"title": "Four answers in plain words", "body": "'About as usual', 'Tired, but managing', 'Not good', 'Very unwell'. One tap, auto-advance. Answers compare to the person's own normal, which is what a nurse actually wants to know.", "verdict": "chosen", "src": "img/optWords.jpg"}
-        ]},
-        {"type": "options", "heading": "When should Kin remind?", "items": [
-          {"title": "A fixed time, then follow-ups", "body": "Simple to build, and easy for the team to read at one time. But an 8:00 reminder lands while some people are asleep or at the toilet, and follow-up nudges about streaks add guilt.", "verdict": "rejected", "src": "img/optFixed.jpg"},
-          {"title": "The patient picks the time, once a day", "body": "Chosen during setup, changeable any time, skipped on treatment days. Weekends can have a later time. One reminder, never a second one.", "verdict": "chosen", "src": "img/optChosenTime.jpg"}
-        ]},
-        {"type": "text", "heading": "Also decided: alert at the moment, not at the end", "body": [
-          "My first flow collected all four answers and showed a summary at the end. But if the second answer is a fever, every extra question is a delay. Now the check-in pauses the second an answer crosses the unit's threshold, shows the call screen, and keeps the answers so far. Finishing the rest is optional."
-        ]}
+        {
+          "type": "options",
+          "heading": "How should an alert look?",
+          "items": [
+            {
+              "title": "Severity colours and a risk score",
+              "body": "A traffic-light gauge, 'HIGH', 8.2 out of 10, a red OK button and a diagnosis in the warning. It looks rigorous, but the score is invented precision, red reads as panic, and 'OK' gives the person nothing to do. It also names a condition the app cannot diagnose.",
+              "verdict": "rejected",
+              "src": "img/optScale.jpg"
+            },
+            {
+              "title": "One plain next step",
+              "body": "The heading is the instruction: 'Please call the day unit now.' One sentence of why, the number inside the button, and the emergency line kept apart. Soft coral for attention, green for the action. No score at all.",
+              "verdict": "chosen",
+              "src": "img/optPlain.jpg"
+            }
+          ]
+        },
+        {
+          "type": "options",
+          "heading": "How should people answer?",
+          "items": [
+            {
+              "title": "Nine 0–10 sliders",
+              "body": "The format many clinical questionnaires use. Precise on paper, but nine fine-motor decisions on a bad day, and 'worst imaginable' is a hard thing to rate while feeling it.",
+              "verdict": "rejected",
+              "src": "img/optSliders.jpg"
+            },
+            {
+              "title": "Four answers in plain words",
+              "body": "'About as usual', 'Tired, but managing', 'Not good', 'Very unwell'. One tap, auto-advance. Answers compare to the person's own normal, which is what a nurse actually wants to know.",
+              "verdict": "chosen",
+              "src": "img/optWords.jpg"
+            }
+          ]
+        },
+        {
+          "type": "options",
+          "heading": "When should Kin remind?",
+          "items": [
+            {
+              "title": "A fixed time, then follow-ups",
+              "body": "Simple to build, and easy for the team to read at one time. But an 8:00 reminder lands while some people are asleep or at the toilet, and follow-up nudges about streaks add guilt.",
+              "verdict": "rejected",
+              "src": "img/optFixed.jpg"
+            },
+            {
+              "title": "The patient picks the time, once a day",
+              "body": "Chosen during setup, changeable any time, skipped on treatment days. Weekends can have a later time. One reminder, never a second one.",
+              "verdict": "chosen",
+              "src": "img/optChosenTime.jpg"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "My first flow waited until the end. That was wrong.",
+          "body": [
+            "The first version collected all four answers, then showed a summary. But if the second answer is a fever, every question after it is a delay. Now the check-in stops the second an answer crosses the unit's threshold, shows the call screen, and keeps the answers so far. Finishing the rest is optional."
+          ]
+        }
       ]
     },
     {
       "id": "solution",
       "nav": "Solution",
       "blocks": [
-        {"type": "steps", "heading": "The daily check-in", "items": [
-          {"title": "A reminder at her time", "body": "'Morning, Mina. Your check-in is ready when you are. About a minute.' No count, no streak."},
-          {"title": "How are you today?", "body": "Four answers relative to her normal. One tap moves on. 'Say it instead' is on every question."},
-          {"title": "Temperature, in bands", "body": "Below 37.5°C, 37.5 to 37.9°C, 38.0°C or higher, or not taken. The bands come from the care team, and the screen says so."},
-          {"title": "Eating and drinking yesterday", "body": "Yesterday is a full day, so the answer means something at 8 a.m."},
-          {"title": "Anything else, or nothing", "body": "Optional chips or a voice note. 'Send to Claire's team' is the only button."},
-          {"title": "Sent, and what happens next", "body": "When it will be read, and the number to call if things change before then."}
-        ]},
-        {"type": "image", "src": "img/flow1.jpg", "alt": "Three check-in questions: overall feeling, temperature bands, and eating and drinking, each with four large answers near the bottom of the screen.", "caption": "Questions 1 to 3. Big answers sit low, in thumb reach; the question sits high, where the eye lands.", "width": "full"},
-        {"type": "image", "src": "img/flow2.jpg", "alt": "The last question with symptom chips, the same question answered by voice with a live transcript, and the Sent screen.", "caption": "Question 4 by tap or by voice, then a confirmation that says when someone will read it.", "width": "full"},
-        {"type": "text", "kicker": "The hardest screen", "heading": "Alerting without alarming", "body": [
-          "When Mina taps '38.0°C or higher', the check-in stops and this screen appears. I wrote it to sound like her nurse, not like a machine: what to do, why, and how, in that order.",
-          "Two things it never does. It never says 'you're probably fine', because the app can't know. And it never names a diagnosis, because that frightens without helping. The real rules and wording would be set and signed off by the care team; the screen is designed so they can change the words without changing the layout."
-        ]},
-        {"type": "image", "src": "img/alert.jpg", "alt": "The fever alert screen, annotated: heading 'Please call the day unit now', one sentence of explanation, a large green call button with the number and opening hours, and a separate line for calling 15 (France's emergency medical line, the equivalent of 911) in an emergency.", "caption": "Five decisions on one screen. The coral container signals attention; the only bold colour is the green call button.", "width": "full"},
-        {"type": "text", "kicker": "Not a diary nobody reads", "heading": "A receipt with a name on it", "body": [
-          "When Claire opens a check-in, Mina gets one notification: 'Claire read your check-in.' A name, a time and a role, and sometimes a short note. It is only sent when a person opens the check-in, never automatically, because a fake 'seen' would destroy the trust the whole product depends on."
-        ]},
-        {"type": "image", "src": "img/seen.jpg", "alt": "Lock screen with two Kin notifications, 'Claire read your check-in' and the 9:00 reminder, next to the home screen showing Claire's note.", "caption": "The two messages Kin sends: the reminder and the receipt. Nothing else.", "width": "wide"},
-        {"type": "text", "kicker": "The nurse view", "heading": "Triage by reason, not by time", "body": [
-          "Claire doesn't need nineteen check-ins in the order they arrived. She needs to know who to call first. The web view groups patients by why they are there: call today, changed since last time, no check-in, and as usual.",
-          "Each row says the reason in plain words and what Kin told the patient. If Kin said 'Please call the day unit now' and Mina tapped the call button at 8:55, Claire sees both, and can check whether the call reached the unit. Missed check-ins show up here, where a person can act on them, instead of as guilt on the patient's phone."
-        ]},
-        {"type": "image", "src": "img/nurse.jpg", "alt": "Nurse web dashboard listing today's check-ins in groups: Call today (Mina Laurent with a temperature of 38.0°C or higher, Karim Haddad who couldn't keep anything down), Changed since last check-in, No check-in, and As usual.", "caption": "Today's check-ins, sorted by what needs a person.", "width": "full"},
-        {"type": "image", "src": "img/nurseDetail.jpg", "alt": "Nurse view with Mina's detail panel open: today's answers with the temperature highlighted, the exact message Mina saw, a two-week dot chart, an activity log, and buttons to log a call, write a note, or mark as read.", "caption": "Mina's panel shows exactly what she saw. 'Mark as read' tells the nurse what Mina will receive.", "width": "full"},
-        {"type": "text", "kicker": "Caregiver mode", "heading": "Answering for someone else", "body": [
-          "Some days Mina can't face her phone. Théo can check in for her, but only after she allows it on her own phone, with a clear list of what he can and can't see. He doesn't see the notes between Mina and Claire.",
-          "On his phone the question changes to 'How is Mina today?' and the answers switch to the third person. A coral banner reminds him who he is answering for. Mina sees 'Théo checked in for you', and the nurse sees who sent it."
-        ]},
-        {"type": "image", "src": "img/caregiver.jpg", "alt": "Three screens: Mina's consent screen 'Let Théo check in for you?', Théo's check-in 'How is Mina today?' with a banner saying he is answering for Mina, and a confirmation 'Sent for Mina'.", "caption": "Consent on her phone, the check-in on his, and both sides told who answered.", "width": "full"},
-        {"type": "text", "kicker": "Trends", "heading": "Honest and gentle", "body": [
-          "'My weeks' shows two weeks of her own answers as dots: bigger and darker means she felt it more. Treatment days are the landmarks, because symptoms follow cycles, not calendar weeks. A missed day is a dashed circle that says 'No answer'. There is no score, no streak and no prediction."
-        ]},
-        {"type": "image", "src": "img/trends.jpg", "alt": "The My weeks screen: a dot grid of 14 days for how she felt, temperature, eating and tiredness, with the treatment day marked in coral and a missed Sunday shown as a dashed circle.", "caption": "The same grid appears in the nurse panel, so it's a shared reference for the next visit.", "width": "full"},
-        {"type": "image", "src": "img/details.jpg", "alt": "Four close-up crops: a selected answer row, the read receipt with Claire's note, the alert heading with the call button, and two rows from the nurse list.", "caption": "Details at full size.", "width": "full"}
+        {
+          "type": "steps",
+          "heading": "The daily check-in",
+          "items": [
+            {
+              "title": "A reminder at her time",
+              "body": "'Morning, Mina. Your check-in is ready when you are. About a minute.' No count, no streak."
+            },
+            {
+              "title": "How are you today?",
+              "body": "Four answers relative to her normal. One tap moves on. 'Say it instead' is on every question."
+            },
+            {
+              "title": "Temperature, in bands",
+              "body": "Below 37.5°C, 37.5 to 37.9°C, 38.0°C or higher, or not taken. The bands come from the care team, and the screen says so."
+            },
+            {
+              "title": "Eating and drinking yesterday",
+              "body": "Yesterday is a full day, so the answer means something at 8 a.m."
+            },
+            {
+              "title": "Anything else, or nothing",
+              "body": "Optional chips or a voice note. 'Send to Claire's team' is the only button."
+            },
+            {
+              "title": "Sent, and what happens next",
+              "body": "When it will be read, and the number to call if things change before then."
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/flow1.jpg",
+          "alt": "Three check-in questions: overall feeling, temperature bands, and eating and drinking, each with four large answers near the bottom of the screen.",
+          "caption": "Questions 1 to 3. Big answers sit low, in thumb reach; the question sits high, where the eye lands.",
+          "width": "full"
+        },
+        {
+          "type": "image",
+          "src": "img/flow2.jpg",
+          "alt": "The last question with symptom chips, the same question answered by voice with a live transcript, and the Sent screen.",
+          "caption": "Question 4 by tap or by voice, then a confirmation that says when someone will read it.",
+          "width": "full"
+        },
+        {
+          "type": "text",
+          "kicker": "The hardest screen",
+          "heading": "The fever screen: what to do, why, and how, in that order",
+          "body": [
+            "When Mina taps '38.0°C or higher', the check-in stops and this screen appears. I wrote it the way I used to test dialogue: out loud. If a nurse couldn't say the sentence calmly on the phone, it didn't go on the screen.",
+            "Two things it never does. It never says 'you're probably fine', because the app can't know. And it never names a diagnosis, which frightens without helping. The real rules and words would come from the care team; the layout lets them change the words without touching the design.",
+            "What I'd still argue about: 'Please' in an urgent heading. Without it, the line sounds like an order from a machine. A nurse reviewing it might cut it, and they might be right."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/alert.jpg",
+          "alt": "The fever alert screen, annotated: heading 'Please call the day unit now', one sentence of explanation, a large green call button with the number and opening hours, and a separate line for calling 15 (France's emergency medical line, the equivalent of 911) in an emergency.",
+          "caption": "Five decisions on one screen. The coral container signals attention; the only bold colour is the green call button.",
+          "width": "full"
+        },
+        {
+          "type": "text",
+          "kicker": "Not a diary nobody reads",
+          "heading": "A receipt with a name on it",
+          "body": [
+            "When Claire opens a check-in, Mina gets one notification: 'Claire read your check-in.' A name, a time, sometimes a short note. It is only sent when a person actually opens the check-in. A fake 'seen' would break the one promise the product makes."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/seen.jpg",
+          "alt": "Lock screen with two Kin notifications, 'Claire read your check-in' and the 9:00 reminder, next to the home screen showing Claire's note.",
+          "caption": "The two messages Kin sends: the reminder and the receipt. Nothing else.",
+          "width": "wide"
+        },
+        {
+          "type": "text",
+          "kicker": "The nurse view",
+          "heading": "Claire's list is sorted by who needs a call",
+          "body": [
+            "Nineteen check-ins in the order they arrived don't help Claire. The web view groups patients by why they are there: call today, changed since last time, no check-in, as usual.",
+            "Each row says the reason in plain words and what Kin told the patient. If Kin said 'Please call the day unit now' and Mina tapped the call button at 8:55, Claire sees both and can check that the call reached the unit. Missed check-ins show up here, where a person can do something about them, and not as guilt on the patient's phone."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/nurse.jpg",
+          "alt": "Nurse web dashboard listing today's check-ins in groups: Call today (Mina Laurent with a temperature of 38.0°C or higher, Karim Haddad who couldn't keep anything down), Changed since last check-in, No check-in, and As usual.",
+          "caption": "Today's check-ins, sorted by what needs a person.",
+          "width": "full"
+        },
+        {
+          "type": "image",
+          "src": "img/nurseDetail.jpg",
+          "alt": "Nurse view with Mina's detail panel open: today's answers with the temperature highlighted, the exact message Mina saw, a two-week dot chart, an activity log, and buttons to log a call, write a note, or mark as read.",
+          "caption": "Mina's panel shows exactly what she saw. 'Mark as read' tells the nurse what Mina will receive.",
+          "width": "full"
+        },
+        {
+          "type": "text",
+          "kicker": "Caregiver mode",
+          "heading": "Théo can answer for Mina, but only if she says yes",
+          "body": [
+            "Some days Mina can't face her phone. Théo can check in for her after she allows it on her own phone, with a clear list of what he can and can't see. He doesn't see the notes between Mina and Claire.",
+            "On his phone the question becomes 'How is Mina today?', and the answers switch to the third person. Mina sees 'Théo checked in for you'. The nurse sees who sent it."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/caregiver.jpg",
+          "alt": "Three screens: Mina's consent screen 'Let Théo check in for you?', Théo's check-in 'How is Mina today?' with a banner saying he is answering for Mina, and a confirmation 'Sent for Mina'.",
+          "caption": "Consent on her phone, the check-in on his, and both sides told who answered.",
+          "width": "full"
+        },
+        {
+          "type": "text",
+          "kicker": "Trends",
+          "heading": "Two weeks of dots, and no score",
+          "body": [
+            "'My weeks' shows her own answers as dots: bigger and darker means she felt it more. Treatment days are the landmarks, because symptoms follow cycles, not calendar weeks. A missed day is a dashed circle that says 'No answer'. No streak, no prediction."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/trends.jpg",
+          "alt": "The My weeks screen: a dot grid of 14 days for how she felt, temperature, eating and tiredness, with the treatment day marked in coral and a missed Sunday shown as a dashed circle.",
+          "caption": "The same grid appears in the nurse panel, so it's a shared reference for the next visit.",
+          "width": "full"
+        },
+        {
+          "type": "image",
+          "src": "img/details.jpg",
+          "alt": "Four close-up crops: a selected answer row, the read receipt with Claire's note, the alert heading with the call button, and two rows from the nurse list.",
+          "caption": "Details at full size.",
+          "width": "full"
+        }
       ]
     },
     {
       "id": "words",
       "nav": "Words",
       "blocks": [
-        {"type": "copy", "heading": "The words carry the care", "items": [
-          {"context": "Fever alert, heading", "before": "Warning! High temperature detected. Seek medical attention immediately.", "after": "Please call the day unit now.", "why": "The heading is the action, aimed at a named place she already knows. 'Seek medical attention' leaves her to work out where, with a fever."},
-          {"context": "Fever alert, explanation", "before": "Your symptoms may indicate febrile neutropenia, a potentially life-threatening condition.", "after": "During chemotherapy, a temperature of 38°C or more needs to be checked by your team today. They asked us to tell you straight away.", "why": "Explains the rule, not a diagnosis, and says who set it. Urgent enough to act on, without a frightening term the app can't confirm."},
-          {"context": "Alert, footer", "before": "Your care team has been notified.", "after": "We've also sent your answers to Claire's team. Calling is still the fastest way.", "why": "'Notified' suggests someone is already on it. The honest version says the message went, and that she shouldn't wait for it."},
-          {"context": "After sending", "before": "Your data has been submitted successfully.", "after": "Sent. Thank you, Mina. Claire's team reads check-ins on weekdays, usually before noon.", "why": "She sent a message to people, not data to a server. Saying when it will be read sets the right expectation."},
-          {"context": "Read receipt", "before": "Status: Reviewed", "after": "Claire read your check-in at 10:42.", "why": "A person, a time. This one line is what makes the next check-in worth doing."},
-          {"context": "Missed days", "before": "You missed 2 check-ins. Don't break your streak!", "after": "No check-in on Saturday or Sunday. That's okay. If anything changed over the weekend, today's check-in is the place to say it.", "why": "No blame, and it turns the gap into something useful: a prompt to report what changed."},
-          {"context": "Daily reminder", "before": "Time to log your symptoms!", "after": "Morning, Mina. Your check-in is ready when you are. About a minute.", "why": "Her name, her pace, and a time cost she can judge. 'Log' sounds like homework."},
-          {"context": "Caregiver question", "before": "Log symptoms for patient", "after": "How is Mina today?", "why": "Théo is her son, not a data-entry clerk. The banner below it does the legal work: 'You're answering for Mina. She'll see what you send.'"}
-        ]}
+        {
+          "type": "copy",
+          "heading": "Before and after: the lines that do the work",
+          "items": [
+            {
+              "context": "Fever alert, heading",
+              "before": "Warning! High temperature detected. Seek medical attention immediately.",
+              "after": "Please call the day unit now.",
+              "why": "The heading is the action, aimed at a named place she already knows. 'Seek medical attention' leaves her to work out where, with a fever."
+            },
+            {
+              "context": "Fever alert, explanation",
+              "before": "Your symptoms may indicate febrile neutropenia, a potentially life-threatening condition.",
+              "after": "During chemotherapy, a temperature of 38°C or more needs to be checked by your team today. They asked us to tell you straight away.",
+              "why": "Explains the rule, not a diagnosis, and says who set it. Urgent enough to act on, without a frightening term the app can't confirm."
+            },
+            {
+              "context": "Alert, footer",
+              "before": "Your care team has been notified.",
+              "after": "We've also sent your answers to Claire's team. Calling is still the fastest way.",
+              "why": "'Notified' suggests someone is already on it. The honest version says the message went, and that she shouldn't wait for it."
+            },
+            {
+              "context": "After sending",
+              "before": "Your data has been submitted successfully.",
+              "after": "Sent. Thank you, Mina. Claire's team reads check-ins on weekdays, usually before noon.",
+              "why": "She sent a message to people, not data to a server. Saying when it will be read sets the right expectation."
+            },
+            {
+              "context": "Read receipt",
+              "before": "Status: Reviewed",
+              "after": "Claire read your check-in at 10:42.",
+              "why": "A person, a time. This one line is what makes the next check-in worth doing."
+            },
+            {
+              "context": "Missed days",
+              "before": "You missed 2 check-ins. Don't break your streak!",
+              "after": "No check-in on Saturday or Sunday. That's okay. If anything changed over the weekend, today's check-in is the place to say it.",
+              "why": "No blame, and it turns the gap into something useful: a prompt to report what changed."
+            },
+            {
+              "context": "Caregiver question",
+              "before": "Log symptoms for patient",
+              "after": "How is Mina today?",
+              "why": "Théo is her son, not a data-entry clerk. The banner below it does the legal work: 'You're answering for Mina. She'll see what you send.'"
+            }
+          ]
+        }
       ]
     },
     {
       "id": "states",
       "nav": "States",
       "blocks": [
-        {"type": "text", "kicker": "Details and states", "heading": "The days that aren't typical", "body": [
-          "A health app is judged on its bad days: no signal, a weekend, a treatment day, ten at night. Each state answers two questions: what happened to my answers, and who do I call right now."
-        ]},
-        {"type": "gallery", "cols": 3, "items": [
-          {"src": "img/stWelcome.jpg", "alt": "Welcome screen: One minute a day, read by your care team.", "caption": "First run: what Kin is, and that it doesn't replace a call."},
-          {"src": "img/stNotif.jpg", "alt": "Notification permission screen showing the two exact messages Kin will send.", "caption": "Permission asked with the exact two messages, and a real 'not now'."},
-          {"src": "img/stResume.jpg", "alt": "Home screen: You answered 2 of 4. Your answers are saved.", "caption": "Stopped halfway: carry on, or send what's there."},
-          {"src": "img/stMissed.jpg", "alt": "Home screen after a weekend with no check-ins, saying that's okay.", "caption": "Missed days: no guilt, and an offer of a later weekend time."},
-          {"src": "img/stOffline.jpg", "alt": "Offline screen: Saved on your phone, with the day unit number still shown.", "caption": "Offline: saved on the phone, and the fever line never hidden behind the network."},
-          {"src": "img/stUnwell.jpg", "alt": "Alert screen for a 'very unwell' answer: Please call the day unit this morning.", "caption": "A second threshold, same pattern, a different urgency word."},
-          {"src": "img/stAppt.jpg", "alt": "Treatment day screen: See you at the unit today, no check-in needed.", "caption": "Treatment day: no check-in, the visit instead."},
-          {"src": "img/stAfter.jpg", "alt": "Dark after-hours screen: The day unit is closed until 8:30, with the on-call oncology number.", "caption": "After hours: who reads it and when, and the on-call line tonight."},
-          {"src": "img/stLock.jpg", "alt": "Lock screen with the read receipt and the morning reminder.", "caption": "The lock screen, where most of Kin is actually seen."}
-        ]}
+        {
+          "type": "text",
+          "heading": "Bad timing is the normal case",
+          "body": [
+            "No signal, a weekend, a treatment day, ten at night. Each state answers two questions: what happened to my answers, and who do I call right now?"
+          ]
+        },
+        {
+          "type": "gallery",
+          "cols": 3,
+          "items": [
+            {
+              "src": "img/stWelcome.jpg",
+              "alt": "Welcome screen: One minute a day, read by your care team.",
+              "caption": "First run: what Kin is, and that it doesn't replace a call."
+            },
+            {
+              "src": "img/stNotif.jpg",
+              "alt": "Notification permission screen showing the two exact messages Kin will send.",
+              "caption": "Permission asked with the exact two messages, and a real 'not now'."
+            },
+            {
+              "src": "img/stResume.jpg",
+              "alt": "Home screen: You answered 2 of 4. Your answers are saved.",
+              "caption": "Stopped halfway: carry on, or send what's there."
+            },
+            {
+              "src": "img/stMissed.jpg",
+              "alt": "Home screen after a weekend with no check-ins, saying that's okay.",
+              "caption": "Missed days: no guilt, and an offer of a later weekend time."
+            },
+            {
+              "src": "img/stOffline.jpg",
+              "alt": "Offline screen: Saved on your phone, with the day unit number still shown.",
+              "caption": "Offline: saved on the phone, and the fever line never hidden behind the network."
+            },
+            {
+              "src": "img/stUnwell.jpg",
+              "alt": "Alert screen for a 'very unwell' answer: Please call the day unit this morning.",
+              "caption": "A second threshold, same pattern, a different urgency word."
+            },
+            {
+              "src": "img/stAppt.jpg",
+              "alt": "Treatment day screen: See you at the unit today, no check-in needed.",
+              "caption": "Treatment day: no check-in, the visit instead."
+            },
+            {
+              "src": "img/stAfter.jpg",
+              "alt": "Dark after-hours screen: The day unit is closed until 8:30, with the on-call oncology number.",
+              "caption": "After hours: who reads it and when, and the on-call line tonight. The phone numbers use ranges France keeps for fiction."
+            },
+            {
+              "src": "img/stLock.jpg",
+              "alt": "Lock screen with the read receipt and the morning reminder.",
+              "caption": "The lock screen, where most of Kin is actually seen."
+            }
+          ]
+        }
       ]
     },
     {
       "id": "accessibility",
       "nav": "Accessibility",
       "blocks": [
-        {"type": "text", "kicker": "Accessibility", "heading": "Designed for the worst day, not the average one", "body": [
-          "Accessibility here isn't a checklist at the end. Fatigue, nausea, neuropathy in the fingers and blurred focus are common side effects, so the default design already assumes them."
-        ]},
-        {"type": "image", "src": "img/a11y.jpg", "alt": "Three versions of the first question: with the thumb reach zone shaded, at the largest text size with answers wrapping, and with numbered VoiceOver focus order.", "caption": "One-hand reach, the largest Dynamic Type size, and VoiceOver order with the spoken labels.", "width": "full"},
-        {"type": "callouts", "items": [
-          {"title": "Reach and size", "body": "Answers are 76pt tall and sit in the lower half. The only top-of-screen controls are back and 'Finish later', which are rarely needed."},
-          {"title": "Text that grows", "body": "At the largest text sizes, labels wrap instead of truncating and 'Finish later' becomes 'Later'. Nothing important is ever cut."},
-          {"title": "Voice, two ways", "body": "VoiceOver reads the question as a heading, then each answer with its position. 'Say it instead' lets people answer out loud without using VoiceOver."},
-          {"title": "Not colour alone", "body": "Selected answers get a check mark and a border, alerts lead with words, and every text colour passes 4.5:1 (body grey is 6.8:1, coral text 6.1:1)."}
-        ]}
+        {
+          "type": "text",
+          "heading": "Fatigue, nausea and numb fingers are the starting point",
+          "body": [
+            "Neuropathy in the fingers, blurred focus and exhaustion are common side effects of chemotherapy. So the default design assumes them, and the largest text size is a screen I drew, not a setting I hoped would work."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/a11y.jpg",
+          "alt": "Three versions of the first question: with the thumb reach zone shaded, at the largest text size with answers wrapping, and with numbered VoiceOver focus order.",
+          "caption": "One-hand reach, the largest Dynamic Type size, and VoiceOver order with the spoken labels.",
+          "width": "full"
+        },
+        {
+          "type": "callouts",
+          "items": [
+            {
+              "title": "Reach and size",
+              "body": "Answers are 76pt tall and sit in the lower half. The only top-of-screen controls are back and 'Finish later', which are rarely needed."
+            },
+            {
+              "title": "Text that grows",
+              "body": "At the largest text sizes, labels wrap instead of truncating and 'Finish later' becomes 'Later'. Nothing important is ever cut."
+            },
+            {
+              "title": "Voice, two ways",
+              "body": "VoiceOver reads the question as a heading, then each answer with its position. 'Say it instead' lets people answer out loud without using VoiceOver."
+            },
+            {
+              "title": "Not colour alone",
+              "body": "Selected answers get a check mark and a border, alerts lead with words, and every text colour passes 4.5:1 (body grey is 6.8:1, coral text 6.1:1)."
+            }
+          ]
+        }
       ]
     },
     {
       "id": "next",
       "nav": "Reflection",
       "blocks": [
-        {"type": "text", "kicker": "What I'd validate next", "heading": "Questions only patients and nurses can answer", "body": [
-          "This is a concept. Nothing here has been tested with patients or clinicians, and I'd want both in the room before trusting any of it."
-        ]},
-        {"type": "steps", "items": [
-          {"title": "The alert wording, with patients", "body": "Read the fever screen aloud to people in treatment and ask what they would do next, and how it made them feel. Success is: they'd call, and they don't feel scared."},
-          {"title": "The thresholds and copy, with the care team", "body": "Nurses and oncologists set the bands and sign off every instruction. I'd test whether the template holds their real rules, which vary by treatment."},
-          {"title": "The triage list, with nurses", "body": "Time how long it takes to find who to call first, compared with how they work today. Watch for bulk-reading 'as usual' check-ins, which would make the receipt less honest."},
-          {"title": "Caregiver consent, with families", "body": "Check that patients understand what a caregiver can see, and that ending access feels safe to do."}
-        ]},
-        {"type": "text", "heading": "What I'd measure", "body": [
-          "Not engagement. I'd track how many check-ins are read the same working day, how long it takes from a fever answer to a logged call, and how many patients are still checking in by their third cycle. If the loop works, those numbers move together.",
-          "The biggest lesson for me: in health products, copy is not a layer on top of the design. The alert screen's layout is simple on purpose; almost every decision on it is a decision about words."
-        ]}
+        {
+          "type": "text",
+          "kicker": "What I'd validate next",
+          "heading": "Questions only patients and nurses can answer",
+          "body": [
+            "Nothing here has met a patient or a nurse yet. I wouldn't ship a word of it before both have read it."
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "The alert wording, with patients",
+              "body": "Read the fever screen aloud to people in treatment and ask what they would do next, and how it made them feel. Success is: they'd call, and they don't feel scared."
+            },
+            {
+              "title": "The thresholds and copy, with the care team",
+              "body": "Nurses and oncologists set the bands and sign off every instruction. I'd test whether the template holds their real rules, which vary by treatment."
+            },
+            {
+              "title": "The triage list, with nurses",
+              "body": "Time how long it takes to find who to call first, compared with how they work today. Watch for bulk-reading 'as usual' check-ins, which would make the receipt less honest."
+            },
+            {
+              "title": "Caregiver consent, with families",
+              "body": "Check that patients understand what a caregiver can see, and that ending access feels safe to do."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "What I'd measure",
+          "body": [
+            "Not engagement. How many check-ins are read the same working day. How long it takes from a fever answer to a logged call. How many patients are still checking in by their third cycle. If the loop works, those three move together.",
+            "Looking back, almost every decision on the alert screen was a decision about words. The layout is simple because the sentences had to carry it."
+          ]
+        }
       ]
     }
   ],

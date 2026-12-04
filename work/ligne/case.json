@@ -6,222 +6,542 @@
   "year": "2026",
   "role": "Product design, UX writing",
   "platform": "iOS app, widgets, Live Activity",
-  "tools": ["HTML/CSS prototypes", "iOS Human Interface Guidelines", "WCAG contrast checks"],
+  "tools": [
+    "HTML/CSS prototypes",
+    "iOS Human Interface Guidelines",
+    "WCAG contrast checks"
+  ],
   "accent": "#3D5AFE",
   "tint": "#ECECEC",
   "cover": "cover.jpg",
   "thumb": "thumb.jpg",
-  "summary": "Ligne is a concept iOS app for Paris commuters on days when the network breaks: strikes, works, incidents. It doesn't plan every journey. It answers one question for the trips you take every day: will I make it, and what is my best plan B right now? I designed the app, its glance surfaces (notification, Live Activity, widgets, Watch) and every word in them.",
+  "summary": "A concept iOS app for Paris commuters on the days the network breaks: strikes, works, incidents. It doesn't plan every trip. For the trips you make every day, it answers one question before you leave home: when should I go, and what is my plan B? I designed the app, the Lock Screen and Watch surfaces, and every word in them.",
   "facts": [
-    {"label": "Challenge", "value": "Show uncertain, fast-changing service honestly, in a glance, before people leave home."},
-    {"label": "My part", "value": "Problem framing, flows, UI, a status language for uncertainty, all UX copy."},
-    {"label": "Scope", "value": "15 app screens, Lock Screen notification, Live Activity, widgets, Apple Watch glance."},
-    {"label": "Status", "value": "Concept. Not built, not tested with users. What I'd validate is listed at the end."}
+    {
+      "label": "Challenge",
+      "value": "On strike mornings you get a forecast per line (“1 train in 3”) and have to work out, half awake, when you should leave."
+    },
+    {
+      "label": "My part",
+      "value": "Problem framing, flows, UI, a status language for uncertainty, all UX copy."
+    },
+    {
+      "label": "Scope",
+      "value": "15 app screens, Lock Screen notification, Live Activity, widgets, Apple Watch glance."
+    },
+    {
+      "label": "Status",
+      "value": "Concept. Not built, not tested with users."
+    }
   ],
   "chapters": [
     {
       "id": "overview",
       "nav": "Overview",
       "blocks": [
-        {"type": "text", "kicker": "The idea", "heading": "Quiet when the network works. Loud when it doesn't.", "body": [
-          "On a normal morning, Ligne says two words and gets out of the way. On a strike morning, the same screen turns black and yellow and gives you one number: the time to leave.",
-          "Everything else in the case follows from that idea: the app should cost you one second on a good day and save you twenty minutes on a bad one."
-        ]},
-        {"type": "image", "src": "img/hero.jpg", "alt": "Three iPhone screens of Ligne: a white normal-day home screen saying On time, a black strike-day home screen saying Leave at 07:53, and a Plan B detail with each step and its time.", "caption": "The same home screen on a normal day and a strike day, and the Plan B it points to.", "width": "full"}
-      ]
-    },
-    {
-      "id": "context",
-      "nav": "Context",
-      "blocks": [
-        {"type": "text", "kicker": "Context", "heading": "In Paris, a broken commute is planned weeks ahead, then decided at 6:30", "body": [
-          "Strikes on the Paris network are usually announced in advance, and the operator publishes a forecast for each line the evening before (for example, \"1 train in 3\"). On top of that come planned works and unplanned incidents like signal failures.",
-          "So commuters don't lack information. They lack a translation. \"RER B: 1 train in 3 from 06:30 to 20:00\" is a fact about a line. What you need at 6:30 is a fact about you: leave at 07:53 instead of 08:05, take Metro 12 instead.",
-          "I live with this network, so I picked it on purpose: real place names, real line logic, real stakes. All times in the frames are illustrative."
-        ]},
-        {"type": "quote", "text": "Will I make it, and what's my best plan B right now?", "by": "The brief"}
+        {
+          "type": "text",
+          "heading": "“1 train sur 3” is a fact about a line. At 6:30 I want a fact about me.",
+          "body": [
+            "My French is still at beginner level, but anyone who lives in Paris learns to read “1 train sur 3” quickly. On strike days the operator publishes a forecast like that for each line, the evening before.",
+            "What you need at 6:30 is different: leave at 07:53 instead of 08:05, and take Metro 12. On a normal morning Ligne says “On time” and gets out of the way. On a strike morning the same screen turns black and yellow and gives you one number: the time to leave."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/hero.jpg",
+          "alt": "Three iPhone screens of Ligne: a white normal-day home screen saying On time, a black strike-day home screen saying Leave at 07:53, and a Plan B detail with each step and its time.",
+          "caption": "The same home screen on a normal day and a strike day, and the Plan B it points to.",
+          "width": "full"
+        }
       ]
     },
     {
       "id": "problem",
       "nav": "Problem",
       "blocks": [
-        {"type": "text", "kicker": "Problem", "heading": "Today's tools answer the wrong question at the wrong moment", "body": [
-          "Journey planners answer \"how do I get from A to B?\". Status pages answer \"how is line B doing?\". Neither answers \"what does today mean for my 08:05 to work?\", so you do the maths yourself, half awake.",
-          "And the alert usually arrives too late: on the platform, when the board says \"cancelled\" and your options have already shrunk."
-        ]},
-        {"type": "callouts", "heading": "Four problems I set out to solve", "items": [
-          {"title": "Uncertainty is shown as certainty", "body": "\"Traffic resumes at 18:30\" sounds like a promise. It's an estimate that may move three times."},
-          {"title": "Status is about lines, not people", "body": "\"Heavily disrupted\" doesn't tell you when to leave, or whether your 10 minutes of slack is enough."},
-          {"title": "Plan B ignores real constraints", "body": "A route with stairs is no plan B for someone who needs lifts. A bike is no plan B in the rain if you said so."},
-          {"title": "The warning comes after you've left", "body": "The best moment to change plans is before you lock the front door, not on the platform."}
-        ]}
+        {
+          "type": "text",
+          "heading": "Today's apps answer about lines and trips, not about your 08:05",
+          "body": [
+            "Journey planners answer “how do I get from A to B?”. Status pages answer “how is line B doing?”. Neither answers “what does today mean for my 08:05 to work?”, so you do the maths yourself.",
+            "And the warning usually reaches you on the platform, when the board says “cancelled” and your options have already shrunk.",
+            "I chose this network because I use it: real place names, real line logic, real stakes. All times in the frames are illustrative."
+          ]
+        },
+        {
+          "type": "callouts",
+          "heading": "Four problems I set out to solve",
+          "items": [
+            {
+              "title": "Uncertainty is shown as certainty",
+              "body": "\"Traffic resumes at 18:30\" sounds like a promise. It's an estimate that may move three times."
+            },
+            {
+              "title": "Status is about lines, not people",
+              "body": "\"Heavily disrupted\" doesn't tell you when to leave, or whether your 10 minutes of slack is enough."
+            },
+            {
+              "title": "Plan B ignores real constraints",
+              "body": "A route with stairs is no plan B for someone who needs lifts. A bike is no plan B in the rain if you said so."
+            },
+            {
+              "title": "The warning comes after you've left",
+              "body": "The best moment to change plans is before you lock the front door, not on the platform."
+            }
+          ]
+        }
       ]
     },
     {
       "id": "constraints",
-      "nav": "Constraints",
+      "nav": "Limits",
       "blocks": [
-        {"type": "text", "kicker": "Constraints", "heading": "What the design had to respect", "body": [
-          "Data is uneven: the operator forecast is solid, real-time positions are patchy, rider reports are noisy. The design has to show which is which.",
-          "Signal disappears underground, exactly when you need the plan. The app must work offline with what it saved.",
-          "People glance at this while walking, in the rain, with one hand. Text must survive the largest Dynamic Type size, and status must not depend on colour.",
-          "I can't use the operators' logos, line colours or typeface. That turned out to be a gift (see the badges below)."
-        ]}
+        {
+          "type": "text",
+          "heading": "The plan has to work in a tunnel",
+          "body": [
+            "Signal disappears underground, exactly when you need the plan. The app works offline with what it saved.",
+            "The data is uneven. The operator forecast is solid, live positions are patchy, rider reports are noisy. The design shows which is which.",
+            "People look at this while walking, in the rain, with one hand. Text has to survive the largest Dynamic Type size, and status can't depend on colour.",
+            "I can't use the operators' logos, line colours or typeface. That limit pushed me to the best idea in the case: the badges and slots below."
+          ]
+        }
       ]
     },
     {
       "id": "benchmarks",
-      "nav": "What I looked at",
+      "nav": "Looked at",
       "blocks": [
-        {"type": "text", "kicker": "What I looked at", "heading": "Great planners, official status, rider data: each solves one part", "body": [
-          "Citymapper is excellent at comparing several routes side by side, with times. Disruptions mostly appear as alerts you go and read. I kept the side-by-side comparison and moved it against your own deadline.",
-          "Google Maps gives reliable transit directions with live delays where data exists. It's built for a trip you start now, not for the routine you take every morning. I kept the clarity of one recommended route.",
-          "Bonjour RATP and the Île-de-France Mobilités app are the official sources, with traffic information line by line, in the operator's words. I kept the source and the timestamp, and rewrote the words for the rider.",
-          "Transit uses data from riders to improve real-time information. I kept the idea that riders know things first, and added rules so a single rumour can't spread.",
-          "The gap across all of them: nobody turns \"1 train in 3\" into \"leave at 07:53\", before you leave."
-        ]}
+        {
+          "type": "text",
+          "heading": "Citymapper, Google Maps and the official apps each solve one part",
+          "body": [
+            "Citymapper is excellent at comparing several routes side by side, with times. Disruptions mostly appear as alerts you go and read. I kept the side-by-side comparison and moved it against your own deadline.",
+            "Google Maps gives reliable transit directions with live delays where data exists. It's built for a trip you start now, not for the routine you take every morning. I kept the clarity of one recommended route.",
+            "Bonjour RATP and the Île-de-France Mobilités app are the official sources, with traffic information line by line, in the operator's words. I kept the source and the timestamp, and rewrote the words for the rider.",
+            "Transit uses data from riders to improve real-time information. I kept the idea that riders know things first, and added rules so a single rumour can't spread.",
+            "The gap across all of them: nobody turns \"1 train in 3\" into \"leave at 07:53\", before you leave."
+          ]
+        }
       ]
     },
     {
       "id": "insight",
       "nav": "Insight",
       "blocks": [
-        {"type": "callouts", "heading": "The principles I designed by", "items": [
-          {"title": "Answer first, map later", "body": "The first thing on screen is a time to leave. Lines, maps and details are one tap away."},
-          {"title": "Numbers over adjectives", "body": "\"1 train in 3\" and \"08:52–08:59\", never \"heavily disrupted\" or \"slight delays\"."},
-          {"title": "Every estimate shows its source and age", "body": "Operator or riders, and updated when. An estimate is labelled as one, with its range."},
-          {"title": "Before you leave, not on the platform", "body": "Notify once, at the moment it changes a decision, and only if it changes it."}
-        ]}
+        {
+          "type": "callouts",
+          "heading": "Four rules I kept checking screens against",
+          "items": [
+            {
+              "title": "Answer first, map later",
+              "body": "The first thing on screen is a time to leave. Lines, maps and details are one tap away."
+            },
+            {
+              "title": "Numbers over adjectives",
+              "body": "\"1 train in 3\" and \"08:52–08:59\", never \"heavily disrupted\" or \"slight delays\"."
+            },
+            {
+              "title": "Every estimate shows its source and age",
+              "body": "Operator or riders, and updated when. An estimate is labelled as one, with its range."
+            },
+            {
+              "title": "Before you leave, not on the platform",
+              "body": "Notify once, at the moment it changes a decision, and only if it changes it."
+            }
+          ]
+        }
       ]
     },
     {
       "id": "explorations",
       "nav": "Explorations",
       "blocks": [
-        {"type": "options", "heading": "Home screen: map-first or answer-first?", "items": [
-          {"title": "Map-first", "body": "The familiar transit-app pattern: a map with your route and a card at the bottom. Rejected: on a strike morning the map shows where lines are, not what to do. It also needs a second look and a scroll to reach the answer.", "verdict": "rejected", "src": "img/opt-map.jpg"},
-          {"title": "Answer-first", "body": "One leave time, set big, then Plan B and the usual route as two cards. The map lives inside each plan. Chosen: it reads in one glance and matches what the notification already said.", "verdict": "chosen", "src": "img/opt-answer.jpg"}
-        ]},
-        {"type": "options", "heading": "Uncertainty: a probability, or a range with its source?", "items": [
-          {"title": "\"68% chance to be on time\"", "body": "Feels precise, but I couldn't stand behind the number: it implies a model trained on strike days that a concept can't claim, and people read 68% very differently. Rejected.", "verdict": "rejected", "src": "img/opt-prob.jpg"},
-          {"title": "Range + source + time", "body": "\"08:50–09:25 if trains run as forecast · operator · updated 07:30\". Plain, checkable, honest about what it depends on. Chosen, and used everywhere an arrival time appears.", "verdict": "chosen", "src": "img/opt-range.jpg"}
-        ]},
-        {"type": "options", "heading": "Status: colour-coded lines, or one ink colour and a pattern?", "items": [
-          {"title": "Line colours + red/amber/green", "body": "Four colours compete on every row, and status vanishes for colour-blind riders. It would also mean copying official line colours. Rejected.", "verdict": "rejected", "src": "img/opt-colour.jpg"},
-          {"title": "Mono badges + service slots", "body": "Badges are ink only: the shape gives the mode, the label gives the line. Status is drawn as a row of slots, one per scheduled train: filled runs, hollow is cancelled. Chosen.", "verdict": "chosen", "src": "img/opt-pattern.jpg"}
-        ]},
-        {"type": "options", "heading": "Alerts: when something breaks, or when your plan changes?", "items": [
-          {"title": "Alert on every disruption", "body": "Most apps can do this today. It buzzes for lines you don't take, and it buzzes when you're already on the platform. Rejected.", "verdict": "rejected"},
-          {"title": "Alert when your leave time changes", "body": "One notification, 30 minutes before you usually leave, only if the plan changes. The evening before if a strike is announced, even in quiet hours, because that's the one alert worth it. Chosen.", "verdict": "chosen"}
-        ]}
+        {
+          "type": "options",
+          "heading": "Home screen: map-first or answer-first?",
+          "items": [
+            {
+              "title": "Map-first",
+              "body": "The familiar transit-app pattern: a map with your route and a card at the bottom. Rejected: on a strike morning the map shows where lines are, not what to do. It also needs a second look and a scroll to reach the answer.",
+              "verdict": "rejected",
+              "src": "img/opt-map.jpg"
+            },
+            {
+              "title": "Answer-first",
+              "body": "One leave time, set big, then Plan B and the usual route as two cards. The map lives inside each plan. Chosen: it reads in one glance and matches what the notification already said.",
+              "verdict": "chosen",
+              "src": "img/opt-answer.jpg"
+            }
+          ]
+        },
+        {
+          "type": "options",
+          "heading": "Uncertainty: a probability, or a range with its source?",
+          "items": [
+            {
+              "title": "\"68% chance to be on time\"",
+              "body": "Feels precise, but I couldn't stand behind the number: it implies a model trained on strike days that a concept can't claim, and people read 68% very differently. Rejected.",
+              "verdict": "rejected",
+              "src": "img/opt-prob.jpg"
+            },
+            {
+              "title": "Range + source + time",
+              "body": "\"08:50–09:25 if trains run as forecast · operator · updated 07:30\". Plain, checkable, honest about what it depends on. Chosen, and used everywhere an arrival time appears.",
+              "verdict": "chosen",
+              "src": "img/opt-range.jpg"
+            }
+          ]
+        },
+        {
+          "type": "options",
+          "heading": "Status: colour-coded lines, or one ink colour and a pattern?",
+          "items": [
+            {
+              "title": "Line colours + red/amber/green",
+              "body": "Four colours compete on every row, and status vanishes for colour-blind riders. It would also mean copying official line colours. Rejected.",
+              "verdict": "rejected",
+              "src": "img/opt-colour.jpg"
+            },
+            {
+              "title": "Mono badges + service slots",
+              "body": "Badges are ink only: the shape gives the mode, the label gives the line. Status is drawn as a row of slots, one per scheduled train: filled runs, hollow is cancelled. Chosen.",
+              "verdict": "chosen",
+              "src": "img/opt-pattern.jpg"
+            }
+          ]
+        },
+        {
+          "type": "options",
+          "heading": "Alerts: when something breaks, or when your plan changes?",
+          "items": [
+            {
+              "title": "Alert on every disruption",
+              "body": "Most apps can do this today. It buzzes for lines you don't take, and it buzzes when you're already on the platform. Rejected.",
+              "verdict": "rejected"
+            },
+            {
+              "title": "Alert when your leave time changes",
+              "body": "One notification, 30 minutes before you usually leave, and only if the plan changes. Plus one the evening before when a strike is announced, even in quiet hours. I think of it like a cue in a play: too early and people forget it, too late and the scene is over. Chosen.",
+              "verdict": "chosen"
+            }
+          ]
+        }
       ]
     },
     {
       "id": "solution",
       "nav": "Solution",
       "blocks": [
-        {"type": "text", "kicker": "The solution", "heading": "One strike morning, from the evening before to the office", "body": [
-          "I designed the glance surfaces first, then the app. If the Lock Screen gives the answer, the app only has to explain it."
-        ]},
-        {"type": "image", "src": "img/glance.jpg", "alt": "A timeline of four phones: the strike announced at 20:14 the day before, a 06:30 Lock Screen notification, a 07:55 Live Activity, and home-screen widgets.", "caption": "20:14 the day before, 06:30 wake-up, 07:55 on the way, and widgets any time.", "width": "full", "bg": "#111111"},
-        {"type": "steps", "heading": "How the morning works", "items": [
-          {"title": "20:14, the evening before", "body": "The operator forecast is out. Ligne goes through tomorrow routine by routine: work changes, gym doesn't, the way home is \"not sure yet\". One switch: wake me with the final plan."},
-          {"title": "06:30, the Lock Screen", "body": "\"Strike on RER B: leave at 07:53.\" The title is the decision; the body is the reason and the arrival range. You don't need to open the app."},
-          {"title": "07:31, the app", "body": "Black and yellow, because something is wrong. Leave time in huge type, Plan B checked against your limit, the usual route flagged as risky, and the source of it all."},
-          {"title": "07:55, the Live Activity", "body": "Next step, minutes left, arrival as a range. The Dynamic Island keeps the line and countdown while you use other apps."},
-          {"title": "08:19, underground", "body": "No signal, and the plan still works. Ligne estimates where you are from the timetable and tells you where to get off."}
-        ]},
-        {"type": "gallery", "cols": 3, "items": [
-          {"src": "img/t-lock-push.jpg", "alt": "Lock Screen at 06:30 with a Ligne notification: Strike on RER B, leave at 07:53.", "caption": "Notification: the title is the decision."},
-          {"src": "img/t-lock-live.jpg", "alt": "Lock Screen at 07:55 with a Live Activity showing Metro 12 at Front Populaire, 3 min walk, arrival 08:52–08:59.", "caption": "Live Activity: next step and minutes left."},
-          {"src": "img/t-home-widgets.jpg", "alt": "Home screen with a black strike widget saying leave for work at 07:53, a white widget saying Gym on time, and the Dynamic Island showing Metro 12 and 3 min.", "caption": "Widgets: loud for the routine that changed, quiet for the one that didn't."}
-        ]},
-        {"type": "image", "src": "img/watch.jpg", "alt": "Apple Watch screen showing Leave at 07:53, RER B 1 in 3, Plan B Metro 12 and 1.", "caption": "Watch glance: when to leave, why, and which lines. Nothing else.", "width": "narrow"},
-        {"type": "text", "kicker": "A language for uncertainty", "heading": "One slot = one scheduled train", "body": [
-          "\"1 train in 3\" is abstract. Twelve slots with four filled is not: you see the gaps. The same row of slots shows normal, reduced, stopped and \"not known yet\" (dotted), so a guess is never drawn as a fact.",
-          "Line badges are monochrome: a circle for Metro, a square for RER, a pill for buses. That frees colour to do one job, status, and keeps everything readable in grayscale."
-        ]},
-        {"type": "image", "src": "img/language.jpg", "alt": "Design language board: service slots for normal, 1 train in 3, stopped and not known yet; line badges by shape; three typefaces; four colours with contrast ratios.", "caption": "Service slots, badges, type and colour, with measured contrast ratios.", "width": "full"},
-        {"type": "text", "kicker": "Routines and limits", "heading": "A plan is only good if it respects your day", "body": [
-          "A routine stores more than two addresses: the time you must be there, how late you can be (\"10 min\"), the days it runs, and when to stay quiet. Every plan is then judged against that limit, not against an average.",
-          "Plans are compared as ranges on the same axis as your deadline. And when the honest answer is \"there's no better plan for you\", for example step-free, Ligne says so, then helps with what's left: an earlier alarm and the state of every lift on the route."
-        ]},
-        {"type": "image", "src": "img/routines.jpg", "alt": "Three screens: setting up a Work routine with a 10 minute late limit, comparing three plans as time ranges against 09:00 and 09:10, and a step-free result saying no plan beats the usual route.", "caption": "Routine setup, plan comparison against your limit, and an honest step-free answer.", "width": "full"},
-        {"type": "gallery", "cols": 2, "items": [
-          {"src": "img/t-line-b.jpg", "alt": "RER B line detail: 1 train in 3 until 20:00, slots showing running and cancelled trains, list of next trains with cancelled ones struck through.", "caption": "Line detail: the slots become real departures. Cancelled trains keep their time and the word."},
-          {"src": "img/t-plan-b.jpg", "alt": "Plan B detail: walk 10 min to Front Populaire, Metro 12 to Concorde, Metro 1 to La Défense, with why each line is safe today.", "caption": "Plan B: every step says why it's safe today. Walking is dotted, trains are solid."}
-        ]}
+        {
+          "type": "text",
+          "heading": "One strike morning, from the evening before to the office",
+          "body": [
+            "I designed the glance surfaces first, then the app. If the Lock Screen gives the answer, the app only has to explain it."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/glance.jpg",
+          "alt": "A timeline of four phones: the strike announced at 20:14 the day before, a 06:30 Lock Screen notification, a 07:55 Live Activity, and home-screen widgets.",
+          "caption": "20:14 the day before, 06:30 wake-up, 07:55 on the way, and widgets any time.",
+          "width": "full",
+          "bg": "#111111"
+        },
+        {
+          "type": "steps",
+          "heading": "How the morning works",
+          "items": [
+            {
+              "title": "20:14, the evening before",
+              "body": "The operator forecast is out. Ligne goes through tomorrow routine by routine: work changes, gym doesn't, the way home is \"not sure yet\". One switch: wake me with the final plan."
+            },
+            {
+              "title": "06:30, the Lock Screen",
+              "body": "\"Strike on RER B: leave at 07:53.\" The title is the decision; the body is the reason and the arrival range. You don't need to open the app."
+            },
+            {
+              "title": "07:31, the app",
+              "body": "Black and yellow, because something is wrong. Leave time in huge type, Plan B checked against your limit, the usual route flagged as risky, and the source of it all."
+            },
+            {
+              "title": "07:55, the Live Activity",
+              "body": "Next step, minutes left, arrival as a range. The Dynamic Island keeps the line and countdown while you use other apps."
+            },
+            {
+              "title": "08:19, underground",
+              "body": "No signal, and the plan still works. Ligne estimates where you are from the timetable and tells you where to get off."
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "cols": 3,
+          "items": [
+            {
+              "src": "img/t-lock-push.jpg",
+              "alt": "Lock Screen at 06:30 with a Ligne notification: Strike on RER B, leave at 07:53.",
+              "caption": "Notification: the title is the decision."
+            },
+            {
+              "src": "img/t-lock-live.jpg",
+              "alt": "Lock Screen at 07:55 with a Live Activity showing Metro 12 at Front Populaire, 3 min walk, arrival 08:52–08:59.",
+              "caption": "Live Activity: next step and minutes left."
+            },
+            {
+              "src": "img/t-home-widgets.jpg",
+              "alt": "Home screen with a black strike widget saying leave for work at 07:53, a white widget saying Gym on time, and the Dynamic Island showing Metro 12 and 3 min.",
+              "caption": "Widgets: loud for the routine that changed, quiet for the one that didn't."
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/watch.jpg",
+          "alt": "Apple Watch screen showing Leave at 07:53, RER B 1 in 3, Plan B Metro 12 and 1.",
+          "caption": "Watch glance: when to leave, why, and which lines. Nothing else.",
+          "width": "narrow"
+        },
+        {
+          "type": "text",
+          "kicker": "A language for uncertainty",
+          "heading": "One slot = one scheduled train",
+          "body": [
+            "\"1 train in 3\" is abstract. Twelve slots with four filled is not: you see the gaps. The same row of slots shows normal, reduced, stopped and \"not known yet\" (dotted), so a guess is never drawn as a fact.",
+            "Line badges are monochrome: a circle for Metro, a square for RER, a pill for buses. That frees colour to do one job, status, and keeps everything readable in grayscale."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/language.jpg",
+          "alt": "Design language board: service slots for normal, 1 train in 3, stopped and not known yet; line badges by shape; three typefaces; four colours with contrast ratios.",
+          "caption": "Service slots, badges, type and colour, with measured contrast ratios.",
+          "width": "full"
+        },
+        {
+          "type": "text",
+          "kicker": "Routines and limits",
+          "heading": "Every plan is judged against your own deadline",
+          "body": [
+            "A routine stores more than two addresses: the time you must be there, how late you can be (\"10 min\"), the days it runs, and when to stay quiet. Every plan is then judged against that limit, not against an average.",
+            "Plans are compared as ranges on the same axis as your deadline. And when the honest answer is \"there's no better plan for you\", for example step-free, Ligne says so, then helps with what's left: an earlier alarm and the state of every lift on the route."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/routines.jpg",
+          "alt": "Three screens: setting up a Work routine with a 10 minute late limit, comparing three plans as time ranges against 09:00 and 09:10, and a step-free result saying no plan beats the usual route.",
+          "caption": "Routine setup, plan comparison against your limit, and an honest step-free answer.",
+          "width": "full"
+        },
+        {
+          "type": "gallery",
+          "cols": 2,
+          "items": [
+            {
+              "src": "img/t-line-b.jpg",
+              "alt": "RER B line detail: 1 train in 3 until 20:00, slots showing running and cancelled trains, list of next trains with cancelled ones struck through.",
+              "caption": "Line detail: the slots become real departures. Cancelled trains keep their time and the word."
+            },
+            {
+              "src": "img/t-plan-b.jpg",
+              "alt": "Plan B detail: walk 10 min to Front Populaire, Metro 12 to Concorde, Metro 1 to La Défense, with why each line is safe today.",
+              "caption": "Plan B: every step says why it's safe today. Walking is dotted, trains are solid."
+            }
+          ]
+        }
       ]
     },
     {
       "id": "words",
       "nav": "Words",
       "blocks": [
-        {"type": "text", "kicker": "Words", "heading": "Short, calm, specific", "body": [
-          "On a strike morning people are stressed and in a hurry. The copy rules: lead with the decision, use numbers instead of adjectives, say where a fact comes from, and never sound more certain than the data. The \"before\" lines below are typical transit-app phrasing I wrote to show the pattern, not quotes from any app."
-        ]},
-        {"type": "copy", "heading": "Before and after", "items": [
-          {"context": "Line status during a strike", "before": "Severe disruption on the line. Please plan your journey accordingly.", "after": "1 train in 3 until 20:00. Every 12 min instead of 4.", "why": "\"Severe\" means something different to everyone. A ratio and a time window let you do your own planning."},
-          {"context": "Morning notification", "before": "Disruption alert: RER B is disrupted. Tap for more info.", "after": "Strike on RER B: leave at 07:53. 12 min earlier than usual. Plan B via Metro 12 and 1 gets you to work 08:52–08:59.", "why": "The title is the action, so the Lock Screen alone is enough. \"Tap for more info\" is a chore."},
-          {"context": "Estimated return of service", "before": "Traffic will resume at 18:30.", "after": "Trains back around ~18:30 · Estimate. Could be 18:15 to 19:00. This estimate has moved twice.", "why": "A single time reads as a promise. A range and its history let people decide whether to wait."},
-          {"context": "Unconfirmed rider report", "before": "Users report: trains stopped at Gare du Nord!", "after": "1 rider, not confirmed yet. Train data still shows trains moving here. Are you at Gare du Nord?", "why": "A single report shouldn't change anyone's morning. Asking nearby riders turns a rumour into a check."},
-          {"context": "Normal day", "before": "Good morning! Great news: there are no disruptions on your commute today!", "after": "On time. Leave at 08:05, as usual.", "why": "When nothing is wrong, the app should take one second. Enthusiasm is noise."},
-          {"context": "No signal underground", "before": "No internet connection. Please try again.", "after": "No signal. Plan saved at 08:14. It still works: get off at Concorde.", "why": "\"Try again\" is impossible in a tunnel. Say what still works and what to do next."},
-          {"context": "No step-free alternative", "before": "No results found.", "after": "No step-free plan beats your usual route today. Leave at 07:40.", "why": "An empty state is still an answer. Say it plainly and give the next best action."}
-        ]}
+        {
+          "type": "text",
+          "heading": "Lead with the decision, and never sound surer than the data",
+          "body": [
+            "On a strike morning people are stressed and late. So the copy leads with what to do, uses numbers instead of adjectives, and says where each fact comes from. The “before” lines below are typical transit-app phrasing I wrote to show the pattern. They are not quotes from any real app."
+          ]
+        },
+        {
+          "type": "copy",
+          "heading": "Before and after",
+          "items": [
+            {
+              "context": "Line status during a strike",
+              "before": "Severe disruption on the line. Please plan your journey accordingly.",
+              "after": "1 train in 3 until 20:00. Every 12 min instead of 4.",
+              "why": "\"Severe\" means something different to everyone. A ratio and a time window let you do your own planning."
+            },
+            {
+              "context": "Morning notification",
+              "before": "Disruption alert: RER B is disrupted. Tap for more info.",
+              "after": "Strike on RER B: leave at 07:53. 12 min earlier than usual. Plan B via Metro 12 and 1 gets you to work 08:52–08:59.",
+              "why": "The title is the action, so the Lock Screen alone is enough. \"Tap for more info\" is a chore."
+            },
+            {
+              "context": "Estimated return of service",
+              "before": "Traffic will resume at 18:30.",
+              "after": "Trains back around ~18:30 · Estimate. Could be 18:15 to 19:00. This estimate has moved twice.",
+              "why": "A single time reads as a promise. A range and its history let people decide whether to wait."
+            },
+            {
+              "context": "Unconfirmed rider report",
+              "before": "Users report: trains stopped at Gare du Nord!",
+              "after": "1 rider, not confirmed yet. Train data still shows trains moving here. Are you at Gare du Nord?",
+              "why": "A single report shouldn't change anyone's morning. Asking nearby riders turns a rumour into a check."
+            },
+            {
+              "context": "Normal day",
+              "before": "Good morning! Great news: there are no disruptions on your commute today!",
+              "after": "On time. Leave at 08:05, as usual.",
+              "why": "When nothing is wrong, the app should take one second. Enthusiasm is noise."
+            },
+            {
+              "context": "No signal underground",
+              "before": "No internet connection. Please try again.",
+              "after": "No signal. Plan saved at 08:14. It still works: get off at Concorde.",
+              "why": "\"Try again\" is impossible in a tunnel. Say what still works and what to do next."
+            },
+            {
+              "context": "No step-free alternative",
+              "before": "No results found.",
+              "after": "No step-free plan beats your usual route today. Leave at 07:40.",
+              "why": "An empty state is still an answer. Say it plainly and give the next best action."
+            }
+          ]
+        }
       ]
     },
     {
       "id": "states",
       "nav": "States",
       "blocks": [
-        {"type": "text", "kicker": "Details and states", "heading": "The edge cases are the product", "body": [
-          "A disruption app is mostly edge cases: a strike announced for tomorrow, an estimate that keeps moving, no signal, the last train, a plan already in progress. Each got its own screen and its own words."
-        ]},
-        {"type": "gallery", "cols": 3, "items": [
-          {"src": "img/t-tomorrow.jpg", "alt": "Evening-before screen: strike tomorrow, RER B 1 train in 3, with each routine and what changes.", "caption": "Strike tomorrow: what changes, routine by routine, including \"not sure yet\"."},
-          {"src": "img/t-estimate.jpg", "alt": "RER A stopped, trains back around 18:30, an estimate with a range from 18:15 to 19:00 and the history of the estimate.", "caption": "Estimate: range, cause, history, and a way out that doesn't depend on it."},
-          {"src": "img/t-offline.jpg", "alt": "Offline screen: no signal, plan saved at 08:14, you should be around Saint-Lazare, get off at Concorde.", "caption": "No signal: position estimated from the timetable, and labelled as such."},
-          {"src": "img/t-journey.jpg", "alt": "In-journey screen: walk to Front Populaire, 3 min left in light rain, next Metro 12 every 3 min, get off at Concorde.", "caption": "In journey: one step at a time, with a boarding tip for the change."},
-          {"src": "img/t-last-train.jpg", "alt": "Last train home at 00:41 from Châtelet–Les Halles, leave Nation by 00:24, and a night bus fallback.", "caption": "Last train: a deadline to leave by, an alert, and a fallback."},
-          {"src": "img/t-today-normal.jpg", "alt": "Normal day screen: On time, leave at 08:05 as usual.", "caption": "Normal day: the app almost disappears."}
-        ]},
-        {"type": "text", "kicker": "Rider reports", "heading": "Let riders help without letting rumours spread", "body": [
-          "Riders on the platform know things before any feed. But an open comment box during a strike fills with anger and guesses. So reports are structured: you can only report the station you're in, from six fixed choices, anonymously.",
-          "A report stays grey and dashed until two more riders there confirm it, or the operator does. If train data contradicts it, it's hidden and counted, never silently deleted."
-        ]},
-        {"type": "image", "src": "img/reports.jpg", "alt": "Report sheet with six fixed choices and the station checked by location, a feed separating operator, confirmed and unconfirmed reports, and the rumour-control rules.", "caption": "Reporting, the three levels of trust, and the rules behind them.", "width": "full"},
-        {"type": "text", "kicker": "Accessibility", "heading": "Readable by shape, by size and by voice", "body": [
-          "No status depends on colour: slots use filled and hollow shapes, cancelled trains keep the word \"Cancelled\" next to the strikethrough, and badges use shape for the mode.",
-          "Key screens were laid out for the largest text sizes, where the leave time stays first and the buttons grow to 72pt. Primary actions are at least 48pt tall, and smaller chips keep a 48pt hit area.",
-          "VoiceOver labels are written, not generated: \"RER B. Strike. One train in three, until 8 PM.\" The slots are one element with one sentence, and ranges are read as \"between 8:52 and 8:59\"."
-        ]},
-        {"type": "image", "src": "img/a11y.jpg", "alt": "Strike screen at the largest text size, the RER B line detail in grayscale, and a list of what VoiceOver reads for badges, status, ranges, estimates and cancelled trains.", "caption": "Largest text size, grayscale check, and the VoiceOver script.", "width": "full"},
-        {"type": "stat", "items": [
-          {"value": "15", "label": "app screens designed"},
-          {"value": "4", "label": "glance surfaces: notification, Live Activity, widgets, Watch"},
-          {"value": "0", "label": "signals that rely on colour alone"}
-        ]}
+        {
+          "type": "text",
+          "heading": "A disruption app is mostly edge cases",
+          "body": [
+            "A strike announced for tomorrow, an estimate that keeps moving, no signal, the last train, a plan already under way. Each one got its own screen and its own words."
+          ]
+        },
+        {
+          "type": "gallery",
+          "cols": 3,
+          "items": [
+            {
+              "src": "img/t-tomorrow.jpg",
+              "alt": "Evening-before screen: strike tomorrow, RER B 1 train in 3, with each routine and what changes.",
+              "caption": "Strike tomorrow: what changes, routine by routine, including \"not sure yet\"."
+            },
+            {
+              "src": "img/t-estimate.jpg",
+              "alt": "RER A stopped, trains back around 18:30, an estimate with a range from 18:15 to 19:00 and the history of the estimate.",
+              "caption": "Estimate: range, cause, history, and a way out that doesn't depend on it."
+            },
+            {
+              "src": "img/t-offline.jpg",
+              "alt": "Offline screen: no signal, plan saved at 08:14, you should be around Saint-Lazare, get off at Concorde.",
+              "caption": "No signal: position estimated from the timetable, and labelled as such."
+            },
+            {
+              "src": "img/t-journey.jpg",
+              "alt": "In-journey screen: walk to Front Populaire, 3 min left in light rain, next Metro 12 every 3 min, get off at Concorde.",
+              "caption": "On the way: one step at a time, with a tip for where to board for the change."
+            },
+            {
+              "src": "img/t-last-train.jpg",
+              "alt": "Last train home at 00:41 from Châtelet–Les Halles, leave Nation by 00:24, and a night bus fallback.",
+              "caption": "Last train: a deadline to leave by, an alert, and a fallback."
+            },
+            {
+              "src": "img/t-today-normal.jpg",
+              "alt": "Normal day screen: On time, leave at 08:05 as usual.",
+              "caption": "Normal day: the app almost disappears."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "kicker": "Rider reports",
+          "heading": "Let riders help without letting rumours spread",
+          "body": [
+            "Riders on the platform know things before any feed. But an open comment box during a strike fills with anger and guesses. So reports are structured: you can only report the station you're in, from six fixed choices, anonymously.",
+            "A report stays grey and dashed until two more riders there confirm it, or the operator does. If train data contradicts it, it's hidden and counted, never silently deleted."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/reports.jpg",
+          "alt": "Report sheet with six fixed choices and the station checked by location, a feed separating operator, confirmed and unconfirmed reports, and the rumour-control rules.",
+          "caption": "Reporting, the three levels of trust, and the rules behind them.",
+          "width": "full"
+        },
+        {
+          "type": "text",
+          "kicker": "Accessibility",
+          "heading": "Readable by shape, by size and by voice",
+          "body": [
+            "No status depends on colour: slots use filled and hollow shapes, cancelled trains keep the word \"Cancelled\" next to the strikethrough, and badges use shape for the mode.",
+            "Key screens were laid out for the largest text sizes, where the leave time stays first and the buttons grow to 72pt. Primary actions are at least 48pt tall, and smaller chips keep a 48pt hit area.",
+            "VoiceOver labels are written, not generated: \"RER B. Strike. One train in three, until 8 PM.\" The slots are one element with one sentence, and ranges are read as \"between 8:52 and 8:59\"."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/a11y.jpg",
+          "alt": "Strike screen at the largest text size, the RER B line detail in grayscale, and a list of what VoiceOver reads for badges, status, ranges, estimates and cancelled trains.",
+          "caption": "Largest text size, grayscale check, and the VoiceOver script.",
+          "width": "full"
+        }
       ]
     },
     {
       "id": "next",
       "nav": "Next",
       "blocks": [
-        {"type": "text", "kicker": "What I'd validate next", "heading": "This is a concept. Here is how I'd find out if it's right.", "body": [
-          "Nothing here was tested with users. These are my assumptions, and how I'd check each one before building."
-        ]},
-        {"type": "steps", "items": [
-          {"title": "Do ranges help or worry people?", "body": "Assumption: \"08:52–08:59\" builds more trust than one time. I'd run a quick comprehension test comparing a range, a single time and a percentage on the same strike scenario."},
-          {"title": "Is 30 minutes before leaving the right moment?", "body": "I'd run a diary study across a real strike week with regular commuters, logging when they decided to change plans and what they looked at first."},
-          {"title": "Is the data good enough?", "body": "The design depends on operator forecasts and real-time feeds, such as Île-de-France Mobilités' open data platform (PRIM). I'd check how often forecasts change on the day and how much the ranges would widen."},
-          {"title": "Do two confirmations stop rumours?", "body": "I'd test the report threshold with a small pilot on one line, watching how fast true reports appear and how many false ones get through."},
-          {"title": "Does VoiceOver work in a crowd?", "body": "I'd ask blind and low-vision commuters to use the strike flow with VoiceOver on a real platform, and rewrite the labels from what I hear."}
-        ]},
-        {"type": "text", "kicker": "Reflection", "heading": "The hardest design work was deciding what not to say", "body": [
-          "The first versions had maps, percentages and a feed of every incident. Each one was \"useful\". Taking them out, and writing the one sentence that remained, is what made the app feel calm on a day that isn't."
-        ]}
+        {
+          "type": "text",
+          "kicker": "What I'd validate next",
+          "heading": "How I'd find out where I'm wrong",
+          "body": [
+            "These are assumptions. Here is how I'd check each one before anyone builds it."
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Do ranges help or worry people?",
+              "body": "Assumption: \"08:52–08:59\" builds more trust than one time. I'd run a quick comprehension test comparing a range, a single time and a percentage on the same strike scenario."
+            },
+            {
+              "title": "Is 30 minutes before leaving the right moment?",
+              "body": "I'd run a diary study across a real strike week with regular commuters, logging when they decided to change plans and what they looked at first."
+            },
+            {
+              "title": "Is the data good enough?",
+              "body": "The design depends on operator forecasts and real-time feeds, such as Île-de-France Mobilités' open data platform (PRIM). I'd check how often forecasts change on the day and how much the ranges would widen."
+            },
+            {
+              "title": "Do two confirmations stop rumours?",
+              "body": "I'd test the report threshold with a small pilot on one line, watching how fast true reports appear and how many false ones get through."
+            },
+            {
+              "title": "Does VoiceOver work in a crowd?",
+              "body": "I'd ask blind and low-vision commuters to use the strike flow with VoiceOver on a real platform, and rewrite the labels from what I hear."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "kicker": "Reflection",
+          "heading": "The hard part was deciding what not to say",
+          "body": [
+            "The first versions had maps, percentages and a feed of every incident. Each one was “useful”. Taking them out, and writing the one sentence that was left, is what made the app calm on a day that isn't.",
+            "What I'd still argue about: black and yellow at 06:30. It's loud on purpose. I'm not sure loud helps someone who is already stressed, and a quieter strike screen is the first thing I'd test against it."
+          ]
+        }
       ]
     }
   ],

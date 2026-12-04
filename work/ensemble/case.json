@@ -1,141 +1,477 @@
 {
   "slug": "ensemble",
   "title": "Ensemble",
-  "tagline": "One structure, three brands: a small design system that a new product can wear.",
+  "tagline": "Three apps, one set of components. A brand may change its colours and one font.",
   "kind": "Self-initiated concept",
   "year": "2026",
   "role": "Design systems, UX writing",
   "platform": "Design system (web + mobile)",
-  "tools": ["Figma variables", "CSS custom properties", "HTML/CSS"],
+  "tools": [
+    "Figma variables",
+    "CSS custom properties",
+    "HTML/CSS"
+  ],
   "accent": "#2B4CFF",
   "tint": "#EEF0F3",
   "cover": "cover.jpg",
   "thumb": "thumb.jpg",
-  "summary": "Docket, Kin and Ligne are three concepts in this portfolio: a legal web app, a care app and a Paris transit app. I designed them as if one small studio shipped all three, and built Ensemble, the system they share. Structure is common to all of them. A brand changes only its colour roles and its display font.",
+  "summary": "Docket, Kin and Ligne are three concepts in this portfolio: a legal web app, a care app and a Paris transit app. I designed them as if one small studio shipped all three, and built Ensemble, the system they share. Every brand gets the same structure. It only changes its colour roles and its display font.",
   "facts": [
-    {"label": "Challenge", "value": "Three products with very different moods (precise, warm, fast) that a small team still has to build, test and fix as one."},
-    {"label": "Outcome", "value": "Tokens, 16 components, 3 patterns, content rules and a contribution flow. A brand is 24 colour and font values, set with one attribute or one Figma mode."},
-    {"label": "Scope", "value": "Foundations, components with every state, patterns per product, content design, governance and Figma library structure."}
+    {
+      "label": "Challenge",
+      "value": "Three apps with different moods and one small team. Three separate libraries would mean every fix done three times."
+    },
+    {
+      "label": "Made",
+      "value": "Tokens, 16 components, 3 patterns, content rules and a contribution flow. A brand is 24 colour and font values, set with one attribute or one Figma mode."
+    },
+    {
+      "label": "Status",
+      "value": "Concept. Tokens and components are built in HTML/CSS. No team has used them yet."
+    }
   ],
   "chapters": [
-    {"id": "context", "nav": "Context", "blocks": [
-      {"type": "text", "kicker": "Context", "heading": "Three products, one small team, no time for three libraries.", "body": [
-        "A legal team reading leases, a patient between chemotherapy cycles and a commuter on a strike morning have nothing in common. Their apps should not look alike. But the people building them are the same few designers and engineers.",
-        "If each product grows its own buttons, the team pays three times for every fix, and a person who uses two of the apps learns two sets of controls. Ensemble is my answer: share everything people learn by using a control, and let each brand own the parts people feel."
-      ]},
-      {"type": "image", "src": "img/scope.jpg", "alt": "Three product cards for Docket, Kin and Ligne: who each is for, the moment of use, and what the UI must do, plus the needs all three share", "caption": "Different people and moments, the same jobs underneath: forms, lists, status, sheets and words that have to be right.", "width": "full"},
-      {"type": "quote", "text": "Structure is shared. A brand swaps only its colour roles and its display font.", "by": "The brief"}
-    ]},
-    {"id": "looked-at", "nav": "What I looked at", "blocks": [
-      {"type": "callouts", "heading": "Three public systems I learned from", "items": [
-        {"title": "Material 3 colour roles", "body": "Colours are named by job (primary, surface, on-primary), never by hue. Disabled states use 38% content on a 12% container. I kept the role names and the state-layer idea."},
-        {"title": "IBM Carbon themes", "body": "Carbon ships several themes on the same components by swapping token sets. That proved a brand can be a token set, not a fork."},
-        {"title": "Figma variable modes", "body": "A mode set on a top frame flows to every nested instance. That made one library with one mode per brand practical for designers, not just for code."}
-      ]}
-    ]},
-    {"id": "decision", "nav": "Decision", "blocks": [
-      {"type": "text", "kicker": "The rule", "heading": "A brand may change how things feel, never how they work.", "body": [
-        "I wrote the boundary first, before any component. Shared: spacing, radius, the type sizes, the body and data fonts, elevation, states, anatomy and content rules. Per brand: colour roles and one display font.",
-        "The harder part was the list of things I refused to make configurable. Each one was tempting, and each one would have tripled QA for no gain to the person using the app."
-      ]},
-      {"type": "image", "src": "img/split.jpg", "alt": "Three columns: what every product shares, what a brand swaps, and what is not configurable on purpose", "caption": "The whole contract on one board. The right column matters as much as the middle one.", "width": "full"},
-      {"type": "callouts", "heading": "What I said no to, and why", "items": [
-        {"title": "Corner radius per brand", "body": "Shape is how people spot a control. Three shapes means three QA passes and no user gain."},
-        {"title": "Brand-coloured errors", "body": "Red means \"fix this\" in every product. A brand cannot soften it."},
-        {"title": "Button height per brand", "body": "48dp is a touch target, not a style. Dense desktop screens get a compact size, which is a size, not a brand."},
-        {"title": "A second body font", "body": "One text face to load, to test for line length and to check in translation."}
-      ]}
-    ]},
-    {"id": "options", "nav": "Explorations", "blocks": [
-      {"type": "options", "heading": "Three ways to hold three brands", "items": [
-        {"title": "A. One library, brands as modes", "body": "16 components read roles. Each brand is 24 values. A fix lands once and every product gets it.", "verdict": "chosen", "src": "img/opt-modes.jpg"},
-        {"title": "B. Per-component brand overrides", "body": "Looks flexible, but 16 components × 3 brands is 48 places a tweak can hide. Every release needs three QA passes.", "verdict": "rejected", "src": "img/opt-overrides.jpg"},
-        {"title": "C. Three libraries", "body": "Each team moves fast for a month, then radius and heights drift apart. 48 components to keep, every fix done three times.", "verdict": "rejected", "src": "img/opt-forks.jpg"}
-      ]}
-    ]},
-    {"id": "tokens", "nav": "Tokens", "blocks": [
-      {"type": "text", "kicker": "Foundations", "heading": "Four layers, read in one direction.", "body": [
-        "Core holds raw scales. Semantic roles say what a value is for. A brand mode overrides roles and nothing else. Components read roles through local variables, so hover, focus, pressed and disabled are maths on existing colours, not new colours.",
-        "Switching a brand is one attribute, data-brand=\"kin\", on any wrapper. Making that work on a nested wrapper taught me something: CSS resolves a variable where it is declared, so the type ramp had to be re-declared on every brand wrapper, or a Kin card inside a neutral page kept the neutral display font."
-      ]},
-      {"type": "image", "src": "img/architecture.jpg", "alt": "Four token layers from core to component, and one trace from a filled button to the brand colour", "caption": "One trace: .btn-filled reads --btn-bg, which reads --primary, which the brand sets.", "width": "full"}
-    ]},
-    {"id": "colour", "nav": "Colour & access", "blocks": [
-      {"type": "text", "kicker": "Colour", "heading": "The first palette looked fine. The maths didn't.", "body": [
-        "Every contrast ratio on these boards is computed in the page from the live tokens, so a board can't drift from the code. The first run failed in four places. Instead of darkening the brand colours until they lost their character, I added roles for the jobs they failed at."
-      ]},
-      {"type": "image", "src": "img/colour.jpg", "alt": "Contrast table: role pairs as rows, Docket, Kin and Ligne as columns, with computed ratios and pass or fail verdicts", "caption": "34 colour roles. Rows are the pairs that meet on screen; every ratio is computed from the tokens.", "width": "full"},
-      {"type": "image", "src": "img/fixes.jpg", "alt": "Four before and after cards: brand accent ink, coral as decoration, status text role, stronger input border", "caption": "Four fixes the numbers forced. Each one is a role, so all three brands got it at once.", "width": "full"},
-      {"type": "callouts", "heading": "Four lessons only a multi-brand system teaches", "items": [
-        {"title": "Brand accents need an ink for words", "body": "Docket orange is 3.40:1 on white and Kin coral 2.67:1. Both stay as fills and icons. Words in the accent use a new --secondary-ink role: 6.32, 6.57 and 7.03:1."},
-        {"title": "Neutrals carry brand temperature", "body": "Docket's first greys were warm. Next to navy they read as beige, which the brief bans. I moved them to cool blue-grey and kept every name, so nothing downstream broke."},
-        {"title": "Brand faces ship different weights", "body": "Young Serif, Kin's display face, only comes in 400. The shared 600 made the browser fake a bold. A --display-weight token lets each brand say what its face can do: Docket 600, Kin 400, Ligne 700."},
-        {"title": "Status text needs its own role", "body": "Green text on its pale container was 4.23:1. --on-success-container (and its siblings) brings it to 6.17:1, while icons keep the base colour."}
-      ]},
-      {"type": "image", "src": "img/a11y.jpg", "alt": "Accessibility board: focus ring per brand, 48dp tap areas, status never by colour alone, text that can grow and motion that can stop", "caption": "Accessibility rules that hold for every brand: 48dp targets, a 2px focus ring with offset, no meaning by colour alone.", "width": "full"}
-    ]},
-    {"id": "type", "nav": "Type & scales", "blocks": [
-      {"type": "text", "kicker": "Type", "heading": "Same sizes, three voices.", "body": [
-        "Every brand uses the Material 3 type sizes and General Sans for body text. Only the display face changes: General Sans for Docket, Young Serif for Kin and Big Shoulders for Ligne. Big Shoulders is narrow, so Ligne's display lines run tighter and bolder at the same size."
-      ]},
-      {"type": "image", "src": "img/type.jpg", "alt": "Type ramp shown in the three display faces side by side", "caption": "16 text styles. A brand touches six of them: the display and headline sizes.", "width": "full"},
-      {"type": "image", "src": "img/scales.jpg", "alt": "Spacing, radius and elevation scales", "caption": "Space on a 4/8 grid (13 steps), 6 radii, 3 elevations. None of them change per brand.", "width": "full"}
-    ]},
-    {"id": "components", "nav": "Components", "blocks": [
-      {"type": "text", "kicker": "Components", "heading": "Anatomy is measured, not described.", "body": [
-        "Redlines on these boards are read from the rendered components, so a number on a board is the number in the code. A button is 48 high with 24 on each side, 16 on the icon side and 8 between icon and label."
-      ]},
-      {"type": "image", "src": "img/anatomy.jpg", "alt": "Anatomy redlines for button, field, list row and banner", "caption": "Measured from the DOM, not drawn by hand.", "width": "full"},
-      {"type": "image", "src": "img/states.jpg", "alt": "State matrix: enabled, hover, focus, pressed, disabled and special states for buttons, field, chip and list row, plus Kin and Ligne rows", "caption": "Every state from three numbers. A new brand gets all of them for free.", "width": "full"},
-      {"type": "image", "src": "img/swap.jpg", "alt": "The same component set rendered in Docket, Kin and Ligne", "caption": "One set of components, one attribute changed.", "width": "full"}
-    ]},
-    {"id": "patterns", "nav": "Patterns", "blocks": [
-      {"type": "text", "kicker": "Patterns", "heading": "Components are shared. The hard moments are not.", "body": [
-        "Each product has one moment that defines it. I wrote a pattern for each, built only from Ensemble parts, so the next designer on that product starts from a tested answer."
-      ]},
-      {"type": "image", "src": "img/pattern-docket.jpg", "alt": "Docket pattern: a value the AI read, with the source quote from page 12 and confirm or edit actions", "caption": "Docket: an AI-read value always shows its source line. No confidence score; the person checks the page, not a percentage.", "width": "full"},
-      {"type": "image", "src": "img/pattern-kin.jpg", "alt": "Kin pattern: a symptom question with word-based severity options and a note on who will read it", "caption": "Kin: severity in words, loosely after common clinical grading. No red for symptoms, and the app says who reads the answer and when.", "width": "full"},
-      {"type": "image", "src": "img/pattern-ligne.jpg", "alt": "Ligne pattern: leave time first, a strike warning and alternative routes", "caption": "Ligne: the leave time comes first, the disruption second, the alternatives third.", "width": "full"}
-    ]},
-    {"id": "words", "nav": "Words", "blocks": [
-      {"type": "text", "kicker": "Content design", "heading": "One voice spine, three tones.", "body": [
-        "The spine is shared: clear before clever, say what happened and then what to do, use people's words, never blame. Tone is per brand: Docket is precise and accountable, Kin is warm and steady, Ligne is quick and practical."
-      ]},
-      {"type": "image", "src": "img/voice.jpg", "alt": "Voice spine and the three brand tones", "caption": "The spine is part of the system, like spacing.", "width": "full"},
-      {"type": "image", "src": "img/rules.jpg", "alt": "Six content rules with do and don't examples", "caption": "Six rules, each with a do and a don't from the real products.", "width": "full"},
-      {"type": "copy", "heading": "The rules, applied", "items": [
-        {"context": "Docket · confirm dialog", "before": "Are you sure? This action cannot be undone. [No] [Yes]", "after": "Confirm 12 values? You can still edit them until you export the report. [Keep reviewing] [Confirm 12 values]", "why": "The button repeats the action and the count. The body says what is still possible, so confirming feels safe, not final."},
-        {"context": "Kin · after a severe answer", "before": "WARNING: Severe symptom detected! Please contact your healthcare provider immediately.", "after": "Amélie will see this by 10:00 tomorrow. If you can't keep fluids down for 24 hours, don't wait for her. [Call the day unit]", "why": "Alarm words scare without helping. A name, a time and a clear limit tell the person what happens next and when to act."},
-        {"context": "Ligne · strike banner", "before": "Traffic information. Due to a social movement, traffic is disrupted on line 13. We apologise for the inconvenience.", "after": "Line 13: 1 train in 3 until 20:00. Line 14 runs normally. It's 4 minutes longer. [Use Line 14]", "why": "The title is the fact people need. The body gives the way around it, and the button takes it."}
-      ]},
-      {"type": "image", "src": "img/copy-ui.jpg", "alt": "The three before and after examples rendered in the real components", "caption": "Same rules, rendered in each brand's components.", "width": "full"}
-    ]},
-    {"id": "governance", "nav": "Governance", "blocks": [
-      {"type": "text", "kicker": "Governance", "heading": "A small system dies of two things: names nobody can guess, and changes nobody hears about.", "body": [
-        "Names follow the same order in tokens, code and Figma, so a designer can guess a class and an engineer can guess a layer. Versions follow semver with a changelog line for every change. Version 1.1.0 already carries the lessons above: new ink and weight tokens, Docket's cooler neutrals, and the nested-brand fix."
-      ]},
-      {"type": "image", "src": "img/governance.jpg", "alt": "Naming rules, version rules with a changelog, and a six-step contribution flow", "caption": "Naming, versions and a way in for new requests.", "width": "full"},
-      {"type": "steps", "heading": "How a product asks for something new", "items": [
-        {"title": "Bring the problem", "body": "Screens and the job to be done, not a component name."},
-        {"title": "Search first", "body": "An existing variant or pattern often solves it."},
-        {"title": "Draft locally", "body": "Built from existing parts, inside the product file."},
-        {"title": "Three-brand test", "body": "It must render in all three modes and pass contrast, copy and state checks."},
-        {"title": "Promote", "body": "Into the library with docs and a changelog line."},
-        {"title": "Announce", "body": "Version bump, plus how to adopt it."}
-      ]},
-      {"type": "image", "src": "img/figma.jpg", "alt": "Figma structure: files, variable collections with modes, and pages of the components file", "caption": "In Figma, variables mirror the CSS one to one. A product file sets its mode on the top frame.", "width": "full"}
-    ]},
-    {"id": "next", "nav": "What I'd validate", "blocks": [
-      {"type": "text", "heading": "What I'd validate next", "body": [
-        "Ensemble is a concept, so nobody has used it yet. These are the questions I'd answer first, and how I'd measure each one."
-      ]},
-      {"type": "callouts", "items": [
-        {"title": "Do teams use it as is?", "body": "How I'd measure it: Figma library analytics for inserts and detaches per component. A component that gets detached often is a component that is missing a variant."},
-        {"title": "Do raw values creep back?", "body": "How I'd measure it: a lint rule that flags hex colours and px spacing outside tokens.css and components.css, tracked per release."},
-        {"title": "Is Docket's focus ring strong enough?", "body": "Assumption to check: orange on Docket's dimmed surface is about 3.1:1. It passes the 3:1 rule for UI, but only just. I'd test it with keyboard users on the real review screen before calling it done."},
-        {"title": "Does it survive dark mode?", "body": "The roles were named so dark mode is a fourth set of values, not a new system. I'd prove that by building it and running the same contrast tables."}
-      ]}
-    ]}
+    {
+      "id": "context",
+      "nav": "Context",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "A legal app, a care app and a transit app shouldn't look alike. They can still share a button.",
+          "body": [
+            "A paralegal reading an auction file, a patient between chemotherapy cycles and a commuter on a strike morning have nothing in common. But the people building their apps would be the same few designers and engineers.",
+            "If each product grows its own buttons, the team pays three times for every fix, and someone who uses two of the apps learns two sets of controls. So I drew the line here: share everything people learn by using a control, and let each brand own the parts people feel."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/scope.jpg",
+          "alt": "Three product cards for Docket, Kin and Ligne: who each is for, the moment of use, and what the UI must do, plus the needs all three share",
+          "caption": "Different people and moments, the same jobs underneath: forms, lists, status, sheets and words that have to be right.",
+          "width": "full"
+        }
+      ]
+    },
+    {
+      "id": "looked-at",
+      "nav": "What I looked at",
+      "blocks": [
+        {
+          "type": "callouts",
+          "heading": "Three public systems I learned from",
+          "items": [
+            {
+              "title": "Material 3 colour roles",
+              "body": "Colours are named by job (primary, surface, on-primary), never by hue. Disabled states use 38% content on a 12% container. I kept the role names and the state-layer idea."
+            },
+            {
+              "title": "IBM Carbon themes",
+              "body": "Carbon ships several themes on the same components by swapping token sets. That showed me a brand can be a set of values instead of a fork."
+            },
+            {
+              "title": "Figma variable modes",
+              "body": "A mode set on a top frame flows to every nested instance. That made one library with one mode per brand practical for designers, as well as for code."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "nav": "Decision",
+      "blocks": [
+        {
+          "type": "text",
+          "kicker": "The rule",
+          "heading": "A brand may change how things feel, never how they work.",
+          "body": [
+            "I wrote the boundary first, before any component. Shared: spacing, radius, the type sizes, the body and data fonts, elevation, states, anatomy and content rules. Per brand: colour roles and one display font.",
+            "The harder part was the list of things I refused to make configurable. Each one was tempting. Each one would have tripled QA and given the person using the app nothing."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/split.jpg",
+          "alt": "Three columns: what every product shares, what a brand swaps, and what is not configurable on purpose",
+          "caption": "The whole contract on one board. The right column matters as much as the middle one.",
+          "width": "full"
+        },
+        {
+          "type": "callouts",
+          "heading": "What I said no to, and why",
+          "items": [
+            {
+              "title": "Corner radius per brand",
+              "body": "Shape is how people spot a control. Three shapes means three QA passes and no user gain."
+            },
+            {
+              "title": "Brand-coloured errors",
+              "body": "Red means \"fix this\" in every product. A brand cannot soften it."
+            },
+            {
+              "title": "Button height per brand",
+              "body": "48dp is a touch target, not a style. Dense desktop screens get a compact size, which is a size, not a brand."
+            },
+            {
+              "title": "A second body font",
+              "body": "One text face to load, to test for line length and to check in translation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "nav": "Explorations",
+      "blocks": [
+        {
+          "type": "options",
+          "heading": "Three ways to hold three brands",
+          "items": [
+            {
+              "title": "A. One library, brands as modes",
+              "body": "16 components read roles. Each brand is 24 values. A fix lands once and every product gets it.",
+              "verdict": "chosen",
+              "src": "img/opt-modes.jpg"
+            },
+            {
+              "title": "B. Per-component brand overrides",
+              "body": "Looks flexible, but 16 components × 3 brands is 48 places a tweak can hide. Every release needs three QA passes.",
+              "verdict": "rejected",
+              "src": "img/opt-overrides.jpg"
+            },
+            {
+              "title": "C. Three libraries",
+              "body": "Each team moves fast for a month, then radius and heights drift apart. 48 components to keep, every fix done three times.",
+              "verdict": "rejected",
+              "src": "img/opt-forks.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tokens",
+      "nav": "Tokens",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "Four layers, read in one direction.",
+          "body": [
+            "Core holds raw scales. Semantic roles say what a value is for. A brand mode overrides roles and nothing else. Components read roles through local variables, so hover, focus, pressed and disabled are maths on existing colours, not new colours.",
+            "Switching a brand is one attribute, data-brand=\"kin\", on any wrapper. Making that work on a nested wrapper taught me something: CSS resolves a variable where it is declared, so the type ramp had to be re-declared on every brand wrapper, or a Kin card inside a neutral page kept the neutral display font."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/architecture.jpg",
+          "alt": "Four token layers from core to component, and one trace from a filled button to the brand colour",
+          "caption": "One trace: .btn-filled reads --btn-bg, which reads --primary, which the brand sets.",
+          "width": "full"
+        }
+      ]
+    },
+    {
+      "id": "colour",
+      "nav": "Colour & access",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "The first palette looked fine. The maths didn't.",
+          "body": [
+            "Every contrast ratio on these boards is computed in the page from the live tokens, so a board can't drift from the code. The first run failed in four places. Instead of darkening the brand colours until they lost their character, I added roles for the jobs they failed at."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/colour.jpg",
+          "alt": "Contrast table: role pairs as rows, Docket, Kin and Ligne as columns, with computed ratios and pass or fail verdicts",
+          "caption": "34 colour roles. Rows are the pairs that meet on screen; every ratio is computed from the tokens.",
+          "width": "full"
+        },
+        {
+          "type": "image",
+          "src": "img/fixes.jpg",
+          "alt": "Four before and after cards: brand accent ink, coral as decoration, status text role, stronger input border",
+          "caption": "Four fixes the numbers forced. Each one is a role, so all three brands got it at once.",
+          "width": "full"
+        },
+        {
+          "type": "callouts",
+          "heading": "What the contrast table caught",
+          "items": [
+            {
+              "title": "Brand accents need an ink for words",
+              "body": "Docket orange is 3.40:1 on white and Kin coral 2.67:1. Both stay as fills and icons. Words in the accent use a new --secondary-ink role: 6.32, 6.57 and 7.03:1."
+            },
+            {
+              "title": "Neutrals carry brand temperature",
+              "body": "Docket's first greys were warm. Next to navy they read as beige, which the brief bans. I moved them to cool blue-grey and kept every name, so nothing downstream broke."
+            },
+            {
+              "title": "Brand faces ship different weights",
+              "body": "Young Serif, Kin's display face, only comes in 400. The shared 600 made the browser fake a bold. A --display-weight token lets each brand say what its face can do: Docket 600, Kin 400, Ligne 700."
+            },
+            {
+              "title": "Status text needs its own role",
+              "body": "Green text on its pale container was 4.23:1. --on-success-container (and its siblings) brings it to 6.17:1, while icons keep the base colour."
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/a11y.jpg",
+          "alt": "Accessibility board: focus ring per brand, 48dp tap areas, status never by colour alone, text that can grow and motion that can stop",
+          "caption": "Accessibility rules that hold for every brand: 48dp targets, a 2px focus ring with offset, no meaning by colour alone.",
+          "width": "full"
+        }
+      ]
+    },
+    {
+      "id": "type",
+      "nav": "Type & scales",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "Same sizes. Only the display face changes.",
+          "body": [
+            "Every brand uses the Material 3 type sizes and General Sans for body text. Only the display face changes: General Sans for Docket, Young Serif for Kin and Big Shoulders for Ligne. Big Shoulders is narrow, so Ligne's display lines run tighter and bolder at the same size."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/type.jpg",
+          "alt": "Type ramp shown in the three display faces side by side",
+          "caption": "16 text styles. A brand touches six of them: the display and headline sizes.",
+          "width": "full"
+        },
+        {
+          "type": "image",
+          "src": "img/scales.jpg",
+          "alt": "Spacing, radius and elevation scales",
+          "caption": "Space on a 4/8 grid (13 steps), 6 radii, 3 elevations. None of them change per brand.",
+          "width": "full"
+        }
+      ]
+    },
+    {
+      "id": "components",
+      "nav": "Components",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "Every redline is read from the rendered code",
+          "body": [
+            "Redlines on these boards are read from the rendered components, so a number on a board is the number in the code. A button is 48 high with 24 on each side, 16 on the icon side and 8 between icon and label."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/anatomy.jpg",
+          "alt": "Anatomy redlines for button, field, list row and banner",
+          "caption": "Measured from the DOM, not drawn by hand.",
+          "width": "full"
+        },
+        {
+          "type": "image",
+          "src": "img/states.jpg",
+          "alt": "State matrix: enabled, hover, focus, pressed, disabled and special states for buttons, field, chip and list row, plus Kin and Ligne rows",
+          "caption": "Every state from three numbers. A new brand gets all of them for free.",
+          "width": "full"
+        },
+        {
+          "type": "image",
+          "src": "img/swap.jpg",
+          "alt": "The same component set rendered in Docket, Kin and Ligne",
+          "caption": "One set of components, one attribute changed.",
+          "width": "full"
+        }
+      ]
+    },
+    {
+      "id": "patterns",
+      "nav": "Patterns",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "Components are shared. The hard moments are not.",
+          "body": [
+            "Each product has one moment that defines it. I wrote a pattern for each, built only from Ensemble parts, so whoever designs that product next starts from an answer instead of a blank frame."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/pattern-docket.jpg",
+          "alt": "Docket pattern: a value the AI read, with the source quote from page 12 and confirm or edit actions",
+          "caption": "Docket: an AI-read value always shows its source line. No confidence score; the person checks the page, not a percentage.",
+          "width": "full"
+        },
+        {
+          "type": "image",
+          "src": "img/pattern-kin.jpg",
+          "alt": "Kin pattern: a symptom question with word-based severity options and a note on who will read it",
+          "caption": "Kin: severity in words, loosely after common clinical grading. No red for symptoms, and the app says who reads the answer and when.",
+          "width": "full"
+        },
+        {
+          "type": "image",
+          "src": "img/pattern-ligne.jpg",
+          "alt": "Ligne pattern: leave time first, a strike warning and alternative routes",
+          "caption": "Ligne: the leave time comes first, the disruption second, the alternatives third.",
+          "width": "full"
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "nav": "Words",
+      "blocks": [
+        {
+          "type": "text",
+          "kicker": "Content design",
+          "heading": "One voice spine, three tones.",
+          "body": [
+            "The spine is shared: clear before clever, say what happened and then what to do, use people's words, never blame. Tone is per brand: Docket is precise and accountable, Kin is warm and steady, Ligne is quick and practical."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/voice.jpg",
+          "alt": "Voice spine and the three brand tones",
+          "caption": "The spine is part of the system, like spacing.",
+          "width": "full"
+        },
+        {
+          "type": "image",
+          "src": "img/rules.jpg",
+          "alt": "Six content rules with do and don't examples",
+          "caption": "Six rules, each with a do and a don't from the real products.",
+          "width": "full"
+        },
+        {
+          "type": "copy",
+          "heading": "The rules, applied",
+          "items": [
+            {
+              "context": "Docket · confirm dialog",
+              "before": "Are you sure? This action cannot be undone. [No] [Yes]",
+              "after": "Confirm 12 values? You can still edit them until you export the report. [Keep reviewing] [Confirm 12 values]",
+              "why": "The button repeats the action and the count. The body says what is still possible, so confirming feels safe, not final."
+            },
+            {
+              "context": "Kin · after a severe answer",
+              "before": "WARNING: Severe symptom detected! Please contact your healthcare provider immediately.",
+              "after": "Amélie will see this by 10:00 tomorrow. If you can't keep fluids down for 24 hours, don't wait for her. [Call the day unit]",
+              "why": "Alarm words scare without helping. A name, a time and a clear limit tell the person what happens next and when to act."
+            },
+            {
+              "context": "Ligne · strike banner",
+              "before": "Traffic information. Due to a social movement, traffic is disrupted on line 13. We apologise for the inconvenience.",
+              "after": "Line 13: 1 train in 3 until 20:00. Line 14 runs normally. It's 4 minutes longer. [Use Line 14]",
+              "why": "The title is the fact people need. The body gives the way around it, and the button takes it."
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/copy-ui.jpg",
+          "alt": "The three before and after examples rendered in the real components",
+          "caption": "Same rules, rendered in each brand's components.",
+          "width": "full"
+        }
+      ]
+    },
+    {
+      "id": "governance",
+      "nav": "Governance",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "Names people can guess, and changes people hear about",
+          "body": [
+            "Names follow the same order in tokens, code and Figma, so a designer can guess a class and an engineer can guess a layer. Versions follow semver with a changelog line for every change. Version 1.1.0 already carries the lessons above: new ink and weight tokens, Docket's cooler neutrals, and the nested-brand fix."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/governance.jpg",
+          "alt": "Naming rules, version rules with a changelog, and a six-step contribution flow",
+          "caption": "Naming, versions and a way in for new requests.",
+          "width": "full"
+        },
+        {
+          "type": "steps",
+          "heading": "How a product asks for something new",
+          "items": [
+            {
+              "title": "Bring the problem",
+              "body": "Screens and the job to be done, not a component name."
+            },
+            {
+              "title": "Search first",
+              "body": "An existing variant or pattern often solves it."
+            },
+            {
+              "title": "Draft locally",
+              "body": "Built from existing parts, inside the product file."
+            },
+            {
+              "title": "Three-brand test",
+              "body": "It must render in all three modes and pass contrast, copy and state checks."
+            },
+            {
+              "title": "Promote",
+              "body": "Into the library with docs and a changelog line."
+            },
+            {
+              "title": "Announce",
+              "body": "Version bump, plus how to adopt it."
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/figma.jpg",
+          "alt": "Figma structure: files, variable collections with modes, and pages of the components file",
+          "caption": "In Figma, variables mirror the CSS one to one. A product file sets its mode on the top frame.",
+          "width": "full"
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "nav": "What I'd validate",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "What would tell me it's working",
+          "body": [
+            "Nobody has used Ensemble yet, so these are questions, each with the number I'd watch."
+          ]
+        },
+        {
+          "type": "callouts",
+          "items": [
+            {
+              "title": "Do teams use it as is?",
+              "body": "How I'd measure it: Figma library analytics for inserts and detaches per component. A component that gets detached often is a component that is missing a variant."
+            },
+            {
+              "title": "Do raw values creep back?",
+              "body": "How I'd measure it: a lint rule that flags hex colours and px spacing outside tokens.css and components.css, tracked per release."
+            },
+            {
+              "title": "Is Docket's focus ring strong enough?",
+              "body": "Orange on Docket's dimmed surface is about 3.1:1. It passes the 3:1 rule for UI, but only just, and I'd rather fix it than defend it. I'd test it with keyboard users on the real review screen first."
+            },
+            {
+              "title": "Does it survive dark mode?",
+              "body": "The roles were named so dark mode is a fourth set of values, not a new system. I'd prove that by building it and running the same contrast tables."
+            }
+          ]
+        }
+      ]
+    }
   ],
   "next": "docket"
 }
