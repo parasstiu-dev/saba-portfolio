@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saba Looalian — CV</title>
+<style>
+@font-face{font-family:Clash;src:url(fonts/ClashDisplay-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Clash;src:url(fonts/ClashDisplay-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:Switzer;src:url(fonts/Switzer-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Switzer;src:url(fonts/Switzer-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Switzer;src:url(fonts/Switzer-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Geist Mono";src:url(fonts/GeistMono-Regular.ttf) format("truetype")}
+/* A4 page. Material 3 type scale + 8dp grid. */
+:root{--ink:#1d1d1f;--mute:#6e6e73;--line:#d2d2d7;--accent:#0b57d0;--tint:#e8f0fe}
+*{box-sizing:border-box;margin:0}
+@page{size:A4;margin:0}
+html{background:#e3e3e8}
+body{font:400 14px/20px Switzer,-apple-system,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;min-height:297mm;margin:32px auto;background:#fff;padding:48px;display:grid;grid-template-columns:184px minmax(0,1fr);gap:0 40px;align-content:start}
+@media print{html{background:#fff}.page{margin:0;box-shadow:none}}
+.label{font:400 11px/16px "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:32px}
+h1{font:500 45px/52px Clash,sans-serif;letter-spacing:-.015em}
+header .role{font:400 22px/28px Switzer,sans-serif;color:var(--mute);margin-top:8px}
+header .contact{text-align:right;font:400 12px/16px Switzer,sans-serif;color:var(--mute)}
+header .contact div+div{margin-top:4px}
+.todo{background:#fff4ce;color:#5c4400;border-radius:4px;padding:0 4px}
+aside section+section,main section+section{margin-top:32px}
+h2{font:400 11px/16px "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.summary{font:400 16px/24px Switzer,sans-serif}
+.item+.item{margin-top:24px}
+.item .top{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.item h3{font:600 16px/24px Switzer,sans-serif}
+.item .org{color:var(--mute)}
+.item .when{font:400 12px/16px "Geist Mono",monospace;color:var(--mute);white-space:nowrap}
+.item ul{padding-left:16px;margin-top:8px}
+.item li+li{margin-top:4px}
+aside .k{font:600 14px/20px Switzer,sans-serif}
+aside .v{color:var(--mute);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--tint);color:#0b3a8a;border-radius:8px;padding:4px 8px;font:500 12px/16px Switzer,sans-serif}
+.proj+.proj{margin-top:12px}
+.proj b{font-weight:600}
+.proj span{color:var(--mute)}
+a{color:inherit;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div>
+    <h1>Saba Looalian</h1>
+    <div class="role">Product designer &amp; UX writer</div>
+  </div>
+  <div class="contact">
+    <div>Paris, France</div>
+    <div><a href="mailto:saba7looalian@gmail.com">saba7looalian@gmail.com</a></div>
+    <div><span class="todo">LinkedIn</span></div>
+    <div><a href="https://claude.ai/artifact/8MPNY2iCToUzz47xpL4Dhj">Portfolio</a></div>
+  </div>
+</header>
+
+<aside>
+  <section>
+    <h2>Languages</h2>
+    <div class="k">Persian</div><div class="v">Native</div>
+    <div class="k">English</div><div class="v">Advanced (C1)</div>
+    <div class="k">French</div><div class="v">Intermediate (B1)</div>
+  </section>
+  <section>
+    <h2>Skills</h2>
+    <div class="chips"><span>Product design</span><span>UX writing</span><span>UI design</span><span>Content design</span><span>Storytelling</span><span>Bilingual copy, EN / FA</span></div>
+  </section>
+  <section>
+    <h2>Tools</h2>
+    <div class="chips"><span class="todo">to confirm</span></div>
+  </section>
+</aside>
+
+<main>
+  <section>
+    <h2>Profile</h2>
+    <p class="summary">Designer and UX writer with a playwright's training. Four years at Dexign Studio designing products and writing their words, now completing a master's in Iranian Studies at the Sorbonne in Paris. I care about clear flows and the few words that make an interface feel human.</p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="item">
+      <div class="top"><h3>Product designer &amp; UX writer <span class="org">· Snapp</span></h3><span class="when">2022 – 2024</span></div>
+    </div>
+    <div class="item">
+      <div class="top"><h3>Product designer &amp; UX writer <span class="org">· Lobbe</span></h3><span class="when"><span class="todo">dates</span></span></div>
+    </div>
+    <div class="item">
+      <div class="top"><h3>Designer &amp; UX writer <span class="org">· Dexign Studio</span></h3><span class="when">4 years · <span class="todo">dates</span></span></div>
+      <ul>
+        <li>Designed product interfaces and wrote their microcopy, from first flows to final UI.</li>
+        <li><span class="todo">Add 2–3 real projects or clients and what changed because of your work.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="item">
+      <div class="top"><h3>Master's, Iranian Studies <span class="org">· Sorbonne, Paris</span></h3><span class="when">In progress</span></div>
+    </div>
+    <div class="item">
+      <div class="top"><h3>Bachelor's, Dramatic Literature (Playwriting) <span class="org">· University of Tehran, College of Fine Arts</span></h3><span class="when"><span class="todo">dates</span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Selected concept work</h2>
+    <div class="proj"><b>whoami</b> <span>· Booking app for a yoga studio in Tehran</span></div>
+    <div class="proj"><b>Kai</b> <span>· Website and ordering for an Iranian café</span></div>
+    <div class="proj"><b>zibb</b> <span>· Two website directions for an Iranian jewellery brand</span></div>
+  </section>
+</main>
+</div>
+</body>
+</html>
