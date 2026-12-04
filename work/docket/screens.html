@@ -362,7 +362,7 @@ function factCell(r){
   const [v,c,n]=r[7],t=v+c+n;
   return `<div class="facts"><div class="progress"><i class="p-ok" style="width:${v/t*100}%"></i>${c?`<i class="p-mid" style="width:${c/t*100}%"></i>`:''}${n?`<i class="p-sig" style="flex:1"></i>`:''}</div>${n?`<span class="sig">${r[13]?'Page unreadable':n+' need you'}</span>`:`<span>${v}/${t}</span>`}</div>`;
 }
-FR['f-dossiers']={w:1440,h:900,html:win('docket.app / marceau-patrimoine / dossiers',side('dos')+`<div class="main">
+FR['f-dossiers']={w:1440,h:900,html:win('docket.concept / marceau-patrimoine / dossiers',side('dos')+`<div class="main">
 <div class="phead"><div><h1>Dossiers</h1><p>40 dossiers · 6 hearings in the next 30 days</p></div><div class="r"><div class="field" style="width:320px">${ic('search',18)}Search addresses, courts, parties<kbd>/</kbd></div><div class="btn btn-filled">${ic('upload',18)}Add dossier</div></div></div>
 <div class="tabs"><div class="t act">All<span class="c">40</span></div><div class="t">Needs review<span class="c sig">5</span></div><div class="t">Processing<span class="c">2</span></div><div class="t">Verified<span class="c">19</span></div><div class="t">Exported<span class="c">14</span></div></div>
 <div class="filters"><span class="chip">Court <span class="v">Any</span>${ic('chev',16)}</span><span class="chip on">Key date <span class="v" style="color:var(--on-primary-container)">Next 120 days</span>${ic('x',14)}</span><span class="chip">Assignee <span class="v">Anyone</span>${ic('chev',16)}</span><span class="chip">Occupancy <span class="v">Any</span>${ic('chev',16)}</span><span class="chip ghost">${ic('plus',16)}Filter</span>
@@ -372,7 +372,7 @@ ${ROWS.map(r=>`<tr class="${r[11]||''}"><td><span class="cb"></span></td><td cla
 </tbody></table></div>`)};
 
 /* ---- 2. Review: needs-you queue, focused fact ---- */
-FR['f-review']={w:1440,h:900,html:win('docket.app / dossiers / saint-denis-gabriel-peri-14 / review',rail('dos')+`<div class="rv">${dossierBar()}<div class="rv-body">
+FR['f-review']={w:1440,h:900,html:win('docket.concept / dossiers / saint-denis-gabriel-peri-14 / review',rail('dos')+`<div class="rv">${dossierBar()}<div class="rv-body">
 <div class="docp">${dtabs(0,[1])}<div class="canvas">${page12('hs',-118)}
 <div style="position:absolute;left:128px;top:338px;width:3px;height:40px;border-radius:2px;background:var(--secondary)"></div>
 ${fmap(7.6,6)}${pager(12,140)}</div></div>
@@ -404,7 +404,7 @@ function scanPage(top){return `<div class="page" style="top:${top}px;height:900p
 <p style="margin-top:8px">Nous restons à votre disposition pour tout renseignement complémentaire.</p>
 <p style="margin-top:24px">Le syndic,<br>P. Mercier</p>
 <div class="ft" style="font-family:'Courier New',monospace">Annexe 6<span>Page 87 / 140</span></div></div>`}
-FR['f-edit']={w:1440,h:900,html:win('docket.app / dossiers / saint-denis-gabriel-peri-14 / review',rail('dos')+`<div class="rv">${dossierBar()}<div class="rv-body">
+FR['f-edit']={w:1440,h:900,html:win('docket.concept / dossiers / saint-denis-gabriel-peri-14 / review',rail('dos')+`<div class="rv">${dossierBar()}<div class="rv-body">
 <div class="docp">${dtabs(0,[1])}<div class="canvas">${scanPage(24)}
 <div class="pin sig" style="left:468px;top:470px">${ic('pencil',12,'#fff',2)}Editing</div>
 ${fmap(59,6)}${pager(87,140)}</div></div>
@@ -427,7 +427,7 @@ ${fr('chk','Lead (CREP)','Present, common areas','','Diag. p. 14','','txt')}
 
 /* ---- 4. Conflict across two documents ---- */
 const SNIP=(doc,pg,date,who,html,newer)=>`<div class="card" style="margin:0 24px 16px;box-shadow:var(--e-1)"><div style="display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--outline-var);font:var(--label-m)">${ic('file',16)}<b style="font:var(--title-s)">${doc}</b><span class="muted mono" style="font-weight:400">p. ${pg}</span>${newer?'<span class="badge b-proc" style="height:20px;margin-left:4px">Newer</span>':''}<span class="muted" style="margin-left:auto;font-weight:400">${who} · ${date}</span></div><div style="padding:16px 24px 20px;font:400 13px/21px 'Plex Serif',serif;color:var(--doc);text-align:justify">${html}</div></div>`;
-FR['f-conflict']={w:1440,h:900,html:win('docket.app / dossiers / saint-denis-gabriel-peri-14 / review',rail('dos')+`<div class="rv">${dossierBar()}<div class="rv-body">
+FR['f-conflict']={w:1440,h:900,html:win('docket.concept / dossiers / saint-denis-gabriel-peri-14 / review',rail('dos')+`<div class="rv">${dossierBar()}<div class="rv-body">
 <div class="docp"><div class="dtabs"><div class="dtab act">${ic('split',16)}Comparing 2 sources</div><span style="font:var(--body-s);color:var(--on-surface-var);margin-left:8px">Occupancy</span><div class="btn btn-text sm" style="margin-left:auto">Exit compare<kbd>Esc</kbd></div></div>
 <div class="canvas" style="padding-top:24px">
 ${SNIP('Cahier des conditions de vente',9,'12 Jun 2026','Me Hélène Garnier, lawyer',`<p style="margin-bottom:8px"><b>DÉSIGNATION DES BIENS.</b> Dans un ensemble immobilier sis à Saint-Denis (93200), 14 rue Gabriel Péri, cadastré section AB n° 112 : le lot numéro trois (3), soit au deuxième étage, un appartement de deux pièces principales.</p><p><b>OCCUPATION.</b> <mark class="hv">Les biens et droits immobiliers sont vendus libres de toute occupation</mark>, selon les déclarations du débiteur saisi.</p>`)}
@@ -451,7 +451,7 @@ ${fr('nf','Cellar','Not in these documents','','—','','none')}
 
 /* ---- 5. Comments on a fact ---- */
 const CMT=(k,time,body,extra='')=>`<div style="display:flex;gap:12px;padding:12px 0">${av(k,'sm')}<div style="flex:1"><div style="font:var(--label-l)">${AV[k][1]} <span class="muted" style="font:var(--body-s);margin-left:4px">${time}</span></div><div style="font:var(--body-m);margin-top:2px">${body}</div>${extra}</div></div>`;
-FR['f-comments']={w:1440,h:900,html:win('docket.app / dossiers / saint-denis-gabriel-peri-14 / review',rail('dos')+`<div class="rv">${dossierBar()}<div class="rv-body">
+FR['f-comments']={w:1440,h:900,html:win('docket.concept / dossiers / saint-denis-gabriel-peri-14 / review',rail('dos')+`<div class="rv">${dossierBar()}<div class="rv-body">
 <div class="docp">${dtabs(1)}<div class="canvas"><div class="page" style="top:24px;height:900px"><div class="hd">Procès-verbal descriptif complémentaire<br>Me Antoine Duval · Commissaire de justice · Saint-Denis</div>
 <p>L'an deux mille vingt-six et le trois octobre, à dix heures,</p><p>À la requête de la société BANQUE HEXAGONE SA, société anonyme, poursuites et diligences de ses représentants légaux, ayant pour avocat Maître Hélène Garnier, avocat au barreau de la Seine-Saint-Denis,</p>
 <p>Nous, Antoine Duval, commissaire de justice, nous sommes transporté au 14 rue Gabriel Péri à Saint-Denis (93200), deuxième étage, porte droite, où étant, nous avons procédé aux constatations suivantes.</p>
@@ -478,7 +478,7 @@ ${fr('nf','Lease type','Not in these documents','','—','','none')}
 
 /* ---- 6. Hand-off dialog ---- */
 const PERSON=(k,role,load,sel)=>`<div style="display:flex;gap:12px;align-items:center;height:56px;padding:0 12px;border-radius:var(--r-sm);${sel?'background:var(--primary-container);':''}">${av(k)}<div style="flex:1"><div style="font:var(--title-s)">${AV[k][1]}</div><div style="font:var(--body-s);color:var(--on-surface-var)">${role}</div></div><span style="font:var(--body-s);color:var(--on-surface-var)">${load}</span>${sel?ic('check',18,'#1F3A5F',2):'<span style="width:18px"></span>'}</div>`;
-FR['f-handoff']={w:1440,h:900,html:win('docket.app / dossiers / saint-denis-gabriel-peri-14 / review',rail('dos')+`<div class="rv">${dossierBar()}<div class="rv-body">
+FR['f-handoff']={w:1440,h:900,html:win('docket.concept / dossiers / saint-denis-gabriel-peri-14 / review',rail('dos')+`<div class="rv">${dossierBar()}<div class="rv-body">
 <div class="docp">${dtabs(0,[1])}<div class="canvas">${page12('hl',-118)}${fmap(7.6,6)}${pager(12,140)}</div></div>
 <div class="fp">${fpTabs()}${fhead('need',{n:3,v:18,c:4})}<div class="flist">${grp('Occupancy','2')}${fr('cf','Occupancy','Occupied by a tenant','Waiting on Camille','PV p. 4','','txt')}${fr('nf','Lease type','Not in these documents','','—','','none')}${grp('Property','1')}${fr('nf','Cellar','Not in these documents','','—','','none')}</div>${keysBar()}</div></div></div>
 <div class="scrim"></div>
@@ -494,7 +494,7 @@ FR['f-handoff']={w:1440,h:900,html:win('docket.app / dossiers / saint-denis-gabr
 const DK=`<span class="avatar sm" style="background:var(--primary)">${LOGO(24).replace('rx="7"','rx="12"')}</span>`;
 const HE=(who,name,time,body,detail='',sel)=>`<div style="display:flex;gap:12px;padding:12px;border-radius:var(--r-md);${sel?'background:#F3F6FA;box-shadow:inset 0 0 0 1.5px var(--primary);':''}position:relative">${who}<div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:var(--label-l)">${name}</span><span class="muted" style="font:var(--body-s);margin-left:auto" class="mono">${time}</span></div><div style="font:var(--body-m);margin-top:2px">${body}</div>${detail}</div></div>`;
 const DIFF=(a,b)=>`<div style="display:flex;gap:8px;align-items:center;margin-top:8px;font:var(--data);font-weight:400"><span style="text-decoration:line-through;color:var(--on-surface-var)">${a}</span>${ic('chevr',14,'#5C5F66')}<span style="background:var(--primary-container);color:var(--on-primary-container);padding:0 6px;border-radius:4px">${b}</span></div>`;
-FR['f-history']={w:1440,h:900,html:win('docket.app / dossiers / saint-denis-gabriel-peri-14 / history',rail('dos')+`<div class="rv">${dossierBar()}<div class="rv-body">
+FR['f-history']={w:1440,h:900,html:win('docket.concept / dossiers / saint-denis-gabriel-peri-14 / history',rail('dos')+`<div class="rv">${dossierBar()}<div class="rv-body">
 <div class="docp">${dtabs(0,[1])}<div class="canvas">${scanPage(24).replace('class="hs"','class="hv"')}${fmap(59,6)}${pager(87,140)}</div></div>
 <div class="fp">${fpTabs('hist')}<div style="padding:16px 24px 8px;display:flex;gap:8px"><span class="chip on">Everything</span><span class="chip">People</span><span class="chip">Docket</span><span class="chip">Changed values</span></div>
 <div class="flist" style="padding:0 12px">
@@ -511,7 +511,7 @@ ${HE(av('im','sm'),'Inès Marchetti','17:58','Added 4 documents')}
 
 /* ---- 8. Export: one-page investor summary ---- */
 const SF=(l,v,src,flag)=>`<div style="padding:7px 0;border-bottom:1px solid #ECECEC;display:flex;gap:8px"><div style="flex:1"><div style="font:500 8px/11px var(--font-body);color:#6B6E75;text-transform:uppercase;letter-spacing:.4px">${l}</div><div style="font:500 11px/15px var(--font-body);font-variant-numeric:tabular-nums;color:#15171C;margin-top:1px">${v}${flag?' <span style="font:600 8px/1 var(--font-body);color:#A63E17;background:#FDE3D7;padding:2px 4px;border-radius:3px;vertical-align:1px">UNVERIFIED</span>':''}</div></div><div style="font:400 8px/11px var(--font-mono);color:#6B6E75;padding-top:12px">${src}</div></div>`;
-FR['f-export']={w:1440,h:900,html:win('docket.app / dossiers / saint-denis-gabriel-peri-14 / export',rail('exp')+`<div class="rv">${dossierBar({noExport:1,badge:'<span class="badge b-review"><i></i>2 left to check</span>'})}<div class="rv-body">
+FR['f-export']={w:1440,h:900,html:win('docket.concept / dossiers / saint-denis-gabriel-peri-14 / export',rail('exp')+`<div class="rv">${dossierBar({noExport:1,badge:'<span class="badge b-review"><i></i>2 left to check</span>'})}<div class="rv-body">
 <div class="docp" style="width:840px;align-items:center;justify-content:flex-start;padding-top:28px">
 <div style="width:540px;height:764px;background:#fff;box-shadow:var(--e-2);padding:36px 40px;position:relative">
 <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1F3A5F;padding-bottom:12px"><div><div style="font:500 8px/12px var(--font-body);letter-spacing:.6px;text-transform:uppercase;color:#6B6E75">Investor summary · Judicial auction</div><div style="font:600 17px/22px var(--font-body);margin-top:4px">Lot 3 · 14 rue Gabriel Péri, 93200 Saint-Denis</div><div style="font:400 9px/13px var(--font-body);color:#5C5F66;margin-top:2px">Apt T2 · 46.20 m² Carrez · 2nd floor · TJ Bobigny · RG n° 26/00412</div></div>${LOGO(22)}</div>
@@ -542,7 +542,7 @@ ${[['Page reference beside every fact',1],['Risks to weigh',1],['Open questions 
 /* ---- 9. Processing (honest progress) ---- */
 const FILEROW=(name,pages,state,detail,pct,done)=>`<div style="display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--outline-var)">${ic('file',20,'#5C5F66')}<div style="flex:1"><div style="display:flex;gap:8px;align-items:baseline"><span style="font:var(--title-s)">${name}</span><span class="mono muted" style="font-size:12px">${pages}</span></div><div style="display:flex;gap:12px;align-items:center;margin-top:8px"><div class="progress" style="width:240px"><i class="p-ok" style="width:${pct}%"></i></div><span style="font:var(--body-s);color:${done?'#145C38':'var(--on-surface-var)'}">${detail}</span></div></div>${state}</div>`;
 const STAGE=(n,t,s,on,done)=>`<div style="display:flex;gap:12px;align-items:flex-start;flex:1"><span style="width:24px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:600 12px/1 var(--font-mono);${done?'background:var(--primary);color:#fff':on?'border:2px solid var(--primary);color:var(--primary)':'border:1.5px solid var(--outline);color:var(--on-surface-var)'}">${done?ic('check',14,'#fff',2.5):n}</span><div><div style="font:var(--title-s);color:${on||done?'var(--on-surface)':'var(--on-surface-var)'}">${t}</div><div style="font:var(--body-s);color:var(--on-surface-var);margin-top:2px">${s}</div></div></div>`;
-FR['f-processing']={w:1440,h:900,html:win('docket.app / dossiers / pantin-jean-jaures-41',side('dos')+`<div class="main">
+FR['f-processing']={w:1440,h:900,html:win('docket.concept / dossiers / pantin-jean-jaures-41',side('dos')+`<div class="main">
 <div class="top-bar" style="padding-left:24px"><div class="ttl"><div class="crumb">Dossiers ${ic('chevr',12)} Commercial lease</div><h1>41 avenue Jean Jaurès, Pantin</h1></div><div class="meta"><span class="badge b-proc">Processing</span><span class="sep"></span><span>Retail unit · 118 m² · added by Thomas Nguyen, 2 min ago</span></div><div class="r"><div class="btn btn-outlined">${ic('plus',18)}Add files</div></div></div>
 <div style="display:flex;flex:1;min-height:0">
 <div style="flex:1;padding:32px 40px">
@@ -564,7 +564,7 @@ ${grp('Amendment 2')}${fr2('chk','New rent','€31,200 a year','Handwritten','Av
 </div></div>`)};
 
 /* ---- 10. Scanned page failed ---- */
-FR['f-scan']={w:1440,h:900,html:win('docket.app / dossiers / aubervilliers-tilleuls-8 / review',rail('dos')+`<div class="rv"><div class="top-bar"><div class="icon-btn">${ic('back',20)}</div><div class="ttl"><div class="crumb">Dossiers ${ic('chevr',12)} Judicial auction</div><h1>8 allée des Tilleuls, Aubervilliers</h1></div><div class="meta"><span class="badge b-review"><i></i>Needs review</span><span class="sep"></span><span>TJ Bobigny · RG 26/00377</span><span class="sep"></span><span>Hearing <b style="color:var(--on-surface);font-weight:500">4 Feb 2027</b>, in 62 days</span></div><div class="r"><div class="stack">${av('im','sm')}</div><div class="btn btn-outlined">${ic('share',18)}Share</div><div class="btn btn-filled">${ic('dl',18)}Export summary</div></div></div><div class="rv-body">
+FR['f-scan']={w:1440,h:900,html:win('docket.concept / dossiers / aubervilliers-tilleuls-8 / review',rail('dos')+`<div class="rv"><div class="top-bar"><div class="icon-btn">${ic('back',20)}</div><div class="ttl"><div class="crumb">Dossiers ${ic('chevr',12)} Judicial auction</div><h1>8 allée des Tilleuls, Aubervilliers</h1></div><div class="meta"><span class="badge b-review"><i></i>Needs review</span><span class="sep"></span><span>TJ Bobigny · RG 26/00377</span><span class="sep"></span><span>Hearing <b style="color:var(--on-surface);font-weight:500">4 Feb 2027</b>, in 62 days</span></div><div class="r"><div class="stack">${av('im','sm')}</div><div class="btn btn-outlined">${ic('share',18)}Share</div><div class="btn btn-filled">${ic('dl',18)}Export summary</div></div></div><div class="rv-body">
 <div class="docp"><div class="dtabs"><div class="dtab act">${ic('file',16)}Cahier des conditions de vente<span class="pg">96 p.</span><span class="wd"></span></div><div class="dtab">${ic('file',16)}PV descriptif<span class="pg">18 p.</span></div><div class="dtab">${ic('file',16)}État hypothécaire<span class="pg">7 p.</span></div></div>
 <div class="canvas">
 <div class="page" style="top:24px;height:804px;background:#E9E7E1;filter:blur(1.1px) contrast(.55) brightness(1.04);transform:rotate(1.6deg);font-family:'Courier New',monospace;font-size:11.5px;line-height:18px;color:#6E6C66;text-align:left">
@@ -586,7 +586,7 @@ ${fr('todo','Starting bid','€95,000','','p. 11')}${fr('todo','Deposit to bid',
 </div>${keysBar()}</div></div></div>`)};
 
 /* ---- 11. Empty workspace ---- */
-FR['f-empty']={w:1440,h:900,html:win('docket.app / atelier-lenoir / dossiers',side('dos',{need:0,dos:0,views:false},['Atelier Lenoir','Acquisitions · 2 people'])+`<div class="main">
+FR['f-empty']={w:1440,h:900,html:win('docket.concept / atelier-lenoir / dossiers',side('dos',{need:0,dos:0,views:false},['Atelier Lenoir','Acquisitions · 2 people'])+`<div class="main">
 <div class="phead"><div><h1>Dossiers</h1><p>Nothing here yet</p></div></div>
 <div style="flex:1;display:flex;align-items:center;justify-content:center;padding-bottom:48px">
 <div style="width:640px;text-align:center">
@@ -609,7 +609,7 @@ ${[[32,'#E8612C'],[60,'#1F3A5F'],[88,'#1F3A5F']].map(([y,c],i)=>`<rect x="164" y
 </div></div></div>`)};
 
 /* ---- 12. Viewer permissions ---- */
-FR['f-viewer']={w:1440,h:900,html:win('docket.app / dossiers / saint-denis-gabriel-peri-14 / review',rail('dos').replace(av('im','sm'),av('jm','sm'))+`<div class="rv">${dossierBar({viewer:1})}<div class="rv-body">
+FR['f-viewer']={w:1440,h:900,html:win('docket.concept / dossiers / saint-denis-gabriel-peri-14 / review',rail('dos').replace(av('im','sm'),av('jm','sm'))+`<div class="rv">${dossierBar({viewer:1})}<div class="rv-body">
 <div class="docp">${dtabs(0,[1])}<div class="canvas">${page12('hv',-118)}${fmap(7.6,6)}${pager(12,140)}</div></div>
 <div class="fp">${fpTabs()}
 <div class="banner banner-info" style="margin:16px 24px 0">${ic('eye',20)}<div style="flex:1"><b>You can view this dossier</b>To check or change facts, ask Inès Marchetti for reviewer access.</div><div class="btn btn-outlined sm" style="align-self:center">Ask Inès</div></div>

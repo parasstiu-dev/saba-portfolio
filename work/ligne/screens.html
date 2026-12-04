@@ -208,7 +208,7 @@ const S={};
 /* 01 · Today, normal day: the app almost disappears */
 S['today-normal']=()=>`<div class="scr">${sb('07:58')}
 <div class="body">
- <div class="top-bar">${wm()}<span class="grow"></span><span class="t-ll var">Tue 9 Dec</span><span class="icon-btn">${ic('bell')}</span></div>
+ <div class="top-bar">${wm()}<span class="grow"></span><span class="t-ll var">Tue 8 Dec</span><span class="icon-btn">${ic('bell')}</span></div>
  <div class="pad" style="margin-top:96px">
   <div class="row" style="gap:8px">${ic('home',20)}<span class="t-ll">Home</span>${ic('arrow',16,'opacity:.5')}${ic('brief',20)}<span class="t-ll">Work</span></div>
   <div class="disp" style="font-size:88px;line-height:84px;margin-top:20px;letter-spacing:0">On time.</div>
@@ -230,7 +230,7 @@ S['today-normal']=()=>`<div class="scr">${sb('07:58')}
 /* 02 · Today, strike day: loud, answer-first */
 S['today-strike']=()=>`<div class="scr dark">${sb('07:31','#fff')}
 <div class="body">
- <div class="top-bar">${wm()}<span class="grow"></span><span class="t-ll var">Thu 5 Dec</span><span class="icon-btn">${ic('bell')}</span></div>
+ <div class="top-bar">${wm()}<span class="grow"></span><span class="t-ll var">Thu 10 Dec</span><span class="icon-btn">${ic('bell')}</span></div>
  <div class="pad" style="margin-top:12px">
   <div class="row" style="gap:8px"><span class="badge badge-strike">Strike</span>${lb('rer','B','sm')}<span class="t-ll">1 train in 3</span><span class="grow"></span><span class="t-bs var mono">since 06:30</span></div>
   <div class="t-ll var" style="margin-top:28px">Home → Work · be there by <span class="mono">09:00</span></div>
@@ -367,9 +367,9 @@ return `<div class="scr">${sb('17:42')}
 /* 07 · Strike announced for tomorrow (evening before) */
 S['tomorrow']=()=>`<div class="scr">${sb('20:14')}
 <div class="body">
- <div class="top-bar">${wm()}<span class="grow"></span><span class="t-ll var">Wed 4 Dec</span><span class="icon-btn">${ic('bell')}</span></div>
+ <div class="top-bar">${wm()}<span class="grow"></span><span class="t-ll var">Wed 9 Dec</span><span class="icon-btn">${ic('bell')}</span></div>
  <div class="pad" style="margin-top:20px">
-  <div class="row" style="gap:8px"><span class="badge badge-strike">Strike tomorrow</span><span class="t-ll var">Thu 5 Dec</span></div>
+  <div class="row" style="gap:8px"><span class="badge badge-strike">Strike tomorrow</span><span class="t-ll var">Thu 10 Dec</span></div>
   <div class="disp" style="font-size:48px;line-height:48px;margin-top:16px">RER B: 1 train in 3</div>
   <div class="t-bm var" style="margin-top:8px">From <span class="mono">06:30</span> to <span class="mono">20:00</span>. Operator forecast, published today at <span class="mono">17:00</span>.</div>
  </div>
@@ -517,7 +517,7 @@ S['offline']=()=>`<div class="scr">${sb('08:19','#111',true)}
 /* 13 · Last train home */
 S['last-train']=()=>`<div class="scr dark">${sb('00:09','#fff')}
 <div class="body">
- <div class="top-bar">${wm()}<span class="grow"></span><span class="t-ll var">Sat 13 Dec</span><span class="icon-btn">${ic('bell')}</span></div>
+ <div class="top-bar">${wm()}<span class="grow"></span><span class="t-ll var">Sat 12 Dec</span><span class="icon-btn">${ic('bell')}</span></div>
  <div class="pad" style="margin-top:24px">
   <div class="t-ll var">Nation → Home</div>
   <div class="disp" style="font-size:64px;line-height:60px;margin-top:12px">Last train<br>home</div>
@@ -581,7 +581,7 @@ S['journey']=()=>`<div class="scr">${sb('07:57')}
 
 /* ========================== GLANCE SURFACES ========================== */
 S['lock-push']=()=>`<div class="scr" style="color:#fff"><div class="wall"></div>${sb('06:30','#fff')}
-<div class="ls-date">Thursday 5 December</div><div class="ls-time">06:30</div>
+<div class="ls-date">Thursday 10 December</div><div class="ls-time">06:30</div>
 <div style="position:absolute;left:12px;right:12px;top:520px">
  <div class="notif" style="background:rgba(30,30,34,.72)">${appicon(38)}
   <div class="grow">
@@ -593,7 +593,7 @@ S['lock-push']=()=>`<div class="scr" style="color:#fff"><div class="wall"></div>
 <div class="ls-bottom"><span>${ic('torch',22)}</span><span>${ic('cam',22)}</span></div>${hb('#fff')}</div>`;
 
 S['lock-live']=()=>`<div class="scr" style="color:#fff"><div class="wall"></div>${sb('07:55','#fff')}
-<div class="ls-date">Thursday 5 December</div><div class="ls-time">07:55</div>
+<div class="ls-date">Thursday 10 December</div><div class="ls-time">07:55</div>
 <div style="position:absolute;left:12px;right:12px;top:540px">
  <div class="la">
   <div class="row" style="gap:10px">${appicon(28)}<span style="font:600 15px/20px var(--font-body)" class="grow">Plan B to work</span><span style="font:400 13px/16px var(--font-body);color:#B9B9B0">Arrive</span><span class="mono" style="font:700 17px/20px var(--font-mono)">08:52–08:59</span></div>
