@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ligne · screens and boards (self-initiated concept, Saba Looalian)</title>
+<link rel="stylesheet" href="../ensemble/tokens.css">
+<style>
+/* ===== Ligne local layer (reads Ensemble tokens; data-brand="ligne") ===== */
+:root{--yel:#FFE14D;--ink:#111111;--blu:#3D5AFE;--board:#ECECEC}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--board)}
+body{font:var(--body-m);color:var(--on-surface);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+.mono{font-family:var(--font-mono);font-feature-settings:"tnum" 1,"zero" 0}
+.disp{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.t-dl{font:var(--display-l)} .t-dm{font:var(--display-m)} .t-ds{font:var(--display-s)}
+.t-hl{font:var(--headline-l)} .t-hm{font:var(--headline-m)} .t-hs{font:var(--headline-s)}
+.t-tl{font:var(--title-l)} .t-tm{font:var(--title-m)} .t-ts{font:var(--title-s)}
+.t-bl{font:var(--body-l)} .t-bm{font:var(--body-m)} .t-bs{font:var(--body-s)}
+.t-ll{font:var(--label-l)} .t-lm{font:var(--label-m)} .t-ls{font:var(--label-s)}
+.mono{font-family:var(--font-mono)!important}
+.caps{text-transform:uppercase;letter-spacing:1.2px}
+.var{color:var(--on-surface-var)}
+.row{display:flex;align-items:center}
+.col{display:flex;flex-direction:column}
+.grow{flex:1}
+.ic{flex:none;display:block}
+.mk{background:var(--yel);color:var(--ink);padding:0 4px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* ---- screen + device ---- */
+.scr{position:relative;width:390px;height:844px;overflow:hidden;background:var(--surface);color:var(--on-surface);flex:none}
+.dark{--surface:#111111;--surface-dim:#1A1A18;--surface-container:#222220;--surface-high:#2E2E2B;
+  --on-surface:#FFFFFF;--on-surface-var:#B9B9B0;--outline:#4A4A45;--outline-var:#2C2C29}
+.device{flex:none;width:fit-content;padding:11px;border-radius:66px;background:#0B0B0B;box-shadow:0 0 0 1.5px #3B3B38,0 30px 60px rgba(0,0,0,.28),0 10px 20px rgba(0,0,0,.18)}
+.device .scr{border-radius:55px}
+.island{position:absolute;top:11px;left:50%;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000;z-index:60}
+.sb{position:absolute;top:0;left:0;right:0;height:54px;padding:18px 30px 0 46px;display:flex;justify-content:space-between;align-items:flex-start;z-index:50;font:600 16px/20px var(--font-body);letter-spacing:-.2px}
+.sb .r{display:flex;gap:6px;align-items:center;padding-top:2px}
+.hb{position:absolute;bottom:8px;left:50%;width:136px;height:5px;margin-left:-68px;border-radius:3px;background:currentColor;z-index:50}
+.nosb .sb,.nosb .island,.nosb .hb{display:none}
+.body{position:absolute;top:54px;left:0;right:0;bottom:0;display:flex;flex-direction:column}
+.pad{padding-left:24px;padding-right:24px}
+
+/* ---- top bar / nav ---- */
+.top-bar{height:56px;display:flex;align-items:center;gap:8px;padding:0 12px 0 24px;flex:none}
+.top-bar.back{padding-left:4px}
+.wm{font:700 24px/24px var(--font-display);letter-spacing:1.5px;text-transform:uppercase;position:relative;padding-bottom:2px}
+.wm i{position:absolute;left:0;right:0;bottom:-5px;height:4px;background:linear-gradient(90deg,var(--yel) 0 30%,transparent 30% 42%,var(--yel) 42% 100%)}
+.icon-btn{width:48px;height:48px;border-radius:24px;display:grid;place-items:center;flex:none;color:var(--on-surface)}
+.nav-bar{position:absolute;left:0;right:0;bottom:0;height:84px;padding:8px 8px 0;display:flex;background:var(--surface);border-top:1px solid var(--outline-var);z-index:20}
+.nav-bar .it{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:52px;font:var(--label-s);color:var(--on-surface-var)}
+.nav-bar .it .pill{width:56px;height:30px;border-radius:15px;display:grid;place-items:center}
+.nav-bar .it.on{color:var(--on-surface);font-weight:600}
+.nav-bar .it.on .pill{background:var(--primary-container);color:var(--ink)}
+
+/* ---- components ---- */
+.btn{height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 16px/24px var(--font-body);flex:none;white-space:nowrap}
+.btn-filled{background:var(--yel);color:var(--ink)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-tonal{background:var(--surface-container);color:var(--on-surface)}
+.btn-outlined{border:1.5px solid var(--on-surface);color:var(--on-surface)}
+.btn-text{color:var(--on-surface);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.btn.grow{flex:1}
+.btn-sm{height:40px;border-radius:20px;font:600 14px/20px var(--font-body);padding:0 16px}
+.chip{height:32px;padding:0 12px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;font:var(--label-l);border:1.5px solid var(--outline);white-space:nowrap}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dark .chip.on{background:#fff;color:var(--ink);border-color:#fff}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:4px;font:700 11px/16px var(--font-body);letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap}
+.badge-strike{background:var(--yel);color:var(--ink)}
+.badge-ink{background:var(--ink);color:#fff}
+.badge-line{border:1.5px solid currentColor}
+.card{border-radius:16px;background:var(--surface-dim)}
+.list-row{display:flex;align-items:center;gap:16px;min-height:56px;padding:8px 0}
+.divider{height:1px;background:var(--outline-var)}
+.banner{border-radius:12px;padding:12px 16px;display:flex;gap:12px;align-items:flex-start}
+.banner-warning{background:var(--yel);color:var(--ink)}
+.banner-info{background:var(--secondary-container);color:#0A1A7A}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:28px 28px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.18);z-index:30}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--outline);margin:8px auto 0}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:25}
+.toggle{width:52px;height:32px;border-radius:16px;background:var(--surface-high);border:2px solid var(--outline);position:relative;flex:none}
+.toggle::after{content:"";position:absolute;top:6px;left:6px;width:16px;height:16px;border-radius:50%;background:var(--on-surface-var)}
+.toggle.on{background:var(--ink);border-color:var(--ink)}
+.toggle.on::after{left:24px;top:2px;width:24px;height:24px;background:var(--yel)}
+.toggle.on::before{content:"";position:absolute;z-index:2;left:31px;top:9px;width:9px;height:5px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg)}
+.stepper{display:flex;align-items:center;border:1.5px solid var(--outline);border-radius:24px;height:48px}
+.stepper span{width:48px;height:44px;display:grid;place-items:center}
+
+/* line badges: shape = mode, label = line. Monochrome on purpose. */
+.lb{display:inline-grid;place-items:center;flex:none;font:700 15px/1 var(--font-body);background:var(--ink);color:#fff;letter-spacing:0}
+.dark .lb,.lb.inv{background:#fff;color:var(--ink)}
+.dark .light .lb{background:var(--ink);color:#fff}
+.dark .light .lb.ghost{background:transparent;color:inherit}
+.lb.metro{width:28px;height:28px;border-radius:50%}
+.lb.rer{width:28px;height:28px;border-radius:5px}
+.lb.bus{height:24px;min-width:40px;padding:0 6px;border-radius:12px;font-size:13px}
+.lb.sm.metro,.lb.sm.rer{width:22px;height:22px;font-size:12px}
+.lb.sm.rer{border-radius:4px}
+.lb.lg.metro,.lb.lg.rer{width:40px;height:40px;font-size:21px}
+.lb.lg.rer{border-radius:7px}
+.lb.xl.metro,.lb.xl.rer{width:56px;height:56px;font-size:30px}
+.lb.xl.rer{border-radius:10px}
+.lb.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+
+/* service slots: one slot = one scheduled train. filled = runs, hollow = cancelled. */
+.slots{display:flex;gap:3px;align-items:center}
+.slots i{display:block;width:14px;height:8px;border-radius:2px;background:currentColor}
+.slots i.x{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.45}
+.slots i.q{background:transparent;border:1.5px dotted currentColor;opacity:.8}
+.slots.big i{width:20px;height:12px;border-radius:3px}
+.slots.big i.x{box-shadow:inset 0 0 0 2px currentColor}
+.slots.sm i{width:8px;height:6px;border-radius:1.5px;gap:2px}
+.slots.sm{gap:2px}
+
+/* range bars */
+.axis{position:relative;height:20px}
+.rbar{position:absolute;height:12px;border-radius:6px}
+
+/* ---- lock screen / home screen ---- */
+.wall{position:absolute;inset:0;background:
+  radial-gradient(120% 70% at 20% 10%,#2b3a8f 0%,rgba(43,58,143,0) 60%),
+  radial-gradient(90% 60% at 90% 80%,#3a2f6b 0%,rgba(58,47,107,0) 60%),
+  linear-gradient(170deg,#141a3a 0%,#0b0d1a 60%,#090909 100%)}
+.wall2{position:absolute;inset:0;background:
+  radial-gradient(100% 60% at 80% 0%,#4a5fe0 0%,rgba(74,95,224,0) 60%),
+  radial-gradient(80% 50% at 0% 100%,#1c2a6b 0%,rgba(28,42,107,0) 70%),
+  linear-gradient(180deg,#26306e 0%,#151a3d 100%)}
+.ls-date{position:absolute;top:76px;left:0;right:0;text-align:center;font:600 19px/24px var(--font-body);color:rgba(255,255,255,.9)}
+.ls-time{position:absolute;top:96px;left:0;right:0;text-align:center;font:600 100px/104px var(--font-body);letter-spacing:-2px;color:rgba(255,255,255,.94)}
+.notif{border-radius:22px;background:rgba(36,36,40,.62);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);color:#fff;padding:12px 14px;display:flex;gap:10px}
+.appicon{flex:none;border-radius:22%;background:#111;position:relative;overflow:hidden}
+.appicon b{position:absolute;left:18%;right:18%;top:46%;height:12%;background:linear-gradient(90deg,var(--yel) 0 38%,transparent 38% 54%,var(--yel) 54% 100%);border-radius:1px}
+.la{border-radius:24px;background:#0E0E0E;color:#fff;padding:16px}
+.ls-bottom{position:absolute;bottom:40px;left:46px;right:46px;display:flex;justify-content:space-between}
+.ls-bottom span{width:50px;height:50px;border-radius:50%;background:rgba(40,40,44,.55);backdrop-filter:blur(20px);display:grid;place-items:center;color:#fff}
+
+/* ---- boards ---- */
+.board{position:relative;overflow:hidden}
+.bt{font:700 13px/16px var(--font-body);letter-spacing:1.6px;text-transform:uppercase}
+.ann{font:500 14px/20px var(--font-body)}
+.annline{position:absolute;border-top:1.5px solid var(--ink)}
+.tag{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:14px;font:600 13px/16px var(--font-body);background:#fff;color:var(--ink)}
+</style>
+</head>
+<body data-brand="ligne">
+<div id="root"></div>
+<script>
+/* ========================== icons (24 grid, 1.75 stroke) ========================== */
+const P={
+walk:'<circle cx="13.5" cy="4.5" r="1.75"/><path d="M10 21l2.2-6.2 3 3V21"/><path d="M7.5 12.5l2.5-4 4 .8 2 3.2h2.5"/><path d="M12.2 14.8l-1.6-5.5"/>',
+rain:'<path d="M7 14.5a4 4 0 0 1 .3-8 5 5 0 0 1 9.6 1.4 3.4 3.4 0 0 1 .1 6.6z"/><path d="M8.5 18l-1 2.5M12.5 18l-1 2.5M16.5 18l-1 2.5"/>',
+bike:'<circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16l3.5-7h6l3.5 7M9 9l3.5 7h-7M13 6h3l-1 3"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+alert:'<path d="M12 3.8L2.8 20h18.4z"/><path d="M12 10v4.5M12 17.3v.2"/>',
+nosig:'<path d="M3.5 3.5l17 17"/><path d="M8.6 16.2a5 5 0 0 1 5.6-.9M5.2 12.8a10 10 0 0 1 4.3-2.4M18.8 12.8a10 10 0 0 0-2.6-1.8M1.8 9.4a15 15 0 0 1 4.6-2.9M22.2 9.4A15 15 0 0 0 11 5.3"/><path d="M12 19.8v.2"/>',
+bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+chev:'<path d="M9.5 5.5L16 12l-6.5 6.5"/>',
+back:'<path d="M15 5.5L8.5 12l6.5 6.5"/>',
+close:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.2"/>',
+lift:'<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M12 3v18"/><path d="M6.5 10.5L8 8.5l1.5 2M14.5 13.5l1.5 2 1.5-2"/>',
+flag:'<path d="M5.5 21V4M5.5 4.5h12l-2.5 4 2.5 4h-12"/>',
+home:'<path d="M4 11l8-7 8 7v9.5H4z"/><path d="M10 20.5V15h4v5.5"/>',
+brief:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5h6v2M3 12.5h18"/>',
+moon:'<path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z"/>',
+pulse:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+lines:'<path d="M4 6.5h16M4 12h16M4 17.5h16"/><circle cx="8" cy="6.5" r="1.6" fill="currentColor"/><circle cx="15" cy="12" r="1.6" fill="currentColor"/><circle cx="10" cy="17.5" r="1.6" fill="currentColor"/>',
+route:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+crowd:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.3"/><path d="M3 20a6 6 0 0 1 12 0M15.5 20a4.5 4.5 0 0 1 6-4.2"/>',
+refresh:'<path d="M19.5 11A7.5 7.5 0 0 0 6 6.8L4.5 8.5M4.5 4.5v4h4M4.5 13A7.5 7.5 0 0 0 18 17.2l1.5-1.7M19.5 19.5v-4h-4"/>',
+arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+pin:'<path d="M12 21s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+minus:'<path d="M5 12h14"/>',
+share:'<path d="M12 3.5v11M7.5 8L12 3.5 16.5 8"/><path d="M5 12.5V20h14v-7.5"/>',
+up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+x2:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+dots:'<circle cx="5.5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor"/>',
+torch:'<path d="M8 3h8v4l-2 3v11h-4V10L8 7z"/><path d="M12 13v2"/>',
+cam:'<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+};
+const ic=(n,s=24,st='',w=1.75)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" style="${st}">${P[n]}</svg>`;
+
+/* ========================== building blocks ========================== */
+const sysIcons=(c)=>`<span class="r">
+ <svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="8" width="3.2" height="4" rx="1" fill="${c}"/><rect x="5" y="5.5" width="3.2" height="6.5" rx="1" fill="${c}"/><rect x="10" y="3" width="3.2" height="9" rx="1" fill="${c}"/><rect x="15" y="0" width="3.2" height="12" rx="1" fill="${c}"/></svg>
+ <svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 2.2c2.4 0 4.6.9 6.3 2.4l1.2-1.3A11 11 0 0 0 8.5.4 11 11 0 0 0 1 3.3l1.2 1.3c1.7-1.5 3.9-2.4 6.3-2.4zm0 3.7c1.4 0 2.7.5 3.7 1.4l1.2-1.3a7.3 7.3 0 0 0-9.8 0l1.2 1.3c1-.9 2.3-1.4 3.7-1.4zm0 3.7c.5 0 .9.2 1.2.5L8.5 11.6 7.3 10.1c.3-.3.7-.5 1.2-.5z" fill="${c}"/></svg>
+ <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" stroke="${c}" stroke-opacity=".4" fill="none"/><rect x="2" y="2" width="17" height="9" rx="2.4" fill="${c}"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="${c}" fill-opacity=".45"/></svg></span>`;
+const sysIconsNoSig=(c)=>`<span class="r">
+ <svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="8" width="3.2" height="4" rx="1" fill="${c}" fill-opacity=".3"/><rect x="5" y="5.5" width="3.2" height="6.5" rx="1" fill="${c}" fill-opacity=".3"/><rect x="10" y="3" width="3.2" height="9" rx="1" fill="${c}" fill-opacity=".3"/><rect x="15" y="0" width="3.2" height="12" rx="1" fill="${c}" fill-opacity=".3"/></svg>
+ <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" stroke="${c}" stroke-opacity=".4" fill="none"/><rect x="2" y="2" width="12" height="9" rx="2.4" fill="${c}"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="${c}" fill-opacity=".45"/></svg></span>`;
+const sb=(t,c='#111',nosig=false)=>`<div class="island"></div><div class="sb" style="color:${c}"><span>${t}</span>${nosig?sysIconsNoSig(c):sysIcons(c)}</div>`;
+const hb=(c)=>`<div class="hb" style="color:${c}"></div>`;
+const lb=(mode,id,size='')=>`<span class="lb ${mode} ${size}" aria-label="${mode==='rer'?'RER':mode==='metro'?'Metro':'Bus'} ${id}">${id}</span>`;
+const slots=(p,cls='')=>`<span class="slots ${cls}">${[...p].map(c=>`<i class="${c==='1'?'':c==='0'?'x':'q'}"></i>`).join('')}</span>`;
+const navbar=(on=0,dark=false)=>{const its=[['pulse','Today'],['lines','Lines'],['route','Routines'],['user','You']];
+ return `<div class="nav-bar">${its.map((x,i)=>`<div class="it ${i===on?'on':''}"><span class="pill">${ic(x[0],22)}</span>${x[1]}</div>`).join('')}</div>`};
+const wm=()=>`<span class="wm">Ligne<i></i></span>`;
+const appicon=(s=38)=>`<span class="appicon" style="width:${s}px;height:${s}px"><b></b></span>`;
+
+/* ========================== SCREENS (390 x 844) ========================== */
+const S={};
+
+/* 01 · Today, normal day: the app almost disappears */
+S['today-normal']=()=>`<div class="scr">${sb('07:58')}
+<div class="body">
+ <div class="top-bar">${wm()}<span class="grow"></span><span class="t-ll var">Tue 9 Dec</span><span class="icon-btn">${ic('bell')}</span></div>
+ <div class="pad" style="margin-top:96px">
+  <div class="row" style="gap:8px">${ic('home',20)}<span class="t-ll">Home</span>${ic('arrow',16,'opacity:.5')}${ic('brief',20)}<span class="t-ll">Work</span></div>
+  <div class="disp" style="font-size:88px;line-height:84px;margin-top:20px;letter-spacing:0">On time.</div>
+  <div class="t-bl" style="margin-top:20px;max-width:320px">Leave at <span class="mono" style="font-weight:700">08:05</span>, as usual. You'll be at work by <span class="mono" style="font-weight:700">08:47</span>, 13 min early.</div>
+  <div class="row" style="gap:10px;margin-top:40px">
+   ${lb('rer','B')}<span style="flex:1;height:4px;background:var(--ink);border-radius:2px"></span>${lb('rer','A')}<span style="flex:1;height:4px;background:var(--ink);border-radius:2px"></span>${ic('brief',22)}
+  </div>
+  <div class="row t-bs var" style="margin-top:12px;justify-content:space-between"><span>Both lines running normally</span><span class="mono">Updated 07:58</span></div>
+ </div>
+ <div class="pad" style="position:absolute;left:0;right:0;bottom:108px">
+  <div class="t-lm caps var" style="margin-bottom:4px">Later today</div>
+  <div class="list-row"><span class="t-tm grow">Gym</span><span class="mono t-bm var">18:40</span><span class="t-ll" style="width:72px;text-align:right">On time</span></div>
+  <div class="divider"></div>
+  <div class="list-row"><span class="t-tm grow">Back home</span><span class="mono t-bm var">20:10</span><span class="t-ll" style="width:72px;text-align:right">On time</span></div>
+ </div>
+ ${navbar(0)}
+</div>${hb('#111')}</div>`;
+
+/* 02 · Today, strike day: loud, answer-first */
+S['today-strike']=()=>`<div class="scr dark">${sb('07:31','#fff')}
+<div class="body">
+ <div class="top-bar">${wm()}<span class="grow"></span><span class="t-ll var">Thu 5 Dec</span><span class="icon-btn">${ic('bell')}</span></div>
+ <div class="pad" style="margin-top:12px">
+  <div class="row" style="gap:8px"><span class="badge badge-strike">Strike</span>${lb('rer','B','sm')}<span class="t-ll">1 train in 3</span><span class="grow"></span><span class="t-bs var mono">since 06:30</span></div>
+  <div class="t-ll var" style="margin-top:28px">Home → Work · be there by <span class="mono">09:00</span></div>
+  <div class="disp" style="font-size:40px;line-height:40px;margin-top:8px">Leave at</div>
+  <div class="row" style="align-items:flex-end;gap:12px;margin-top:2px">
+   <span class="mono" style="font-weight:700;font-size:84px;line-height:84px;letter-spacing:-3px;color:var(--yel)">07:53</span>
+   <span class="t-ll" style="padding-bottom:12px">12 min earlier<br><span class="var" style="font-weight:400">than usual</span></span>
+  </div>
+ </div>
+ <div class="pad" style="margin-top:24px">
+  <div style="background:#fff;color:var(--ink);border-radius:20px;padding:16px 16px 14px">
+   <div class="row" style="justify-content:space-between"><span class="t-lm caps" style="font-weight:700">Plan B · best today</span><span class="row t-ls" style="gap:4px">${ic('check',16,'',2.2)}Within your limit</span></div>
+   <div class="row" style="gap:8px;margin-top:12px">${ic('walk',20)}<span class="t-bs mono">10</span>${ic('chev',14,'opacity:.4')}<span class="lb metro" style="background:var(--ink);color:#fff">12</span>${ic('chev',14,'opacity:.4')}<span class="lb metro" style="background:var(--ink);color:#fff">1</span>${ic('chev',14,'opacity:.4')}${ic('walk',20)}<span class="t-bs mono">4</span></div>
+   <div class="row" style="margin-top:12px;align-items:baseline;gap:8px"><span class="t-bm">Arrive</span><span class="mono" style="font-weight:700;font-size:22px;line-height:28px">08:52–08:59</span></div>
+  </div>
+  <div style="border:1.5px solid var(--outline);border-radius:20px;padding:14px 16px;margin-top:8px">
+   <div class="row" style="justify-content:space-between"><span class="t-lm caps var" style="font-weight:600">Usual route</span><span class="row t-ls" style="gap:4px;color:var(--yel)">${ic('alert',16)}Could pass your limit</span></div>
+   <div class="row" style="gap:8px;margin-top:10px">${lb('rer','B','sm')}${slots('100100','sm')}${ic('chev',14,'opacity:.4')}${lb('rer','A','sm')}<span class="grow"></span><span class="mono t-tm">08:50–09:25</span></div>
+  </div>
+ </div>
+ <div class="pad" style="margin-top:16px"><div class="btn btn-filled">Start Plan B</div></div>
+ <div class="row pad t-bs var" style="justify-content:center;gap:6px;margin-top:10px">${ic('refresh',14)}<span>Updated <span class="mono">07:30</span> · operator forecast + 23 rider reports</span></div>
+ ${navbar(0,true)}
+</div>${hb('#fff')}</div>`;
+
+/* 03 · Line detail: RER B, what "1 train in 3" means */
+S['line-b']=()=>{const tr=[['07:44',1,'Crowded · 9 riders'],['07:48',0],['07:52',0],['07:56',1,''],['08:00',0],['08:04',0],['08:08',1,'']];
+return `<div class="scr">
+<div style="position:absolute;top:0;left:0;right:0;height:318px;background:var(--ink);color:#fff"></div>
+${sb('07:41','#fff')}
+<div class="body">
+ <div class="top-bar back" style="color:#fff"><span class="icon-btn" style="color:#fff">${ic('back')}</span><span class="t-tm">Lines</span><span class="grow"></span><span class="icon-btn" style="color:#fff">${ic('bell')}</span></div>
+ <div class="pad" style="color:#fff;margin-top:4px">
+  <div class="row" style="gap:12px"><span class="lb rer lg inv">B</span><span class="badge badge-strike">Strike</span><span class="grow"></span><span class="t-bs mono" style="color:#B9B9B0">Updated 07:41</span></div>
+  <div class="disp" style="font-size:56px;line-height:56px;margin-top:16px">1 train in 3</div>
+  <div class="t-bm" style="color:#B9B9B0;margin-top:6px">Until <span class="mono">20:00</span> today. Every <span class="mono">12</span> min instead of <span class="mono">4</span>.</div>
+  <div style="margin-top:20px;color:var(--yel)">${slots('100100100100','big')}</div>
+  <div class="row t-bs" style="color:#B9B9B0;margin-top:8px;gap:16px"><span class="row" style="gap:6px"><i style="width:14px;height:8px;background:var(--yel);border-radius:2px"></i>runs</span><span class="row" style="gap:6px"><i style="width:14px;height:8px;box-shadow:inset 0 0 0 1.5px var(--yel);opacity:.6;border-radius:2px"></i>cancelled</span><span class="grow"></span><span>one hour, <span class="mono">07:00–08:00</span></span></div>
+ </div>
+ <div class="pad" style="margin-top:32px">
+  <div class="row" style="justify-content:space-between"><span class="t-tm">From La Plaine–Stade de France</span></div>
+  <div class="t-bs var" style="margin-top:2px">Toward Paris · operator timetable for today</div>
+  <div style="margin-top:8px">${tr.map(([t,ok,n])=>`<div class="row" style="height:44px;gap:16px;border-bottom:1px solid var(--outline-var)">
+   <span class="mono t-tm" style="width:52px;${ok?'':'text-decoration:line-through;color:#8A8A82'}">${t}</span>
+   ${ok?`<span class="t-ll grow">Runs${n?` <span class="var" style="font-weight:400">· ${n}</span>`:''}</span>${n?ic('crowd',20):''}`:`<span class="t-bm grow" style="color:#6B6B64">Cancelled</span>`}
+  </div>`).join('')}</div>
+ </div>
+ <div class="pad" style="margin-top:16px"><div class="row t-bs var" style="gap:8px">${ic('info',16)}<span>Source: operator forecast, published Wed <span class="mono">17:00</span>.</span></div></div>
+</div>${hb('#111')}</div>`};
+
+/* 04 · Plan B detail */
+S['plan-b']=()=>{const st=(icon,title,sub,time,extra='',last=false,walk=false)=>`<div class="row" style="align-items:stretch;gap:16px">
+  <div class="col" style="align-items:center;width:40px"><div style="height:40px;display:grid;place-items:center">${icon}</div>${last?'':walk?'<div style="flex:1;width:0;border-left:3px dotted var(--ink);margin:6px 0"></div>':'<div style="flex:1;width:3px;background:var(--ink);margin:4px 0;border-radius:2px"></div>'}</div>
+  <div class="grow" style="padding:8px 0 20px"><div class="row" style="justify-content:space-between;align-items:baseline"><span class="t-tm">${title}</span><span class="mono t-bm var">${time}</span></div><div class="t-bm var" style="margin-top:2px">${sub}</div>${extra}</div></div>`;
+return `<div class="scr">${sb('07:44')}
+<div class="body">
+ <div class="top-bar back"><span class="icon-btn">${ic('back')}</span><span class="t-tm">Today</span><span class="grow"></span><span class="icon-btn">${ic('share')}</span></div>
+ <div class="pad">
+  <div class="row" style="gap:8px"><span class="badge badge-ink">Plan B</span><span class="t-ll var">Home → Work</span></div>
+  <div class="row" style="margin-top:12px;align-items:flex-end;justify-content:space-between">
+   <div><div class="t-bs var">Leave</div><div class="mono" style="font:700 32px/36px var(--font-mono);letter-spacing:-1px">07:53</div></div>
+   <div style="flex:1;height:3px;background:var(--ink);margin:0 12px 16px"></div>
+   <div style="text-align:right"><div class="t-bs var">Arrive</div><div class="mono" style="font:700 32px/36px var(--font-mono);letter-spacing:-1px">08:52<span style="font-weight:400;font-size:22px">–08:59</span></div></div>
+  </div>
+  <div class="row t-bs" style="gap:6px;margin-top:8px">${ic('check',16,'',2.2)}<span>About <span class="mono">60</span> min. Within your <span class="mono">09:10</span> limit.</span></div>
+ </div>
+ <div class="divider" style="margin:20px 24px 16px"></div>
+ <div class="pad">
+  ${st(`${ic('walk',24)}`,'Walk to Front Populaire','Light rain from 07:50. Time includes it.','10 min',`<div class="row t-bs" style="gap:6px;margin-top:8px;color:var(--on-surface-var)">${ic('rain',16)}<span>Bike skipped: you turned off bikes in rain</span></div>`,false,true)}
+  ${st(lb('metro','12','lg'),'Metro 12 to Concorde','Toward Mairie d\'Issy · every 3–4 min · 13 stops','24 min',`<div class="row" style="gap:6px;margin-top:8px"><span class="chip" style="height:28px;font-size:13px">${ic('check',14,'',2.2)}Not on strike</span></div>`)}
+  ${st(lb('metro','1','lg'),'Metro 1 to La Défense','4 min change at Concorde · 10 stops','18 min',`<div class="row" style="gap:6px;margin-top:8px"><span class="chip" style="height:28px;font-size:13px">${ic('check',14,'',2.2)}Driverless, runs normally</span></div>`)}
+  ${st(`${ic('brief',24)}`,'Work','Parvis de La Défense, 4 min walk','08:52–08:59','',true)}
+ </div>
+ <div class="pad" style="position:absolute;left:0;right:0;bottom:34px;display:flex;gap:8px"><div class="btn btn-tonal" style="width:120px">Compare</div><div class="btn btn-ink grow">Start Plan B</div></div>
+</div>${hb('#111')}</div>`};
+
+/* 05 · Compare sheet: ranges against your limit */
+S['compare']=()=>{const x=t=>{const [h,m]=t.split(':').map(Number);return ((h*60+m)-(8*60+40))/50*302};
+const bar=(a,b,style)=>`<div class="rbar" style="left:${x(a)}px;width:${x(b)-x(a)}px;${style}"></div>`;
+const marks=()=>`<div style="position:absolute;top:-6px;bottom:-6px;left:${x('09:00')}px;width:${x('09:10')-x('09:00')}px;background:repeating-linear-gradient(135deg,rgba(17,17,17,.14) 0 2px,transparent 2px 6px)"></div><div style="position:absolute;top:-6px;bottom:-6px;left:${x('09:00')-1}px;border-left:2px solid var(--ink)"></div><div style="position:absolute;top:-6px;bottom:-6px;left:${x('09:10')-1}px;border-left:2px dashed var(--ink)"></div>`;
+const rowp=(name,badges,a,b,style,note,sel)=>`<div style="padding:14px 16px;border-radius:16px;margin-top:4px;${sel?'background:var(--surface-dim);box-shadow:inset 0 0 0 2px var(--ink)':''}">
+  <div class="row" style="gap:6px">${badges}<span class="t-tm" style="margin-left:6px">${name}</span><span class="grow"></span><span class="mono t-tm">${a}–${b}</span></div>
+  <div style="position:relative;height:12px;margin-top:16px;background:linear-gradient(var(--outline-var),var(--outline-var)) 0 5px/100% 2px no-repeat">${marks()}${bar(a,b,style)}</div>
+  <div class="t-bs var" style="margin-top:12px">${note}</div></div>`;
+return `<div class="scr dark"><div class="nosb" style="position:absolute;inset:0">${S['today-strike']()}</div>
+<div class="scrim" style="background:rgba(0,0,0,.6)"></div>${sb('07:33','#fff')}
+<div class="sheet light" style="top:176px;--surface:#fff;--surface-dim:#F3F3F0;--on-surface:#111;--on-surface-var:#55554F;--outline:#CACAC2;--outline-var:#E4E4DD;color:#111">
+ <div class="grab"></div>
+ <div class="row pad" style="margin-top:12px"><span class="t-tl grow">3 ways to work</span><span class="icon-btn" style="margin-right:-12px">${ic('close')}</span></div>
+ <div class="pad t-bm var">Leaving at <span class="mono">07:53</span>. Be there by <span class="mono">09:00</span>, <span class="mono">09:10</span> at the latest.</div>
+ <div style="margin:20px 8px 0">
+  <div style="position:relative;height:20px;margin:0 16px" class="t-ls var mono">${['08:45','09:00','09:15','09:30'].map(t=>`<span style="position:absolute;left:${x(t)}px;transform:translateX(-50%);${t==='09:00'?'color:#111;font-weight:700':''}">${t}</span>`).join('')}</div>
+  ${rowp('Plan B',lb('metro','12','sm')+lb('metro','1','sm'),'08:52','08:59','background:var(--ink)','Metro only. Neither line is on strike.',true)}
+  ${rowp('Plan C',lb('metro','13','sm')+lb('metro','1','sm'),'08:55','09:08','background:var(--ink)','16 min walk. Metro 13 very crowded, 31 riders say.')}
+  ${rowp('Usual',lb('rer','B','sm')+lb('rer','A','sm'),'08:50','09:25','background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 12px);box-shadow:inset 0 0 0 1.5px var(--ink)','Depends on which RER B train you catch.')}
+  <div class="row t-bs var" style="gap:16px;margin:12px 16px 0"><span class="row" style="gap:6px"><i style="width:2px;height:14px;background:#111"></i>be there by</span><span class="row" style="gap:6px"><i style="width:0;height:14px;border-left:2px dashed #111"></i>latest</span></div>
+ </div>
+ <div class="pad" style="margin-top:20px"><div class="banner" style="background:var(--surface-dim)">${ic('info',20,'flex:none')}<div class="t-bs">Ranges go from best case to worst case, if trains run as the operator forecast says. Hidden: bike, because of rain.</div></div></div>
+</div>${hb('#111')}</div>`};
+
+/* 06 · Estimate, shown honestly */
+S['estimate']=()=>{const X=t=>{const [h,m]=t.split(':').map(Number);return ((h*60+m)-(17*60+30))/120*342};
+return `<div class="scr">${sb('17:42')}
+<div class="body">
+ <div class="top-bar back"><span class="icon-btn">${ic('back')}</span><span class="t-tm">Work → Home</span><span class="grow"></span></div>
+ <div class="pad">
+  <div class="row" style="gap:10px">${lb('rer','A','lg')}<div><div class="t-tm">Stopped</div><div class="t-bs var">La Défense ↔ Charles de Gaulle–Étoile</div></div></div>
+  <div class="t-bm var" style="margin-top:24px">Trains back around</div>
+  <div class="row" style="align-items:baseline;gap:8px"><span class="mono" style="font:700 64px/68px var(--font-mono);letter-spacing:-2px">~18:30</span><span class="badge badge-line">Estimate</span></div>
+  <div class="t-bm" style="margin-top:4px">Could be <span class="mono">18:15</span> to <span class="mono">19:00</span>. Cause: signal failure.</div>
+  <div style="position:relative;height:72px;margin-top:24px">
+   <div style="position:absolute;top:26px;left:0;right:0;height:2px;background:var(--outline)"></div>
+   <div style="position:absolute;top:18px;left:${X('18:15')}px;width:${X('19:00')-X('18:15')}px;height:18px;border-radius:9px;background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 6px);box-shadow:inset 0 0 0 1.5px var(--ink)"></div>
+   <div style="position:absolute;top:14px;left:${X('18:30')-1}px;width:3px;height:26px;background:var(--ink);border-radius:2px"></div>
+   <div style="position:absolute;top:10px;left:${X('17:42')}px;width:12px;height:34px;margin-left:-6px;display:flex;flex-direction:column;align-items:center"><span style="width:12px;height:12px;border-radius:50%;background:var(--blu);margin-top:5px;box-shadow:0 0 0 4px #fff"></span></div>
+   <div class="t-ls mono var" style="position:absolute;top:48px;left:0;right:0">${['17:30','18:00','18:30','19:00','19:30'].map(t=>`<span style="position:absolute;left:${X(t)}px;transform:translateX(${t==='17:30'?'0':t==='19:30'?'-100%':'-50%'})">${t}</span>`).join('')}</div>
+   <div class="t-ls" style="position:absolute;top:-6px;left:${X('17:42')}px;transform:translateX(-50%);color:var(--blu);font-weight:700">Now</div>
+  </div>
+  <div class="card" style="padding:16px;margin-top:16px">
+   <div class="row" style="justify-content:space-between"><span class="t-ts">This estimate has moved twice</span><span class="t-bs var">operator</span></div>
+   ${[['17:05','~18:00'],['17:21','~18:15'],['17:38','~18:30']].map(([a,b],i)=>`<div class="row t-bm" style="margin-top:8px;gap:12px"><span class="mono var" style="width:44px">${a}</span><span class="grow">said</span><span class="mono" style="${i<2?'text-decoration:line-through;color:#8A8A82':'font-weight:700'}">${b}</span></div>`).join('')}
+  </div>
+  <div class="list-row" style="margin-top:8px">${ic('bell',22)}<div class="grow"><div class="t-ts">Tell me when trains are back</div><div class="t-bs var">Only when the operator confirms it</div></div><span class="toggle"></span></div>
+ </div>
+ <div class="pad" style="position:absolute;left:0;right:0;bottom:34px">
+  <div style="background:var(--ink);color:#fff;border-radius:20px;padding:16px">
+   <div class="t-lm caps" style="color:var(--yel);font-weight:700">Don't wait</div>
+   <div class="row" style="gap:8px;margin-top:8px">${lb('metro','1','sm inv')}${lb('metro','12','sm inv')}<span class="t-tm" style="margin-left:4px">Runs now</span><span class="grow"></span><span class="t-bs" style="color:#B9B9B0">Home by</span><span class="mono t-tm">18:47</span></div>
+   <div class="btn btn-filled" style="margin-top:14px;height:48px">Take Metro 1 + 12</div>
+  </div>
+ </div>
+</div>${hb('#111')}</div>`};
+
+/* 07 · Strike announced for tomorrow (evening before) */
+S['tomorrow']=()=>`<div class="scr">${sb('20:14')}
+<div class="body">
+ <div class="top-bar">${wm()}<span class="grow"></span><span class="t-ll var">Wed 4 Dec</span><span class="icon-btn">${ic('bell')}</span></div>
+ <div class="pad" style="margin-top:20px">
+  <div class="row" style="gap:8px"><span class="badge badge-strike">Strike tomorrow</span><span class="t-ll var">Thu 5 Dec</span></div>
+  <div class="disp" style="font-size:48px;line-height:48px;margin-top:16px">RER B: 1 train in 3</div>
+  <div class="t-bm var" style="margin-top:8px">From <span class="mono">06:30</span> to <span class="mono">20:00</span>. Operator forecast, published today at <span class="mono">17:00</span>.</div>
+ </div>
+ <div class="pad" style="margin-top:28px">
+  <div class="t-lm caps var" style="margin-bottom:4px">Your day tomorrow</div>
+  <div class="list-row" style="align-items:flex-start;padding:12px 0">
+   <span class="mono t-tm" style="width:52px">07:53</span>
+   <div class="grow"><div class="t-tm">To work: leave 12 min early</div><div class="t-bm var">Plan B, Metro 12 + 1. Arrive <span class="mono">08:52–08:59</span>.</div></div></div>
+  <div class="divider"></div>
+  <div class="list-row" style="align-items:flex-start;padding:12px 0">
+   <span class="mono t-tm" style="width:52px">18:40</span>
+   <div class="grow"><div class="t-tm">To the gym: no change</div><div class="t-bm var">Metro 1 only. Not affected.</div></div></div>
+  <div class="divider"></div>
+  <div class="list-row" style="align-items:flex-start;padding:12px 0">
+   <span class="mono t-tm" style="width:52px">20:10</span>
+   <div class="grow"><div class="t-tm">Back home: not sure yet</div><div class="t-bm var">The strike ends at <span class="mono">20:00</span>. First trains after a strike are often irregular.</div></div></div>
+ </div>
+ <div class="pad" style="margin-top:12px">
+  <div class="card" style="padding:16px;display:flex;gap:16px;align-items:center">
+   ${ic('bell',24)}<div class="grow"><div class="t-ts">Wake me with the final plan</div><div class="t-bs var">At <span class="mono">06:30</span>, even in quiet hours</div></div><span class="toggle on"></span></div>
+ </div>
+ ${navbar(0)}
+</div>${hb('#111')}</div>`;
+
+/* 08 · Routine setup */
+S['routine']=()=>`<div class="scr">${sb('21:02')}
+<div class="body">
+ <div class="top-bar back"><span class="icon-btn">${ic('close')}</span><span class="t-tm grow">New routine</span><span class="t-ll" style="padding:0 12px">Save</span></div>
+ <div class="pad" style="margin-top:8px">
+  <div class="disp" style="font-size:40px;line-height:40px">Work</div>
+  <div class="card" style="margin-top:16px;padding:4px 16px">
+   <div class="list-row">${ic('home',22)}<div class="grow"><div class="t-bs var">From</div><div class="t-bl">Av. du Président Wilson, Saint-Denis</div></div></div>
+   <div class="divider"></div>
+   <div class="list-row">${ic('brief',22)}<div class="grow"><div class="t-bs var">To</div><div class="t-bl">Parvis de La Défense</div></div></div>
+  </div>
+  <div class="row" style="margin-top:24px;justify-content:space-between"><span class="t-tm">Be there by</span><span class="stepper"><span>${ic('minus',20)}</span><span class="mono t-tm" style="width:64px">09:00</span><span>${ic('plus',20)}</span></span></div>
+  <div class="t-tm" style="margin-top:24px">I can be late by</div>
+  <div class="row" style="gap:8px;margin-top:12px">${['0','5','10','15'].map(v=>`<span class="chip ${v==='10'?'on':''}" style="height:48px;flex:1;justify-content:center;font-size:15px"><span class="mono">${v}</span>&nbsp;min</span>`).join('')}</div>
+  <div class="t-bs var" style="margin-top:8px">We only warn you when a plan could pass <span class="mono">09:10</span>.</div>
+  <div class="t-tm" style="margin-top:24px">Days</div>
+  <div class="row" style="gap:8px;margin-top:12px">${['M','T','W','T','F','S','S'].map((d,i)=>`<span class="chip ${i<5?'on':''}" style="width:40px;height:40px;border-radius:20px;justify-content:center;padding:0">${d}</span>`).join('')}</div>
+  <div class="divider" style="margin:24px 0 8px"></div>
+  <div class="list-row">${ic('bell',22)}<div class="grow"><div class="t-ts">Tell me before I leave</div><div class="t-bs var">Only if the plan changes, <span class="mono">30</span> min ahead</div></div><span class="toggle on"></span></div>
+  <div class="list-row">${ic('moon',22)}<div class="grow"><div class="t-ts">Quiet hours</div><div class="t-bs var"><span class="mono">22:00–06:30</span>, except strikes for tomorrow</div></div><span class="toggle on"></span></div>
+ </div>
+</div>${hb('#111')}</div>`;
+
+/* 09 · Constraints + step-free edge case: when there is no good plan B, say so */
+S['stepfree']=()=>`<div class="scr">${sb('07:36')}
+<div class="body">
+ <div class="top-bar back"><span class="icon-btn">${ic('back')}</span><span class="t-tm">Today</span><span class="grow"></span></div>
+ <div class="pad">
+  <div class="row" style="gap:8px"><span class="badge badge-ink">${ic('lift',14,'',2)} Step-free</span><span class="t-ll var">Home → Work</span></div>
+  <div class="t-hm" style="margin-top:16px;font-family:var(--font-body);font-weight:600;font-size:26px;line-height:32px">No step-free plan beats your usual route today.</div>
+  <div class="t-bm var" style="margin-top:8px">Metro 12 and Metro 1 have stairs at Concorde. Your RER route has lifts at every stop.</div>
+ </div>
+ <div class="pad" style="margin-top:24px">
+  <div style="background:var(--ink);color:#fff;border-radius:20px;padding:16px">
+   <div class="t-lm caps" style="color:var(--yel);font-weight:700">Best step-free option</div>
+   <div class="row" style="margin-top:8px;align-items:baseline;gap:8px"><span class="t-bm" style="color:#B9B9B0">Leave at</span><span class="mono" style="font:700 40px/44px var(--font-mono);color:var(--yel);letter-spacing:-1px">07:40</span></div>
+   <div class="row" style="gap:8px;margin-top:8px">${lb('rer','B','sm inv')}${slots('100100','sm')}${ic('chev',14,'opacity:.5')}${lb('rer','A','sm inv')}<span class="grow"></span><span class="t-bs" style="color:#B9B9B0">Arrive</span><span class="mono t-tm">08:37–09:10</span></div>
+  </div>
+ </div>
+ <div class="pad" style="margin-top:24px">
+  <div class="t-lm caps var" style="margin-bottom:4px">Lifts on this route</div>
+  ${[['La Plaine–Stade de France','Working','operator · 07:20',1],['Châtelet–Les Halles','1 of 4 out of service','The one you need works',2],['La Défense','Working','operator · 07:20',1]].map(([s,a,b,k])=>`<div class="list-row" style="border-bottom:1px solid var(--outline-var)">${ic('lift',22)}<div class="grow"><div class="t-ts">${s}</div><div class="t-bs var">${b}</div></div><span class="row t-ll" style="gap:4px">${k===1?ic('check',16,'',2.2):ic('alert',16)}${a}</span></div>`).join('')}
+ </div>
+ <div class="pad" style="position:absolute;left:0;right:0;bottom:34px"><div class="row" style="gap:8px"><div class="btn btn-outlined" style="flex:1;font-size:15px">Edit needs</div><div class="btn btn-ink" style="flex:1.4;font-size:15px">Set alarm 07:35</div></div></div>
+</div>${hb('#111')}</div>`;
+
+/* 10 · Report sheet: structured, located, no free text */
+S['report']=()=>`<div class="scr"><div class="nosb" style="position:absolute;inset:0">${S['line-b']()}</div>
+<div class="scrim" style="background:rgba(0,0,0,.45)"></div>${sb('08:21','#fff')}
+<div class="sheet" style="top:150px">
+ <div class="grab"></div>
+ <div class="row pad" style="margin-top:12px"><span class="t-tl grow">What do you see?</span><span class="icon-btn" style="margin-right:-12px">${ic('close')}</span></div>
+ <div class="pad row t-bm" style="gap:6px;margin-top:0">${ic('pin',18)}<span>Châtelet–Les Halles · you're here now</span></div>
+ <div class="pad" style="margin-top:20px">
+  <div class="t-lm caps var">Line</div>
+  <div class="row" style="gap:8px;margin-top:8px">${[['rer','A'],['rer','B'],['rer','D'],['metro','1'],['metro','4'],['metro','14']].map(([m,i],k)=>`<span style="width:48px;height:48px;border-radius:12px;display:grid;place-items:center;${k===1?'box-shadow:inset 0 0 0 2.5px var(--ink);background:var(--surface-dim)':''}">${lb(m,i,k===1?'':'ghost')}</span>`).join('')}</div>
+  <div class="t-lm caps var" style="margin-top:20px">What's happening</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+   ${[['crowd','Platform very crowded',1],['x2','Train cancelled'],['clock','Waiting over 15 min'],['lift','Lift not working'],['alert','Station closed'],['dots','Something else']].map(([i,t,on])=>`<div style="height:64px;border-radius:12px;padding:0 12px;display:flex;align-items:center;gap:10px;${on?'background:var(--ink);color:#fff':'box-shadow:inset 0 0 0 1.5px var(--outline)'}">${ic(i,22)}<span class="t-ll" style="line-height:18px">${t}</span></div>`).join('')}
+  </div>
+ </div>
+ <div class="pad" style="margin-top:20px"><div class="row t-bs var" style="gap:8px;align-items:flex-start">${ic('shield',18,'flex:none')}<span>Anonymous. Shown to others once 2 more riders here confirm it, or the operator does.</span></div></div>
+ <div class="pad" style="position:absolute;left:0;right:0;bottom:34px"><div class="btn btn-ink">Send report</div></div>
+</div>${hb('#111')}</div>`;
+
+/* 11 · Reports feed: confirmed vs unconfirmed, operator vs riders */
+S['reports']=()=>`<div class="scr">${sb('08:23')}
+<div class="body">
+ <div class="top-bar back"><span class="icon-btn">${ic('back')}</span>${lb('rer','B','sm')}<span class="t-tm" style="margin-left:8px">Live reports</span><span class="grow"></span><span class="icon-btn">${ic('flag')}</span></div>
+ <div class="pad" style="margin-top:8px">
+  <div class="row" style="gap:8px"><span class="chip on">All</span><span class="chip">Operator</span><span class="chip">Riders</span><span class="chip">Near me</span></div>
+ </div>
+ <div class="pad" style="margin-top:16px">
+  <div class="card" style="padding:16px">
+   <div class="row" style="gap:8px"><span class="badge badge-ink">${ic('shield',14,'',2)} Operator</span><span class="grow"></span><span class="mono t-bs var">07:20</span></div>
+   <div class="t-tm" style="margin-top:10px">Lift out of service at Gare du Nord</div>
+   <div class="t-bm var">Platform 43–44. Back by Friday.</div>
+  </div>
+  <div style="padding:16px;margin-top:8px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--outline)">
+   <div class="row" style="gap:8px"><span class="badge badge-line">${ic('crowd',14)} 14 riders</span><span class="t-bs var">confirmed</span><span class="grow"></span><span class="mono t-bs var">08:19</span></div>
+   <div class="t-tm" style="margin-top:10px">Platform very crowded</div>
+   <div class="t-bm var">Châtelet–Les Halles, toward the north.</div>
+  </div>
+  <div style="padding:16px;margin-top:8px;border-radius:16px;border:1.5px dashed var(--outline)">
+   <div class="row" style="gap:8px"><span class="badge" style="box-shadow:inset 0 0 0 1.5px var(--outline);color:var(--on-surface-var)">1 rider</span><span class="t-bs var">not confirmed yet</span><span class="grow"></span><span class="mono t-bs var">08:22</span></div>
+   <div class="t-tm" style="margin-top:10px;color:var(--on-surface-var)">Trains stopped at Gare du Nord</div>
+   <div class="t-bm var">Train data still shows trains moving here.</div>
+   <div class="t-bs" style="margin-top:12px">Are you at Gare du Nord?</div>
+   <div class="row" style="gap:8px;margin-top:8px"><div class="btn btn-sm btn-ink" style="flex:1">Yes, I see it</div><div class="btn btn-sm btn-outlined" style="flex:1">Not true</div></div>
+  </div>
+  <div class="row t-bs var" style="gap:8px;margin-top:16px">${ic('eye',16)}<span><span class="mono">2</span> reports hidden: they didn't match train data.</span></div>
+ </div>
+ ${navbar(1)}
+</div>${hb('#111')}</div>`;
+
+/* 12 · Offline underground */
+S['offline']=()=>`<div class="scr">${sb('08:19','#111',true)}
+<div class="body">
+ <div class="pad" style="margin-top:12px">
+  <div class="banner" style="background:var(--ink);color:#fff;align-items:center">${ic('nosig',22)}<div class="grow"><div class="t-ts">No signal</div><div class="t-bs" style="color:#B9B9B0">Plan saved at <span class="mono">08:14</span>. It still works.</div></div></div>
+ </div>
+ <div class="pad" style="margin-top:32px">
+  <div class="t-ll var">You should be around</div>
+  <div class="disp" style="font-size:44px;line-height:44px;margin-top:4px">Saint-Lazare</div>
+  <div class="t-bm var" style="margin-top:4px">Estimate from the timetable, not GPS.</div>
+ </div>
+ <div class="pad" style="margin-top:24px">
+  <div style="border-radius:20px;background:var(--yel);color:var(--ink);padding:20px">
+   <div class="row" style="gap:12px">${lb('metro','12','lg')}<div><div class="t-lm caps" style="font-weight:700">Next</div><div class="t-tl">Get off at Concorde</div></div></div>
+   <div class="t-bm" style="margin-top:12px">2 stops after Saint-Lazare: Madeleine, then Concorde.</div>
+  </div>
+ </div>
+ <div class="pad" style="margin-top:24px">
+  <div class="row" style="gap:16px;padding:12px 0">${lb('metro','1')}<div class="grow"><div class="t-ts">Then Metro 1 to La Défense</div><div class="t-bs var">Running normally at <span class="mono">08:14</span></div></div></div>
+  <div class="row" style="gap:16px;padding:12px 0">${ic('brief',28)}<div class="grow"><div class="t-ts">Work</div><div class="t-bs var">Arrive <span class="mono">08:52–08:59</span> if nothing changed</div></div></div>
+ </div>
+ <div class="pad" style="position:absolute;left:0;right:0;bottom:120px"><div class="row t-bs var" style="gap:8px;justify-content:center">${ic('refresh',16)}<span>We'll check again as soon as you have signal.</span></div></div>
+ ${navbar(0)}
+</div>${hb('#111')}</div>`;
+
+/* 13 · Last train home */
+S['last-train']=()=>`<div class="scr dark">${sb('00:09','#fff')}
+<div class="body">
+ <div class="top-bar">${wm()}<span class="grow"></span><span class="t-ll var">Sat 13 Dec</span><span class="icon-btn">${ic('bell')}</span></div>
+ <div class="pad" style="margin-top:24px">
+  <div class="t-ll var">Nation → Home</div>
+  <div class="disp" style="font-size:64px;line-height:60px;margin-top:12px">Last train<br>home</div>
+  <div class="row" style="margin-top:20px;gap:12px;align-items:center">${lb('rer','B','lg')}<span class="mono" style="font:700 56px/60px var(--font-mono);color:var(--yel);letter-spacing:-2px">00:41</span></div>
+  <div class="t-bm var" style="margin-top:6px">From Châtelet–Les Halles, toward Saint-Denis.</div>
+ </div>
+ <div class="pad" style="margin-top:28px">
+  <div style="border:1.5px solid var(--yel);border-radius:20px;padding:16px">
+   <div class="row" style="justify-content:space-between;align-items:baseline"><span class="t-tm">Leave Nation by</span><span class="mono" style="font:700 28px/32px var(--font-mono)">00:24</span></div>
+   <div class="row t-bm var" style="margin-top:8px;gap:8px">${lb('rer','A','sm')}<span>to Châtelet, <span class="mono">2</span> stops, then change</span></div>
+   <div class="progress" style="margin-top:16px;height:6px;border-radius:3px;background:#2E2E2B;overflow:hidden"><div style="width:62%;height:100%;background:var(--yel)"></div></div>
+   <div class="row t-bs var" style="justify-content:space-between;margin-top:6px"><span><span class="mono">15</span> min left to leave</span><span>Alert at <span class="mono">00:19</span></span></div>
+  </div>
+  <div class="row" style="gap:12px;margin-top:16px;padding:0 4px">${ic('moon',22)}<div class="t-bm var grow">If you miss it: night bus from Gare de l'Est at <span class="mono">01:05</span>, home by <span class="mono">01:50</span>.</div></div>
+ </div>
+ ${navbar(0,true)}
+</div>${hb('#fff')}</div>`;
+
+/* 14 · Accessibility: largest text size + increase contrast */
+S['xl']=()=>`<div class="scr dark" style="--on-surface-var:#E6E6DF">${sb('07:31','#fff')}
+<div class="body">
+ <div class="top-bar">${wm()}<span class="grow"></span><span class="icon-btn">${ic('bell',28)}</span></div>
+ <div class="pad" style="margin-top:8px">
+  <div style="display:inline-flex;gap:8px;align-items:center;padding:6px 12px 6px 6px;border-radius:8px;background:var(--yel);color:var(--ink)"><span class="lb rer" style="background:var(--ink);color:#fff">B</span><span style="font:700 22px/28px var(--font-body)">Strike · 1 train in 3</span></div>
+  <div style="font:600 26px/34px var(--font-body);margin-top:28px">Leave at</div>
+  <div class="mono" style="font-weight:700;font-size:96px;line-height:96px;letter-spacing:-3px;color:var(--yel)">07:53</div>
+  <div style="font:500 26px/34px var(--font-body);margin-top:8px">12 min earlier than usual.</div>
+  <div style="font:400 24px/32px var(--font-body);margin-top:20px;color:#E6E6DF">Plan B: Metro 12, then Metro 1. Arrive <span class="mono">08:52</span> to <span class="mono">08:59</span>.</div>
+ </div>
+ <div class="pad" style="position:absolute;left:0;right:0;bottom:34px">
+  <div class="btn btn-filled" style="height:72px;border-radius:36px;font-size:24px">Start Plan B</div>
+  <div class="btn" style="height:64px;font-size:22px;color:#fff;text-decoration:underline;text-underline-offset:5px">See all plans</div>
+ </div>
+</div>${hb('#fff')}</div>`;
+
+/* 15 · In journey (after Start Plan B) */
+S['journey']=()=>`<div class="scr">${sb('07:57')}
+<div class="body">
+ <div class="top-bar back"><span class="icon-btn">${ic('close')}</span><span class="t-tm">Plan B</span><span class="grow"></span><span class="t-ll var" style="padding-right:12px">Arrive <span class="mono" style="color:#111;font-weight:700">08:52–08:59</span></span></div>
+ <div style="margin:4px 24px 0;height:6px;border-radius:3px;background:var(--surface-high);overflow:hidden"><div style="width:9%;height:100%;background:var(--ink)"></div></div>
+ <div class="pad" style="margin-top:32px">
+  <div class="t-ll var">Now</div>
+  <div class="disp" style="font-size:48px;line-height:48px;margin-top:4px">Walk to<br>Front Populaire</div>
+  <div class="row t-bl" style="gap:8px;margin-top:12px"><span class="mono" style="font-weight:700">3</span> min left · light rain ${ic('rain',20)}</div>
+ </div>
+ <div class="pad" style="margin-top:28px">
+  <div style="border-radius:20px;background:var(--ink);color:#fff;padding:20px">
+   <div class="row" style="gap:12px">${lb('metro','12','lg inv')}<div class="grow"><div class="t-lm caps" style="color:var(--yel);font-weight:700">Next</div><div class="t-tm">Toward Mairie d'Issy</div></div></div>
+   <div class="row" style="margin-top:16px;gap:24px">
+    <div><div class="t-bs" style="color:#B9B9B0">Trains</div><div class="mono t-tl">every 3 min</div></div>
+    <div><div class="t-bs" style="color:#B9B9B0">Get off</div><div class="t-tl">Concorde</div></div></div>
+  </div>
+ </div>
+ <div class="pad" style="margin-top:20px">
+  <div class="banner banner-info">${ic('info',20,'flex:none')}<div class="t-bs">Board at the back of the train. You'll be closer to the Metro 1 change at Concorde.</div></div>
+ </div>
+ <div class="pad" style="position:absolute;left:0;right:0;bottom:34px;display:flex;gap:8px">
+  <div class="btn btn-tonal grow">${ic('flag',20)} Report</div><div class="btn btn-tonal grow">${ic('share',20)} Share ETA</div>
+ </div>
+</div>${hb('#111')}</div>`;
+
+/* ========================== GLANCE SURFACES ========================== */
+S['lock-push']=()=>`<div class="scr" style="color:#fff"><div class="wall"></div>${sb('06:30','#fff')}
+<div class="ls-date">Thursday 5 December</div><div class="ls-time">06:30</div>
+<div style="position:absolute;left:12px;right:12px;top:520px">
+ <div class="notif" style="background:rgba(30,30,34,.72)">${appicon(38)}
+  <div class="grow">
+   <div class="row" style="justify-content:space-between"><span style="font:600 15px/20px var(--font-body)">Strike on RER B: leave at 07:53</span><span style="font:400 13px/18px var(--font-body);opacity:.6">now</span></div>
+   <div style="font:400 15px/20px var(--font-body);margin-top:2px;opacity:.92">12 min earlier than usual. Plan B via Metro 12 and 1 gets you to work 08:52–08:59.</div>
+  </div></div>
+ <div class="notif" style="margin:8px 10px 0;padding:10px 14px;opacity:.55;transform:scale(.97)"><span style="font:400 14px/18px var(--font-body)">1 more notification</span></div>
+</div>
+<div class="ls-bottom"><span>${ic('torch',22)}</span><span>${ic('cam',22)}</span></div>${hb('#fff')}</div>`;
+
+S['lock-live']=()=>`<div class="scr" style="color:#fff"><div class="wall"></div>${sb('07:55','#fff')}
+<div class="ls-date">Thursday 5 December</div><div class="ls-time">07:55</div>
+<div style="position:absolute;left:12px;right:12px;top:540px">
+ <div class="la">
+  <div class="row" style="gap:10px">${appicon(28)}<span style="font:600 15px/20px var(--font-body)" class="grow">Plan B to work</span><span style="font:400 13px/16px var(--font-body);color:#B9B9B0">Arrive</span><span class="mono" style="font:700 17px/20px var(--font-mono)">08:52–08:59</span></div>
+  <div class="row" style="margin-top:16px;gap:10px;align-items:center">
+   <span class="lb metro lg inv">12</span>
+   <div class="grow"><div style="font:600 20px/24px var(--font-body)">Front Populaire</div><div style="font:400 14px/18px var(--font-body);color:#B9B9B0">Metro 12 · every 3 min</div></div>
+   <div style="text-align:right"><div class="mono" style="font:700 28px/30px var(--font-mono);color:var(--yel)">3</div><div style="font:500 12px/14px var(--font-body);color:#B9B9B0">min walk</div></div>
+  </div>
+  <div class="row" style="margin-top:16px;gap:6px;align-items:center">
+   ${ic('walk',16)}<div style="flex:10;height:6px;border-radius:3px;background:#3A3A36;position:relative;overflow:hidden"><div style="position:absolute;inset:0;width:70%;background:var(--yel)"></div></div>
+   <span class="lb metro sm inv">12</span><div style="flex:24;height:6px;border-radius:3px;background:#3A3A36"></div>
+   <span class="lb metro sm inv">1</span><div style="flex:18;height:6px;border-radius:3px;background:#3A3A36"></div>${ic('brief',16)}
+  </div>
+ </div>
+</div>
+<div class="ls-bottom"><span>${ic('torch',22)}</span><span>${ic('cam',22)}</span></div>${hb('#fff')}</div>`;
+
+const homeApp=(name,bg,g)=>`<div class="col" style="align-items:center;gap:6px;width:64px"><span style="width:62px;height:62px;border-radius:15px;background:${bg};display:grid;place-items:center;color:#fff">${ic(g,28)}</span><span style="font:500 12px/14px var(--font-body);color:#fff">${name}</span></div>`;
+S['home-widgets']=()=>`<div class="scr" style="color:#fff"><div class="wall2"></div>
+<div class="island" style="width:200px;margin-left:-100px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 7px"><span class="lb metro sm inv" style="width:22px;height:22px">12</span><span class="mono" style="font:700 14px/16px var(--font-mono);color:var(--yel)">3 min</span></div>
+${sb('07:55','#fff').replace('<div class="island"></div>','')}
+<div style="position:absolute;top:70px;left:24px;right:24px">
+ <div style="height:158px;border-radius:22px;background:#111;padding:16px;position:relative">
+  <div class="row" style="gap:8px"><span class="badge badge-strike" style="height:22px;font-size:10px">Strike</span><span class="lb rer sm inv">B</span><span style="font:500 13px/16px var(--font-body);color:#B9B9B0">1 train in 3</span><span class="grow"></span>${appicon(20)}</div>
+  <div class="row" style="margin-top:14px;align-items:flex-end;gap:12px">
+   <div><div style="font:500 13px/16px var(--font-body);color:#B9B9B0">Leave for work at</div><div class="mono" style="font:700 46px/48px var(--font-mono);letter-spacing:-2px;color:var(--yel)">07:53</div></div>
+   <div class="grow" style="padding-bottom:4px;text-align:right"><div style="font:600 13px/16px var(--font-body)">Plan B</div><div class="row" style="gap:4px;justify-content:flex-end;margin-top:4px"><span class="lb metro sm inv">12</span><span class="lb metro sm inv">1</span></div><div class="mono" style="font:500 13px/18px var(--font-mono);color:#B9B9B0;margin-top:4px">08:52–08:59</div></div>
+  </div>
+ </div>
+ <div class="row" style="gap:22px;margin-top:22px;align-items:flex-start">
+  <div style="width:158px;height:158px;border-radius:22px;background:#fff;color:#111;padding:16px;display:flex;flex-direction:column">
+   <div class="row" style="justify-content:space-between"><span style="font:600 13px/16px var(--font-body)">Gym</span>${appicon(20)}</div>
+   <div class="disp" style="font-size:34px;line-height:34px;margin-top:auto">On time</div>
+   <div style="font:400 13px/16px var(--font-body);color:#55554F;margin-top:6px">Leave <span class="mono">18:40</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:64px 64px;gap:18px 30px">
+   ${homeApp('Calendar','#E8453C','clock')}${homeApp('Notes','#D9A400','lines')}${homeApp('Camera','#3A3A3A','cam')}${homeApp('Music','#5B4BDB','mic')}
+  </div>
+ </div>
+ <div style="display:grid;grid-template-columns:repeat(4,64px);justify-content:space-between;gap:22px 0;margin-top:24px">
+  ${homeApp('Weather','#2F7BE0','rain')}${homeApp('Maps','#2C9B5A','pin')}${homeApp('Ligne','#111','route').replace('<span style="width:62px;height:62px;border-radius:15px;background:#111;display:grid;place-items:center;color:#fff">'+ic('route',28)+'</span>',appicon(62))}${homeApp('Settings','#6E6E73','refresh')}
+  ${homeApp('Clock','#1C1C1E','clock')}${homeApp('Wallet','#1C1C1E','brief')}${homeApp('Mail','#2F7BE0','share')}${homeApp('Photos','#C2417A','eye')}
+ </div>
+ <div class="row" style="gap:8px;justify-content:center;margin-top:40px"><i style="width:7px;height:7px;border-radius:50%;background:#fff"></i><i style="width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)"></i></div>
+</div>
+<div style="position:absolute;left:12px;right:12px;bottom:12px;height:92px;border-radius:32px;background:rgba(255,255,255,.18);backdrop-filter:blur(20px);display:flex;justify-content:space-around;align-items:center">
+ ${['#2C9B5A:mic','#2F7BE0:share','#E8453C:bell','#5B4BDB:user'].map(s=>{const [c,g]=s.split(':');return `<span style="width:62px;height:62px;border-radius:15px;background:${c};display:grid;place-items:center">${ic(g,28)}</span>`}).join('')}
+</div>${hb('#fff')}</div>`;
+
+/* Apple Watch glance (46mm-ish, 208 x 248 screen) */
+const watch=()=>`<div style="width:236px;height:288px;border-radius:64px;background:#0B0B0B;padding:16px;box-shadow:0 0 0 1.5px #3B3B38,0 24px 48px rgba(0,0,0,.3);position:relative;flex:none">
+ <div style="position:absolute;right:-9px;top:72px;width:10px;height:44px;border-radius:5px;background:#2A2A28"></div>
+ <div style="width:204px;height:256px;border-radius:48px;background:#000;color:#fff;padding:20px 18px;position:relative;overflow:hidden">
+  <div class="row" style="justify-content:space-between"><span class="row" style="gap:6px">${appicon(18)}<span style="font:600 13px/16px var(--font-body);color:var(--yel)">Ligne</span></span><span style="font:600 14px/16px var(--font-body)">07:31</span></div>
+  <div style="font:500 14px/18px var(--font-body);color:#B9B9B0;margin-top:14px">Leave at</div>
+  <div class="mono" style="font:700 50px/52px var(--font-mono);letter-spacing:-2px;color:var(--yel)">07:53</div>
+  <div class="row" style="gap:6px;margin-top:8px"><span class="lb rer sm inv">B</span><span style="font:500 14px/18px var(--font-body)">1 in 3</span></div>
+  <div class="row" style="gap:6px;margin-top:8px"><span style="font:500 14px/18px var(--font-body);color:#B9B9B0">Plan B</span><span class="lb metro sm inv">12</span><span class="lb metro sm inv">1</span></div>
+ </div>
+</div>`;
+
+/* ========================== BOARDS ========================== */
+const phone=(id,z=1,st='')=>`<div class="device" style="zoom:${z};${st}">${S[id]()}</div>`;
+const B={};
+const W=(w,h,bg,inner,extra='')=>`<div class="board" style="width:${w}px;height:${h}px;background:${bg};${extra}">${inner}</div>`;
+
+/* signature SVG: the line that breaks, and the blue line that routes around */
+const breakLine=(w,y,opt={})=>{const s=opt.sw||14, x1=opt.x1||Math.round(w*.34), x2=opt.x2||Math.round(w*.62), dash=opt.dash||24, gap=opt.gap||18;
+ let d='';const slotsN=Math.floor((x2-x1)/((dash+gap)));let segs='';for(let i=0;i<slotsN;i++){const x=x1+i*(dash+gap)+gap/2;const on=i%3===0;segs+=on?`<rect x="${x}" y="${y-s/2}" width="${dash}" height="${s}" rx="2" fill="#FFE14D"/>`:`<rect x="${x+1}" y="${y-s/2+1}" width="${dash-2}" height="${s-2}" rx="2" fill="none" stroke="#FFE14D" stroke-opacity=".45" stroke-width="2"/>`}
+ const by=y-(opt.bump||110);
+ return `<svg width="${w}" height="${opt.h||y+40}" style="position:absolute;left:0;top:0;overflow:visible">
+  <rect x="0" y="${y-s/2}" width="${x1}" height="${s}" fill="#FFE14D"/>${segs}<rect x="${x2+gap/2}" y="${y-s/2}" width="${w-x2}" height="${s}" fill="#FFE14D"/>
+  ${opt.blue!==false?`<path d="M${x1-60} ${y} C ${x1-10} ${y}, ${x1-10} ${by}, ${x1+60} ${by} L ${x2-60} ${by} C ${x2+10} ${by}, ${x2+10} ${y}, ${x2+60} ${y}" fill="none" stroke="#3D5AFE" stroke-width="${s*0.72}" stroke-linecap="round"/>`:''}
+ </svg>`};
+
+B['cover']=()=>W(1200,750,'#111',`
+ ${breakLine(1200,618,{x1:150,x2:690,sw:18,bump:118,dash:30,gap:22})}
+ <div style="position:absolute;left:72px;top:64px;color:#fff">
+  <div class="row" style="gap:14px"><span class="appicon" style="width:44px;height:44px"><b></b></span><span class="wm" style="font-size:32px;line-height:32px">Ligne<i style="bottom:-7px;height:5px"></i></span></div>
+  <div class="disp" style="font-size:120px;line-height:104px;margin-top:48px;letter-spacing:0">When the<br>line breaks</div>
+  <div style="font:500 22px/30px var(--font-body);color:#C9C9C0;margin-top:28px;max-width:520px">Plan B for Paris commuters on strike days, before you leave home.</div>
+ </div>
+ <div style="position:absolute;left:150px;top:660px;color:#B9B9B0" class="row t-ll"><span class="mono" style="color:var(--yel);font-weight:700">1 train in 3</span><span style="margin:0 10px">·</span><span>filled dashes are the trains that still run</span><span style="margin:0 10px">·</span><span style="color:#8C9BFF">blue is your way round</span></div>
+ <div style="position:absolute;left:744px;top:52px">${phone('today-strike',0.94)}</div>
+`);
+
+B['thumb']=()=>W(800,600,'#111',`
+ ${breakLine(800,470,{x1:90,x2:450,sw:14,bump:110,dash:22,gap:16})}
+ <div style="position:absolute;left:48px;top:48px;color:#fff">
+  <span class="wm" style="font-size:28px;line-height:28px">Ligne<i style="bottom:-6px;height:5px"></i></span>
+  <div class="disp" style="font-size:84px;line-height:76px;margin-top:36px">When the<br>line breaks</div>
+ </div>
+ <div style="position:absolute;left:470px;top:48px">${phone('today-strike',0.74)}</div>
+`);
+
+/* hero: the same morning, normal vs strike vs plan */
+B['hero']=()=>W(1200,800,'#ECECEC',`
+ <div style="position:absolute;left:60px;top:56px;display:flex;gap:56px;align-items:flex-start">
+  <div class="col" style="gap:16px;align-items:center">${phone('today-normal',0.78)}<span class="tag">Normal day · the app almost disappears</span></div>
+  <div class="col" style="gap:16px;align-items:center">${phone('today-strike',0.78)}<span class="tag" style="background:#111;color:#FFE14D">Strike day · the answer, loud</span></div>
+  <div class="col" style="gap:16px;align-items:center">${phone('plan-b',0.78)}<span class="tag">Plan B · every step, honest times</span></div>
+ </div>`);
+
+/* glance timeline: evening before → morning → walk → underground */
+B['glance']=()=>{const lab=(t,h,s)=>`<div style="margin-top:16px;width:231px"><div class="mono" style="font:700 15px/20px var(--font-mono);color:var(--yel)">${t}</div><div style="font:600 18px/24px var(--font-body);color:#fff;margin-top:2px">${h}</div><div style="font:400 14px/20px var(--font-body);color:#B9B9B0;margin-top:2px">${s}</div></div>`;
+return W(1200,780,'#111',`
+ <div style="position:absolute;left:56px;right:56px;top:52px;height:4px;background:#FFE14D"></div>
+ ${[56,341,626,911].map(x=>`<div style="position:absolute;top:44px;left:${x}px;width:20px;height:20px;border-radius:50%;background:#111;border:4px solid #FFE14D"></div>`).join('')}
+ <div style="position:absolute;left:56px;top:96px;display:flex;gap:54px;align-items:flex-start">
+  <div>${phone('tomorrow',0.56)}${lab('20:14 · the day before','Strike announced','What changes for you tomorrow, routine by routine.')}</div>
+  <div>${phone('lock-push',0.56)}${lab('06:30 · wake up','The answer on the Lock Screen','Leave time first. Plan B in the same line. No need to open the app.')}</div>
+  <div>${phone('lock-live',0.56)}${lab('07:55 · on the way','Live Activity','Next step and minutes left. Arrival as a range.')}</div>
+  <div>${phone('home-widgets',0.56)}${lab('Any time','Widgets','Loud when it matters, quiet when it doesn’t.')}</div>
+ </div>`)};
+
+B['watch']=()=>W(800,600,'#ECECEC',`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:56px">${watch()}<div style="width:280px"><div class="bt">Apple Watch glance</div><div class="ann" style="margin-top:12px">Three facts, nothing else: when to leave, why, and which lines. The rest stays on the phone.</div></div></div>`);
+
+/* visual language: slots, badges, colour roles */
+B['language']=()=>{const sw=(c,n,hex,on,ratio,txt)=>`<div style="width:236px"><div style="height:96px;border-radius:16px;background:${c};${c==='#fff'?'box-shadow:inset 0 0 0 1.5px #CACAC2':''};padding:14px 16px;display:flex;align-items:flex-end;gap:10px;color:${on}"><span class="disp" style="font-size:30px;line-height:30px">Leave</span><span class="mono" style="font:700 28px/30px var(--font-mono);letter-spacing:-1px">07:53</span></div><div class="row" style="margin-top:10px;justify-content:space-between"><span class="t-ts">${n}</span><span class="mono t-bs var">${hex}</span></div><div class="t-bs" style="margin-top:2px">${ratio}</div><div class="t-bs var">${txt}</div></div>`;
+const st=(name,p,desc)=>`<div class="row" style="gap:24px;height:64px;border-bottom:1px solid #DDDDD6"><span class="t-tm" style="width:170px">${name}</span><span style="width:300px">${p}</span><span class="t-bm var grow">${desc}</span></div>`;
+return W(1200,960,"#fff",`
+ <div style="position:absolute;left:72px;top:64px;right:72px">
+  <div class="bt var">01 · Service, drawn as trains</div>
+  <div class="disp" style="font-size:48px;line-height:48px;margin-top:12px">One slot = one scheduled train</div>
+  <div style="margin-top:20px">
+   ${st('Normal',slots('111111111111','big'),'Every train runs. On the home screen it collapses to one quiet solid line.')}
+   ${st('1 train in 3',slots('100100100100','big'),'Filled = runs, hollow = cancelled. Readable in grayscale and by shape.')}
+   ${st('Stopped',slots('000000000000','big'),'Nothing runs. Always paired with when it should come back, if anyone knows.')}
+   ${st('Not known yet',slots('111111qqqqqq','big'),'Dotted = no forecast yet. A guess is never drawn as a fact.')}
+  </div>
+  <div class="row" style="margin-top:48px;gap:64px;align-items:flex-start">
+   <div style="width:460px">
+    <div class="bt var">02 · Line badges</div>
+    <div class="t-bm" style="margin-top:12px">Shape says the mode, the label says the line. One ink colour, so colour is free to mean status.</div>
+    <div class="row" style="gap:28px;margin-top:20px">
+     <div class="col" style="align-items:center;gap:8px">${lb('metro','12','xl')}<span class="t-bs var">Metro · circle</span></div>
+     <div class="col" style="align-items:center;gap:8px">${lb('rer','B','xl')}<span class="t-bs var">RER · square</span></div>
+     <div class="col" style="align-items:center;gap:8px"><span class="lb bus" style="height:56px;min-width:80px;border-radius:28px;font-size:26px">N</span><span class="t-bs var">Bus · pill</span></div>
+    </div>
+    <div class="bt var" style="margin-top:40px">03 · Three typefaces, three jobs</div>
+    <div style="margin-top:16px;display:grid;grid-template-columns:150px 1fr;row-gap:16px;align-items:center">
+     <span class="disp" style="font-size:34px;line-height:36px">Leave at</span><span class="t-bs var">Big Shoulders · the headline you read from across the room</span>
+     <span class="mono" style="font:700 28px/36px var(--font-mono);letter-spacing:-1px">08:52</span><span class="t-bs var">IBM Plex Mono · every time, so columns line up and digits never jump</span>
+     <span style="font:500 20px/28px var(--font-body)">1 train in 3</span><span class="t-bs var">General Sans · everything you read up close</span>
+    </div>
+   </div>
+   <div class="grow">
+    <div class="bt var">04 · Four colours, four jobs</div>
+    <div style="display:grid;grid-template-columns:236px 236px;gap:24px 20px;margin-top:20px">
+     ${sw('#111','Ink','#111111','#FFE14D','Yellow on ink 14.5:1','Strike-day surfaces')}
+     ${sw('#FFE14D','Signal yellow','#FFE14D','#111','Ink on yellow 14.5:1','Attention. Never as text on white')}
+     ${sw('#3D5AFE','Route blue','#3D5AFE','#fff','White on blue 5.1:1','Your way round, focus ring')}
+     ${sw('#fff','Paper','#FFFFFF','#111','Ink on paper 18.9:1','Normal days. Quiet.')}
+    </div>
+   </div>
+  </div>
+ </div>`)};
+
+/* options: home layout */
+B['opt-map']=()=>W(800,600,'#ECECEC',`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+ <div style="width:250px;height:520px;border-radius:36px;background:#fff;box-shadow:0 0 0 8px #111;position:relative;overflow:hidden">
+  <svg width="250" height="520" style="position:absolute;inset:0"><rect width="250" height="520" fill="#E8E8E3"/>
+   <g stroke="#fff" stroke-width="10" fill="none"><path d="M-10 120 L260 180"/><path d="M60 -10 L120 540"/><path d="M-10 330 L260 300"/><path d="M200 -10 L170 540"/></g>
+   <path d="M30 60 C90 120 110 220 150 300 S 210 420 230 470" stroke="#111" stroke-width="5" fill="none" stroke-dasharray="10 14"/>
+   <path d="M20 300 C 80 260 150 250 240 210" stroke="#111" stroke-width="5" fill="none"/>
+   <circle cx="150" cy="300" r="10" fill="#FFE14D" stroke="#111" stroke-width="3"/></svg>
+  <div style="position:absolute;left:12px;right:12px;bottom:12px;height:150px;border-radius:20px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.12);padding:14px">
+   <div style="height:10px;width:60%;background:#111;border-radius:5px"></div><div style="height:8px;width:85%;background:#CACAC2;border-radius:4px;margin-top:10px"></div><div style="height:8px;width:70%;background:#CACAC2;border-radius:4px;margin-top:8px"></div>
+   <div style="height:36px;background:#E4E4DD;border-radius:18px;margin-top:20px"></div></div>
+ </div></div>`);
+B['opt-answer']=()=>W(800,600,'#ECECEC',`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+ <div style="width:250px;height:520px;border-radius:36px;background:#111;box-shadow:0 0 0 8px #111;position:relative;overflow:hidden;color:#fff;padding:44px 20px">
+  <div style="height:16px;width:70px;background:#FFE14D;border-radius:3px"></div>
+  <div style="font:700 26px/28px var(--font-display);text-transform:uppercase;margin-top:28px">Leave at</div>
+  <div class="mono" style="font:700 56px/56px var(--font-mono);color:#FFE14D;letter-spacing:-2px">07:53</div>
+  <div style="height:8px;width:80%;background:#55554F;border-radius:4px;margin-top:16px"></div>
+  <div style="height:92px;background:#fff;border-radius:16px;margin-top:28px"></div>
+  <div style="height:60px;border:1.5px solid #55554F;border-radius:16px;margin-top:8px"></div>
+  <div style="height:40px;background:#FFE14D;border-radius:20px;margin-top:20px"></div>
+ </div></div>`);
+
+/* options: probability vs plain range */
+B['opt-prob']=()=>W(800,600,'#ECECEC',`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+ <div style="width:520px;background:#fff;border-radius:24px;padding:32px">
+  <div class="t-bm var">Usual route</div>
+  <div class="row" style="align-items:baseline;gap:12px;margin-top:8px"><span class="disp" style="font-size:96px;line-height:92px">68%</span><span class="t-tl">chance to<br>be on time</span></div>
+  <div style="height:12px;border-radius:6px;background:#E4E4DD;margin-top:24px;overflow:hidden"><div style="width:68%;height:100%;background:#111"></div></div>
+  <div class="t-bm var" style="margin-top:16px">What would 68% even mean on a strike morning, and who checks it?</div>
+ </div></div>`);
+B['opt-range']=()=>W(800,600,'#ECECEC',`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+ <div style="width:520px;background:#fff;border-radius:24px;padding:32px">
+  <div class="t-bm var">Usual route · if trains run as forecast</div>
+  <div class="mono" style="font:700 64px/72px var(--font-mono);letter-spacing:-2px;margin-top:8px">08:50–09:25</div>
+  <div class="row" style="gap:10px;margin-top:16px">${lb('rer','B')}${slots('100100100100','big')}<span class="t-tm">1 train in 3</span></div>
+  <div class="row t-bm var" style="gap:6px;margin-top:16px">${ic('refresh',16)}Operator forecast · updated <span class="mono">07:30</span></div>
+ </div></div>`);
+
+/* options: colour-coded lines vs pattern */
+B['opt-colour']=()=>W(800,600,'#ECECEC',`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div style="width:560px;background:#fff;border-radius:24px;padding:28px 32px">
+ ${[['#C6A800','B','Disrupted'],['#C2241B','A','Disrupted'],['#2C9B5A','12','Normal'],['#E07A2F','13','Disrupted']].map(([c,l,s])=>`<div class="row" style="gap:16px;height:64px;border-bottom:1px solid #E4E4DD"><span style="width:36px;height:36px;border-radius:${l.length>1||!isNaN(l)?'50%':'7px'};background:${c};display:grid;place-items:center;color:#fff;font:700 17px/1 var(--font-body)">${l}</span><span style="height:10px;flex:1;border-radius:5px;background:${s==='Normal'?'#2C9B5A':'#E07A2F'}"></span></div>`).join('')}
+ <div class="t-bm var" style="margin-top:16px">Line colours plus red/amber/green status: four colours competing, and the status disappears for colour-blind riders.</div></div></div>`);
+B['opt-pattern']=()=>W(800,600,'#ECECEC',`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div style="width:560px;background:#fff;border-radius:24px;padding:28px 32px">
+ ${[['rer','B','100100100100','1 in 3'],['rer','A','111011101110','3 in 4'],['metro','12','111111111111','Normal'],['metro','13','111111111111','Crowded']].map(([m,l,p,s])=>`<div class="row" style="gap:16px;height:64px;border-bottom:1px solid #E4E4DD">${lb(m,l,'lg')}${slots(p,'big')}<span class="t-tm grow" style="text-align:right">${s}</span></div>`).join('')}
+ <div class="t-bm var" style="margin-top:16px">Same information in one ink colour. Works in grayscale, for every kind of colour vision.</div></div></div>`);
+
+/* accessibility board: VoiceOver + grayscale */
+B['a11y']=()=>W(1200,760,'#ECECEC',`
+ <svg width="0" height="0" style="position:absolute"><filter id="gray"><feColorMatrix type="saturate" values="0"/></filter></svg>
+ <div style="position:absolute;left:64px;top:56px;display:flex;gap:48px;align-items:flex-start">
+  <div class="col" style="gap:14px;align-items:center">${phone('xl',0.72)}<span class="tag">Largest text + increase contrast</span></div>
+  <div class="col" style="gap:14px;align-items:center"><div style="filter:url(#gray)">${phone('line-b',0.72)}</div><span class="tag">Grayscale: status still readable</span></div>
+  <div style="width:400px;padding-top:8px">
+   <div class="bt">What VoiceOver reads</div>
+   ${[['Line badge','"RER B"','Not "B, image". The mode is spoken, not just the letter.'],['Status','"Strike. One train in three, until 8 PM."','Slots are one element with a sentence, not twelve shapes.'],['Time range','"Arrive between 8:52 and 8:59."','Never "8:52 dash 8:59".'],['Estimate','"Back around 6:30 PM. Estimate. Could be 6:15 to 7."','The word estimate is read before the range.'],['Cancelled train','"7:48. Cancelled."','Strikethrough is visual only, so the word is always there too.']].map(([a,b,c])=>`<div style="margin-top:18px;padding-top:14px;border-top:1.5px solid #111"><div class="t-lm caps var">${a}</div><div style="margin-top:4px;font:600 17px/24px var(--font-body)">${b}</div><div class="t-bs var" style="margin-top:4px">${c}</div></div>`).join('')}
+  </div>
+ </div>`);
+
+/* routines board */
+B['routines']=()=>W(1200,800,'#ECECEC',`<div style="position:absolute;left:60px;top:56px;display:flex;gap:56px;align-items:flex-start">
+ <div class="col" style="gap:16px;align-items:center">${phone('routine',0.78)}<span class="tag">A routine knows your limit</span></div>
+ <div class="col" style="gap:16px;align-items:center">${phone('compare',0.78)}<span class="tag">Plans as ranges against that limit</span></div>
+ <div class="col" style="gap:16px;align-items:center">${phone('stepfree',0.78)}<span class="tag">Step-free: say when there's no better plan</span></div></div>`);
+
+/* reports board */
+B['reports']=()=>W(1200,800,'#ECECEC',`<div style="position:absolute;left:60px;top:56px;display:flex;gap:56px;align-items:flex-start">
+ <div class="col" style="gap:16px;align-items:center">${phone('report',0.78)}<span class="tag">Located, structured, anonymous</span></div>
+ <div class="col" style="gap:16px;align-items:center">${phone('reports',0.78)}<span class="tag">Operator, confirmed, unconfirmed</span></div>
+ <div style="width:300px;padding-top:24px">
+  <div class="bt">Rumour control</div>
+  ${[['Where','You can only report the station you are in, checked by location.'],['What','Six fixed choices. No free text, no photos, so nothing personal or abusive gets posted.'],['When it shows','After 2 more riders confirm it, or the operator does. Until then it\'s grey and dashed.'],['When it hides','If train data says the opposite, it\'s hidden and counted, never silently deleted.'],['How long','Reports fade after 20 minutes unless someone confirms them again.']].map(([a,b])=>`<div style="margin-top:18px;padding-top:14px;border-top:1.5px solid #111"><div class="t-tm">${a}</div><div class="t-bm var" style="margin-top:4px">${b}</div></div>`).join('')}
+ </div></div>`);
+
+/* tile: one phone on a tinted board, for galleries (800 x 1000) */
+const tile=(id,bg='#ECECEC')=>W(800,1000,bg,`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">${phone(id,1)}</div>`);
+
+/* ========================== router ========================== */
+const h=location.hash.slice(1)||'index';
+const root=document.getElementById('root');
+if(h.startsWith('s-')){root.innerHTML=S[h.slice(2)]();document.body.style.background='#fff';}
+else if(h.startsWith('t-')){const id=h.slice(2);root.innerHTML=tile(id,['today-strike','last-train','xl','compare'].includes(id)?'#1B1B19':'#ECECEC');}
+else if(B[h]){root.innerHTML=B[h]();}
+else{root.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:40px;padding:40px">${Object.keys(S).map(k=>`<div><div class="t-ll" style="margin-bottom:8px">${k}</div>${phone(k,0.6)}</div>`).join('')}<div>${watch()}</div></div>`;}
+</script>
+</body>
+</html>

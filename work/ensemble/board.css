@@ -1,0 +1,36 @@
+/* Board chrome for the Ensemble documentation images (not part of the system). */
+:root{ --ink:#14161C; --muted:#545A66; --hair:#E3E6EB; --tint:#F4F5F7; --acc:#2B4CFF; --red:#D6246E; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; background:#fff; }
+body{ font-family:"General Sans",system-ui,sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; font-synthesis:none; }
+.frame{ display:none; position:relative; width:1200px; overflow:hidden; background:var(--tint); padding:64px 72px; }
+.frame.on{ display:block; }
+.frame.dark{ background:#101218; color:#F4F5F7; }
+.bh{ margin-bottom:40px; max-width:900px; }
+.bk{ display:flex; align-items:center; gap:10px; margin:0 0 14px; font:500 14px/20px "IBM Plex Mono",monospace; color:var(--muted); }
+.bk::before{ content:""; width:20px; height:3px; border-radius:2px; background:var(--acc); }
+.bh h2{ margin:0; font:600 40px/48px "General Sans"; letter-spacing:-.01em; }
+.bl{ margin:14px 0 0; font:400 19px/28px "General Sans"; color:var(--muted); max-width:820px; }
+.mono{ font-family:"IBM Plex Mono",monospace; }
+.tile{ background:#fff; border-radius:20px; box-shadow:0 0 0 1px var(--hair); }
+.lab{ font:500 13px/18px "IBM Plex Mono",monospace; color:var(--muted); }
+.lab-ink{ color:var(--ink); }
+.h3{ font:600 20px/28px "General Sans"; margin:0; }
+.p{ font:400 16px/24px "General Sans"; color:var(--muted); margin:0; }
+.row{ display:flex; } .col{ display:flex; flex-direction:column; }
+.grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.pill{ display:inline-flex; align-items:center; height:28px; padding:0 12px; border-radius:999px; font:500 13px/18px "IBM Plex Mono",monospace; background:#fff; box-shadow:0 0 0 1px var(--hair); color:var(--ink); white-space:nowrap; }
+.verdict{ white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; height:24px; min-width:64px; padding:0 8px; border-radius:6px; font:600 12px/16px "IBM Plex Mono",monospace; }
+.v-pass{ background:#D9F2E4; color:#14633D; } .v-fail{ background:#FFDDD9; color:#8F1A13; } .v-ui{ background:#E6E8EE; color:#2E3340; }
+.pn{ font:600 12px/1 "IBM Plex Mono"; display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--red); color:#fff; flex:none; }
+/* redline layer */
+.rl{ position:absolute; pointer-events:none; }
+.rl-line{ position:absolute; background:var(--red); }
+.rl-tag{ position:absolute; transform:translate(-50%,-50%); background:var(--red); color:#fff; font:600 13px/1 "IBM Plex Mono"; padding:4px 6px; border-radius:4px; white-space:nowrap; }
+.rl-box{ position:absolute; outline:1px dashed var(--red); background:rgba(214,36,110,.07); }
+/* phones */
+.phone{ position:relative; width:390px; height:844px; border-radius:55px; background:#fff; box-shadow:0 0 0 10px #0E1014, 0 0 0 11px #2A2D35, 0 30px 60px rgba(16,18,27,.25); overflow:hidden; }
+.sb{ display:flex; justify-content:space-between; align-items:center; height:54px; padding:0 32px 0 44px; font:600 16px/1 "General Sans"; }
+.sb-r{ display:flex; gap:6px; align-items:center; }
+.hi{ position:absolute; bottom:8px; left:50%; width:134px; height:5px; margin-left:-67px; border-radius:3px; background:#111; }
+.island{ position:absolute; top:11px; left:50%; width:124px; height:36px; margin-left:-62px; border-radius:20px; background:#000; }

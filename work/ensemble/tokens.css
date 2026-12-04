@@ -1,0 +1,207 @@
+/* =====================================================================
+   Ensemble — a small multi-brand design system (self-initiated concept)
+   One structure, three products: Docket (B2B web), Kin (health, mobile),
+   Ligne (Paris transit, mobile). Brands swap colour + display font only;
+   spacing, radius, type ramp, elevation and body font stay constant.
+   Owner of this file: the Ensemble case study. Other projects may READ
+   these tokens; add new tokens only by appending, never rename.
+   ===================================================================== */
+
+@font-face{font-family:"General Sans";src:url(fonts/GeneralSans-Regular.otf);font-weight:400}
+@font-face{font-family:"General Sans";src:url(fonts/GeneralSans-Medium.otf);font-weight:500}
+@font-face{font-family:"General Sans";src:url(fonts/GeneralSans-Semibold.otf);font-weight:600}
+@font-face{font-family:"General Sans";src:url(fonts/GeneralSans-Bold.otf);font-weight:700}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/IBMPlexMono-Regular.ttf);font-weight:400}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/IBMPlexMono-Bold.ttf);font-weight:700}
+@font-face{font-family:"Young Serif";src:url(fonts/YoungSerif-Regular.ttf);font-weight:400}
+@font-face{font-family:"Big Shoulders";src:url(fonts/BigShoulders-Regular.ttf);font-weight:400}
+@font-face{font-family:"Big Shoulders";src:url(fonts/BigShoulders-Bold.ttf);font-weight:700}
+
+:root{
+  /* ---- Core: space (4dp base, 8dp rhythm) ---- */
+  --sp-0:0; --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px;
+  --sp-8:32px; --sp-10:40px; --sp-12:48px; --sp-16:64px; --sp-20:80px; --sp-24:96px;
+
+  /* ---- Core: radius ---- */
+  --r-xs:4px; --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:28px; --r-full:999px;
+
+  /* ---- Core: type ramp (Material 3 sizes/line-heights) ---- */
+  --font-body:"General Sans",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --font-display:var(--font-body);           /* brand overrides */
+  --display-l:600 57px/64px var(--font-display);
+  --display-m:600 45px/52px var(--font-display);
+  --display-s:600 36px/44px var(--font-display);
+  --headline-l:600 32px/40px var(--font-display);
+  --headline-m:600 28px/36px var(--font-display);
+  --headline-s:600 24px/32px var(--font-display);
+  --title-l:600 22px/28px var(--font-body);
+  --title-m:600 16px/24px var(--font-body);
+  --title-s:600 14px/20px var(--font-body);
+  --body-l:400 16px/24px var(--font-body);
+  --body-m:400 14px/20px var(--font-body);
+  --body-s:400 12px/16px var(--font-body);
+  --label-l:500 14px/20px var(--font-body);
+  --label-m:500 12px/16px var(--font-body);
+  --label-s:500 11px/16px var(--font-body);
+  --data:500 14px/20px var(--font-mono);
+
+  /* ---- Core: elevation ---- */
+  --e-1:0 1px 2px rgba(16,18,27,.08),0 1px 3px rgba(16,18,27,.06);
+  --e-2:0 2px 6px rgba(16,18,27,.08),0 8px 24px rgba(16,18,27,.08);
+  --e-3:0 8px 16px rgba(16,18,27,.10),0 24px 48px rgba(16,18,27,.14);
+
+  /* ---- Core: motion ---- */
+  --ease-standard:cubic-bezier(.2,0,0,1); --ease-emphasized:cubic-bezier(.3,0,0,1);
+  --dur-short:150ms; --dur-medium:300ms;
+
+  /* ---- Semantic roles (neutral default; brands override) ---- */
+  --surface:#FFFFFF; --surface-dim:#F4F5F7; --surface-container:#EEF0F3; --surface-high:#E4E7EC;
+  --on-surface:#14161C; --on-surface-var:#545A66; --outline:#C9CED6; --outline-var:#E3E6EB;
+  --primary:#2B4CFF; --on-primary:#FFFFFF; --primary-container:#DDE3FF; --on-primary-container:#0B1E80;
+  --secondary:#5A6070; --secondary-container:#E6E8EE;
+  --success:#1E7F4F; --success-container:#D9F2E4;
+  --warning:#9A5B00; --warning-container:#FFEBC7;
+  --error:#C2241B; --error-container:#FFDDD9;
+  --info:#0B63B5; --info-container:#D8EAFB;
+  --focus:#2B4CFF;
+}
+
+/* ---- Brand: Docket — B2B document review (calm, dense, trustworthy) ---- */
+[data-brand="docket"]{
+  --font-display:"General Sans",system-ui,sans-serif;
+  /* v1.1: neutrals moved from warm (#F5F4F1 family) to cool blue-grey so they
+     sit with the navy and never read as beige. Names unchanged. */
+  --surface:#FFFFFF; --surface-dim:#F3F5F8; --surface-container:#EBEEF3; --surface-high:#E0E4EB;
+  --on-surface:#15171C; --on-surface-var:#5C5F66; --outline:#C8CED8; --outline-var:#E2E6EC;
+  --primary:#1F3A5F; --on-primary:#FFFFFF; --primary-container:#DCE6F2; --on-primary-container:#0E2340;
+  --secondary:#E8612C; --secondary-container:#FDE3D7;   /* signal: AI-extracted, needs review */
+  --focus:#E8612C;
+}
+
+/* ---- Brand: Kin — care between treatments (warm, quiet, reassuring) ---- */
+[data-brand="kin"]{
+  --font-display:"Young Serif",Georgia,serif;
+  --surface:#FFFFFF; --surface-dim:#F4F7F5; --surface-container:#E9F0EC; --surface-high:#DCE7E1;
+  --on-surface:#132019; --on-surface-var:#4F5F56; --outline:#C3D1C9; --outline-var:#E0E8E3;
+  --primary:#1F6F5C; --on-primary:#FFFFFF; --primary-container:#CFEDE3; --on-primary-container:#063A2E;
+  --secondary:#E9826B; --secondary-container:#FCE2DA;
+  --focus:#1F6F5C;
+}
+
+/* ---- Brand: Ligne — Paris commute during disruptions (bold, fast, glanceable) ---- */
+[data-brand="ligne"]{
+  --font-display:"Big Shoulders","General Sans",sans-serif;
+  --display-l:700 64px/64px var(--font-display);
+  --display-m:700 48px/48px var(--font-display);
+  --display-s:700 40px/40px var(--font-display);
+  --surface:#FFFFFF; --surface-dim:#F3F3F0; --surface-container:#EAEAE5; --surface-high:#DDDDD6;
+  --on-surface:#111111; --on-surface-var:#55554F; --outline:#CACAC2; --outline-var:#E4E4DD;
+  --primary:#111111; --on-primary:#FFE14D; --primary-container:#FFE14D; --on-primary-container:#111111;
+  --secondary:#3D5AFE; --secondary-container:#E0E5FF;
+  --focus:#3D5AFE;
+}
+
+/* =====================================================================
+   v1.1 additions (appended by Ensemble; nothing above was renamed).
+   Every colour pair below was checked with the WCAG 2.2 formula in code.
+   ===================================================================== */
+
+/* 1. Display + headline ramp is re-declared on [data-brand] so a brand
+      set on ANY element (not only <html>) picks up its own display font.
+      Custom properties resolve var() where they are declared, so the
+      :root ramp alone would keep General Sans inside a nested brand. */
+[data-brand]{
+  --display-l:600 57px/64px var(--font-display);
+  --display-m:600 45px/52px var(--font-display);
+  --display-s:600 36px/44px var(--font-display);
+  --headline-l:600 32px/40px var(--font-display);
+  --headline-m:600 28px/36px var(--font-display);
+  --headline-s:600 24px/32px var(--font-display);
+}
+/* Young Serif ships one weight: never let the browser fake a bold. */
+[data-brand="kin"]{
+  --display-l:400 57px/64px var(--font-display);
+  --display-m:400 45px/52px var(--font-display);
+  --display-s:400 36px/44px var(--font-display);
+  --headline-l:400 32px/40px var(--font-display);
+  --headline-m:400 28px/36px var(--font-display);
+  --headline-s:400 24px/32px var(--font-display);
+}
+/* Ligne keeps its tight condensed display sizes (same values as its
+   original block); headlines keep the shared sizes, bold face only. */
+[data-brand="ligne"]{
+  --display-l:700 64px/64px var(--font-display);
+  --display-m:700 48px/48px var(--font-display);
+  --display-s:700 40px/40px var(--font-display);
+  --headline-l:700 32px/40px var(--font-display);
+  --headline-m:700 28px/36px var(--font-display);
+  --headline-s:700 24px/32px var(--font-display);
+}
+
+/* 2. Shared structure: states, focus, touch, scrim (never brand-specific) */
+:root{
+  --state-hover:8%; --state-focus:10%; --state-pressed:12%;
+  --disabled-container:12%; --disabled-content:38%;
+  --focus-width:2px; --focus-offset:2px;
+  --touch-min:48px;
+  --scrim:rgba(16,18,27,.40);
+}
+
+/* 3. Text on status containers. --success on --success-container is
+      only 4.23:1, so status TEXT uses these; status ICONS keep the base. */
+:root{
+  --on-success-container:#14633D;  /* 6.17:1 on --success-container */
+  --on-warning-container:#6E4000;  /* 7.49:1 */
+  --on-error-container:#8F1A13;    /* 7.14:1 */
+  --on-info-container:#084A87;     /* 7.30:1 */
+}
+
+/* 4. Strong outline for input borders (WCAG 1.4.11 needs 3:1).
+      --outline (about 1.6:1) stays for dividers and card edges only.
+   5. --on-secondary / --on-secondary-container: Docket orange (3.40:1)
+      and Kin coral (2.67:1) fail as text colour on white, so they are
+      fills only; text sitting on them uses these tokens.
+   6. Inverse roles for toasts and dark chips. */
+:root{
+  --outline-strong:#80868F;                 /* 3.67:1 on surface */
+  --on-secondary:#FFFFFF; --on-secondary-container:#2E3340;
+  --inverse-surface:#14161C; --inverse-on-surface:#F4F5F7; --inverse-primary:#AEBBFF;
+}
+[data-brand="docket"]{
+  --outline-strong:#7A828F;                 /* 3.88:1 (cool, v1.1) */
+  --on-secondary:#15171C;                   /* 5.27:1 on orange */
+  --on-secondary-container:#7A2E0C;         /* 7.71:1 */
+  --inverse-surface:#15171C; --inverse-on-surface:#F3F5F8; --inverse-primary:#A9C2E6;
+}
+[data-brand="kin"]{
+  --outline-strong:#74877C;                 /* 3.82:1 */
+  --on-secondary:#132019;                   /* 6.30:1 on coral */
+  --on-secondary-container:#7D2F20;         /* 7.41:1 */
+  --inverse-surface:#132019; --inverse-on-surface:#F4F7F5; --inverse-primary:#8ED3BD;
+}
+[data-brand="ligne"]{
+  --outline-strong:#7E7E76;                 /* 4.09:1 */
+  --on-secondary:#FFFFFF;                   /* 5.13:1 */
+  --on-secondary-container:#1A2A9E;         /* 9.00:1 */
+  --inverse-surface:#111111; --inverse-on-surface:#F3F3F0; --inverse-primary:#FFE14D;
+}
+
+/* 7. Display weight as its own token (v1.1). Brand faces ship different
+      weights: Young Serif has 400 only, Big Shoulders 400/700, General Sans
+      400-700. Use font-weight:var(--display-weight) when you set a display
+      face by hand; the --display-* / --headline-* shorthands above already
+      carry the right weight per brand. */
+:root{ --display-weight:600; }
+[data-brand="docket"]{ --display-weight:600; }
+[data-brand="kin"]{ --display-weight:400; }
+[data-brand="ligne"]{ --display-weight:700; }
+
+/* 8. --secondary-ink: the signal colour, darkened until it works as TEXT on
+      surfaces (>= 4.5:1 on surface, surface-dim and surface-container).
+      Use it for orange/coral/blue words; keep --secondary for fills and icons.
+      Docket's local --signal-ink (#A63E17) is this token. */
+:root{ --secondary-ink:#4A5060; }
+[data-brand="docket"]{ --secondary-ink:#A63E17; }   /* 6.32 white, 5.79 dim, 5.43 container */
+[data-brand="kin"]{ --secondary-ink:#9E3F2A; }      /* 6.57, 6.09, 5.67 */
+[data-brand="ligne"]{ --secondary-ink:#2C46D9; }    /* 7.03, 6.33, 5.83 */

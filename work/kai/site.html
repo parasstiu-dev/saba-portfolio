@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kai, Persian café, Paris: screens v2</title>
+<!-- Self-initiated concept by Saba Looalian. Renders every .scr frame (desktop 1440 wide, mobile 390x844).
+     Photos: Unsplash. Persian text uses Kalameh (RTL, isolated). -->
+<style>
+@font-face{font-family:'Erica One';src:url('fonts/EricaOne-Regular.ttf');font-display:block}
+@font-face{font-family:'Kalameh';src:url('fonts/Kalameh-Black.ttf');font-weight:900;font-display:block}
+@font-face{font-family:'Kalameh';src:url('fonts/Kalameh-Bold.ttf');font-weight:700;font-display:block}
+@font-face{font-family:'Kalameh';src:url('fonts/Kalameh-Medium.ttf');font-weight:500;font-display:block}
+@font-face{font-family:'General Sans';src:url('fonts/GeneralSans-Regular.otf');font-weight:400;font-display:block}
+@font-face{font-family:'General Sans';src:url('fonts/GeneralSans-Medium.otf');font-weight:500;font-display:block}
+@font-face{font-family:'General Sans';src:url('fonts/GeneralSans-Semibold.otf');font-weight:600;font-display:block}
+@font-face{font-family:'General Sans';src:url('fonts/GeneralSans-Bold.otf');font-weight:700;font-display:block}
+@font-face{font-family:'Geist Mono';src:url('fonts/GeistMono-Regular.ttf');font-weight:400;font-display:block}
+@font-face{font-family:'Geist Mono';src:url('fonts/GeistMono-Bold.ttf');font-weight:700;font-display:block}
+:root{
+  --saf:#FFC51F; --red:#E32630; --redT:#A50E19; --redD:#9E0F19; --ink:#1F0D0A; --ink2:#3A2621; --ink3:#C9B2A8;
+  --pist:#93D04A; --pink:#FF92BD; --white:#FFFFFF; --mute:#6B524A;
+  --e:'Erica One',fantasy; --sans:'General Sans',system-ui; --mono:'Geist Mono',monospace; --fa:'Kalameh',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#5a5a5a;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;padding:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;width:2400px}
+.scr{position:relative;overflow:hidden;flex:none}
+img{display:block;object-fit:cover;width:100%;height:100%}
+/* M3 type scale */
+.dl{font-size:57px;line-height:64px}.dm{font-size:45px;line-height:52px}.ds{font-size:36px;line-height:44px}
+.hl{font-size:32px;line-height:40px}.hm{font-size:28px;line-height:36px}.hs{font-size:24px;line-height:32px}
+.tl{font-size:22px;line-height:28px}.tm{font-size:16px;line-height:24px;font-weight:600}.ts{font-size:14px;line-height:20px;font-weight:600}
+.bl{font-size:16px;line-height:24px}.bm{font-size:14px;line-height:20px}.bs{font-size:12px;line-height:16px}
+.ll{font-size:14px;line-height:20px;font-weight:600}.lm{font-size:12px;line-height:16px;font-weight:600}
+.e{font-family:var(--e);font-weight:400;letter-spacing:.005em}
+.mono{font-family:var(--mono);font-weight:700;letter-spacing:-.02em}
+.fa{font-family:var(--fa);font-weight:500;direction:rtl;unicode-bidi:isolate}
+.fa.b{font-weight:700}.fa.k{font-weight:900}
+.up{text-transform:uppercase;letter-spacing:.08em}
+.art{position:absolute;font-family:var(--fa);font-weight:900;direction:rtl;line-height:1;white-space:nowrap;pointer-events:none}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.s{width:18px;height:18px}.ic.l{width:28px;height:28px}
+.row{display:flex;align-items:center}.col{display:flex;flex-direction:column}.sp{justify-content:space-between}.g4{gap:4px}.g8{gap:8px}.g12{gap:12px}.g16{gap:16px}.g24{gap:24px}.g32{gap:32px}.f1{flex:1;min-width:0}
+.cookie{clip-path:url(#c-cookie)}.sunny{clip-path:url(#c-sunny)}.flower{clip-path:url(#c-flower)}.clover{clip-path:url(#c-clover)}.burst{clip-path:url(#c-burst)}
+.arch{border-radius:999px 999px 24px 24px;overflow:hidden}
+.stk{position:relative;filter:drop-shadow(0 16px 16px rgba(31,13,10,.25))}
+.stk>.bd{position:absolute;inset:0;background:var(--white)}
+.stk>img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px)}
+
+/* components */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;line-height:24px;white-space:nowrap}
+.btn.h48{height:48px;padding:0 20px}
+.btn-filled{background:var(--ink);color:var(--saf)}
+.btn-red{background:var(--red);color:var(--white)}
+.btn-saf{background:var(--saf);color:var(--ink)}
+.btn-outlined{box-shadow:inset 0 0 0 2px currentColor}
+.btn-text{padding:0 12px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.btn.wide{width:100%;justify-content:space-between}
+.btn.off{background:#D9C7BF;color:#6B524A}
+.icon-btn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;position:relative;flex:none}
+.icon-btn i{position:absolute;top:-2px;right:-2px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--red);color:#fff;font-style:normal;font-size:12px;line-height:22px;font-weight:700;text-align:center}
+.chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;box-shadow:inset 0 0 0 1.5px currentColor}
+.chip.on{box-shadow:none;background:var(--ink);color:var(--saf)}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.price{font-family:var(--mono);font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.pchip{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;background:var(--ink);color:var(--saf);font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:-.02em}
+.stp{display:inline-flex;align-items:center;height:48px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;flex:none}
+.stp span{width:48px;height:48px;display:grid;place-items:center}
+.stp b{min-width:20px;text-align:center;font-family:var(--mono);font-size:16px}
+.add{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--saf);flex:none}
+.card{border-radius:24px;position:relative}
+.banner{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:16px}
+.banner-warning{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.banner-info{background:var(--pist);color:var(--ink)}
+.field{display:flex;flex-direction:column;gap:4px}
+.field .box{height:56px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--ink);display:flex;align-items:center;padding:0 16px;gap:12px;font-size:16px;line-height:24px}
+.field label{font-size:12px;line-height:16px;font-weight:600}
+.field .hint{font-size:12px;line-height:16px;color:var(--mute)}
+.list-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1.5px solid rgba(31,13,10,.16)}
+.th{width:64px;height:64px;flex:none}
+.seg{display:grid;gap:8px}
+.seg>div{min-height:56px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px}
+.seg>div.on{background:var(--ink);color:var(--saf);box-shadow:none}
+.seg>div.full{opacity:.4;text-decoration:line-through}
+.seg small{font-family:var(--mono);font-size:12px;line-height:16px;font-weight:400}
+.radio{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink);flex:none;display:grid;place-items:center}
+.radio.on::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.radio.inv{box-shadow:inset 0 0 0 2px var(--saf)}.radio.inv::after{background:var(--saf)}
+
+/* desktop nav */
+.nav{height:96px;display:flex;align-items:center;padding:0 32px;gap:40px;position:relative;z-index:6}
+.wm{font-family:var(--e);font-size:36px;line-height:40px;color:var(--redT)}
+.nav ul{display:flex;gap:32px;list-style:none;margin-left:auto;font-weight:600;font-size:16px}
+.nav li.on{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:10px}
+.nav .act{display:flex;gap:12px;align-items:center}
+.browserpad{padding:0}
+
+/* mobile */
+.mob{width:390px;height:844px}
+.sb{position:absolute;top:0;left:0;right:0;height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 28px 0 32px;z-index:20;font-weight:600;font-size:16px}
+.sb .r{display:flex;gap:6px;align-items:center}
+.sb svg.sig{width:18px;height:12px}.sb svg.bat{width:27px;height:13px}
+.hi{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:136px;height:5px;border-radius:4px;background:var(--ink);z-index:20}
+.hi.w{background:#fff}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:88px;background:var(--ink);display:flex;justify-content:space-around;align-items:flex-start;padding-top:8px;color:var(--ink3);z-index:10}
+.tabbar>div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;line-height:16px;font-weight:600;width:96px}
+.tabbar .pill{width:64px;height:32px;border-radius:16px;display:grid;place-items:center}
+.tabbar .on{color:var(--saf)}.tabbar .on .pill{background:var(--saf);color:var(--ink)}
+.appbar{position:absolute;top:48px;left:0;right:0;height:64px;display:flex;align-items:center;padding:0 12px 0 16px;gap:8px;z-index:8}
+.bagbar{position:absolute;left:16px;right:16px;bottom:104px;height:64px;border-radius:32px;background:var(--red);color:#fff;display:flex;align-items:center;padding:0 8px 0 24px;z-index:9;box-shadow:0 12px 24px -12px rgba(31,13,10,.6)}
+.bagbar .go{margin-left:auto;height:48px;padding:0 20px;border-radius:24px;background:var(--saf);color:var(--ink);display:flex;align-items:center;gap:8px;font-weight:600}
+.actbar{position:absolute;left:0;right:0;bottom:0;padding:16px 16px 34px;display:flex;gap:12px;z-index:9}
+.sheet{position:absolute;left:0;right:0;bottom:0;border-radius:32px 32px 0 0;z-index:7}
+.handle{width:32px;height:4px;border-radius:2px;background:rgba(31,13,10,.4);margin:12px auto 0}
+.toast{position:absolute;left:16px;right:16px;border-radius:16px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 8px 12px 16px;z-index:12}
+
+/* ===== frame sizes ===== */
+#d-landing{width:1440px;height:1640px;background:var(--saf)}
+#d-menu{width:1440px;height:1100px;background:var(--saf)}
+#d-item{width:1440px;height:900px;background:var(--saf)}
+#d-checkout{width:1440px;height:840px;background:var(--saf)}
+#d-status{width:1440px;height:900px;background:var(--ink)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <clipPath id="c-cookie" clipPathUnits="objectBoundingBox"><path d="M0.5000,0.0000 L0.5222,0.0055 L0.5432,0.0204 L0.5622,0.0408 L0.5796,0.0614 L0.5965,0.0774 L0.6144,0.0854 L0.6349,0.0847 L0.6586,0.0775 L0.6846,0.0681 L0.7112,0.0614 L0.7359,0.0617 L0.7562,0.0713 L0.7707,0.0899 L0.7797,0.1151 L0.7851,0.1425 L0.7900,0.1680 L0.7980,0.1883 L0.8117,0.2020 L0.8320,0.2100 L0.8575,0.2149 L0.8849,0.2203 L0.9101,0.2293 L0.9287,0.2438 L0.9383,0.2641 L0.9386,0.2888 L0.9319,0.3154 L0.9225,0.3414 L0.9153,0.3651 L0.9146,0.3856 L0.9226,0.4035 L0.9386,0.4204 L0.9592,0.4378 L0.9796,0.4568 L0.9945,0.4778 L1.0000,0.5000 L0.9945,0.5222 L0.9796,0.5432 L0.9592,0.5622 L0.9386,0.5796 L0.9226,0.5965 L0.9146,0.6144 L0.9153,0.6349 L0.9225,0.6586 L0.9319,0.6846 L0.9386,0.7112 L0.9383,0.7359 L0.9287,0.7562 L0.9101,0.7707 L0.8849,0.7797 L0.8575,0.7851 L0.8320,0.7900 L0.8117,0.7980 L0.7980,0.8117 L0.7900,0.8320 L0.7851,0.8575 L0.7797,0.8849 L0.7707,0.9101 L0.7562,0.9287 L0.7359,0.9383 L0.7112,0.9386 L0.6846,0.9319 L0.6586,0.9225 L0.6349,0.9153 L0.6144,0.9146 L0.5965,0.9226 L0.5796,0.9386 L0.5622,0.9592 L0.5432,0.9796 L0.5222,0.9945 L0.5000,1.0000 L0.4778,0.9945 L0.4568,0.9796 L0.4378,0.9592 L0.4204,0.9386 L0.4035,0.9226 L0.3856,0.9146 L0.3651,0.9153 L0.3414,0.9225 L0.3154,0.9319 L0.2888,0.9386 L0.2641,0.9383 L0.2438,0.9287 L0.2293,0.9101 L0.2203,0.8849 L0.2149,0.8575 L0.2100,0.8320 L0.2020,0.8117 L0.1883,0.7980 L0.1680,0.7900 L0.1425,0.7851 L0.1151,0.7797 L0.0899,0.7707 L0.0713,0.7562 L0.0617,0.7359 L0.0614,0.7112 L0.0681,0.6846 L0.0775,0.6586 L0.0847,0.6349 L0.0854,0.6144 L0.0774,0.5965 L0.0614,0.5796 L0.0408,0.5622 L0.0204,0.5432 L0.0055,0.5222 L0.0000,0.5000 L0.0055,0.4778 L0.0204,0.4568 L0.0408,0.4378 L0.0614,0.4204 L0.0774,0.4035 L0.0854,0.3856 L0.0847,0.3651 L0.0775,0.3414 L0.0681,0.3154 L0.0614,0.2888 L0.0617,0.2641 L0.0713,0.2438 L0.0899,0.2293 L0.1151,0.2203 L0.1425,0.2149 L0.1680,0.2100 L0.1883,0.2020 L0.2020,0.1883 L0.2100,0.1680 L0.2149,0.1425 L0.2203,0.1151 L0.2293,0.0899 L0.2438,0.0713 L0.2641,0.0617 L0.2888,0.0614 L0.3154,0.0681 L0.3414,0.0775 L0.3651,0.0847 L0.3856,0.0854 L0.4035,0.0774 L0.4204,0.0614 L0.4378,0.0408 L0.4568,0.0204 L0.4778,0.0055 Z"/></clipPath>
+  <clipPath id="c-sunny" clipPathUnits="objectBoundingBox"><path d="M0.5000,0.0000 L0.5223,0.0043 L0.5435,0.0168 L0.5629,0.0358 L0.5800,0.0591 L0.5949,0.0840 L0.6083,0.1077 L0.6210,0.1277 L0.6343,0.1422 L0.6494,0.1504 L0.6675,0.1523 L0.6889,0.1491 L0.7136,0.1425 L0.7409,0.1350 L0.7695,0.1290 L0.7977,0.1267 L0.8234,0.1299 L0.8449,0.1393 L0.8607,0.1551 L0.8701,0.1766 L0.8733,0.2023 L0.8710,0.2305 L0.8650,0.2591 L0.8575,0.2864 L0.8509,0.3111 L0.8477,0.3325 L0.8496,0.3506 L0.8578,0.3657 L0.8723,0.3790 L0.8923,0.3917 L0.9160,0.4051 L0.9409,0.4200 L0.9642,0.4371 L0.9832,0.4565 L0.9957,0.4777 L1.0000,0.5000 L0.9957,0.5223 L0.9832,0.5435 L0.9642,0.5629 L0.9409,0.5800 L0.9160,0.5949 L0.8923,0.6083 L0.8723,0.6210 L0.8578,0.6343 L0.8496,0.6494 L0.8477,0.6675 L0.8509,0.6889 L0.8575,0.7136 L0.8650,0.7409 L0.8710,0.7695 L0.8733,0.7977 L0.8701,0.8234 L0.8607,0.8449 L0.8449,0.8607 L0.8234,0.8701 L0.7977,0.8733 L0.7695,0.8710 L0.7409,0.8650 L0.7136,0.8575 L0.6889,0.8509 L0.6675,0.8477 L0.6494,0.8496 L0.6343,0.8578 L0.6210,0.8723 L0.6083,0.8923 L0.5949,0.9160 L0.5800,0.9409 L0.5629,0.9642 L0.5435,0.9832 L0.5223,0.9957 L0.5000,1.0000 L0.4777,0.9957 L0.4565,0.9832 L0.4371,0.9642 L0.4200,0.9409 L0.4051,0.9160 L0.3917,0.8923 L0.3790,0.8723 L0.3657,0.8578 L0.3506,0.8496 L0.3325,0.8477 L0.3111,0.8509 L0.2864,0.8575 L0.2591,0.8650 L0.2305,0.8710 L0.2023,0.8733 L0.1766,0.8701 L0.1551,0.8607 L0.1393,0.8449 L0.1299,0.8234 L0.1267,0.7977 L0.1290,0.7695 L0.1350,0.7409 L0.1425,0.7136 L0.1491,0.6889 L0.1523,0.6675 L0.1504,0.6494 L0.1422,0.6343 L0.1277,0.6210 L0.1077,0.6083 L0.0840,0.5949 L0.0591,0.5800 L0.0358,0.5629 L0.0168,0.5435 L0.0043,0.5223 L0.0000,0.5000 L0.0043,0.4777 L0.0168,0.4565 L0.0358,0.4371 L0.0591,0.4200 L0.0840,0.4051 L0.1077,0.3917 L0.1277,0.3790 L0.1422,0.3657 L0.1504,0.3506 L0.1523,0.3325 L0.1491,0.3111 L0.1425,0.2864 L0.1350,0.2591 L0.1290,0.2305 L0.1267,0.2023 L0.1299,0.1766 L0.1393,0.1551 L0.1551,0.1393 L0.1766,0.1299 L0.2023,0.1267 L0.2305,0.1290 L0.2591,0.1350 L0.2864,0.1425 L0.3111,0.1491 L0.3325,0.1523 L0.3506,0.1504 L0.3657,0.1422 L0.3790,0.1277 L0.3917,0.1077 L0.4051,0.0840 L0.4200,0.0591 L0.4371,0.0358 L0.4565,0.0168 L0.4777,0.0043 Z"/></clipPath>
+  <clipPath id="c-flower" clipPathUnits="objectBoundingBox"><path d="M0.5000,0.0000 L0.5223,0.0034 L0.5438,0.0133 L0.5638,0.0290 L0.5818,0.0494 L0.5974,0.0732 L0.6108,0.0986 L0.6221,0.1241 L0.6321,0.1480 L0.6414,0.1692 L0.6510,0.1865 L0.6617,0.1995 L0.6746,0.2079 L0.6901,0.2120 L0.7088,0.2126 L0.7308,0.2106 L0.7556,0.2074 L0.7828,0.2042 L0.8113,0.2023 L0.8400,0.2030 L0.8674,0.2070 L0.8921,0.2151 L0.9130,0.2274 L0.9289,0.2437 L0.9392,0.2637 L0.9433,0.2865 L0.9416,0.3113 L0.9345,0.3369 L0.9230,0.3626 L0.9083,0.3873 L0.8921,0.4105 L0.8760,0.4318 L0.8614,0.4510 L0.8499,0.4685 L0.8425,0.4846 L0.8400,0.5000 L0.8425,0.5154 L0.8499,0.5315 L0.8614,0.5490 L0.8760,0.5682 L0.8921,0.5895 L0.9083,0.6127 L0.9230,0.6374 L0.9345,0.6631 L0.9416,0.6887 L0.9433,0.7135 L0.9392,0.7363 L0.9289,0.7563 L0.9130,0.7726 L0.8921,0.7849 L0.8674,0.7930 L0.8400,0.7970 L0.8113,0.7977 L0.7828,0.7958 L0.7556,0.7926 L0.7308,0.7894 L0.7088,0.7874 L0.6901,0.7880 L0.6746,0.7921 L0.6617,0.8005 L0.6510,0.8135 L0.6414,0.8308 L0.6321,0.8520 L0.6221,0.8759 L0.6108,0.9014 L0.5974,0.9268 L0.5818,0.9506 L0.5638,0.9710 L0.5438,0.9867 L0.5223,0.9966 L0.5000,1.0000 L0.4777,0.9966 L0.4562,0.9867 L0.4362,0.9710 L0.4182,0.9506 L0.4026,0.9268 L0.3892,0.9014 L0.3779,0.8759 L0.3679,0.8520 L0.3586,0.8308 L0.3490,0.8135 L0.3383,0.8005 L0.3254,0.7921 L0.3099,0.7880 L0.2912,0.7874 L0.2692,0.7894 L0.2444,0.7926 L0.2172,0.7958 L0.1887,0.7977 L0.1600,0.7970 L0.1326,0.7930 L0.1079,0.7849 L0.0870,0.7726 L0.0711,0.7563 L0.0608,0.7363 L0.0567,0.7135 L0.0584,0.6887 L0.0655,0.6631 L0.0770,0.6374 L0.0917,0.6127 L0.1079,0.5895 L0.1240,0.5682 L0.1386,0.5490 L0.1501,0.5315 L0.1575,0.5154 L0.1600,0.5000 L0.1575,0.4846 L0.1501,0.4685 L0.1386,0.4510 L0.1240,0.4318 L0.1079,0.4105 L0.0917,0.3873 L0.0770,0.3626 L0.0655,0.3369 L0.0584,0.3113 L0.0567,0.2865 L0.0608,0.2637 L0.0711,0.2437 L0.0870,0.2274 L0.1079,0.2151 L0.1326,0.2070 L0.1600,0.2030 L0.1887,0.2023 L0.2172,0.2042 L0.2444,0.2074 L0.2692,0.2106 L0.2912,0.2126 L0.3099,0.2120 L0.3254,0.2079 L0.3383,0.1995 L0.3490,0.1865 L0.3586,0.1692 L0.3679,0.1480 L0.3779,0.1241 L0.3892,0.0986 L0.4026,0.0732 L0.4182,0.0494 L0.4362,0.0290 L0.4562,0.0133 L0.4777,0.0034 Z"/></clipPath>
+  <clipPath id="c-clover" clipPathUnits="objectBoundingBox"><path d="M0.5000,0.0000 L0.5223,0.0024 L0.5441,0.0096 L0.5648,0.0214 L0.5840,0.0372 L0.6012,0.0566 L0.6162,0.0789 L0.6289,0.1033 L0.6392,0.1291 L0.6472,0.1555 L0.6533,0.1817 L0.6577,0.2069 L0.6610,0.2305 L0.6637,0.2521 L0.6663,0.2711 L0.6695,0.2874 L0.6739,0.3009 L0.6800,0.3117 L0.6883,0.3200 L0.6991,0.3261 L0.7126,0.3305 L0.7289,0.3337 L0.7479,0.3363 L0.7695,0.3390 L0.7931,0.3423 L0.8183,0.3467 L0.8445,0.3528 L0.8709,0.3608 L0.8967,0.3711 L0.9211,0.3838 L0.9434,0.3988 L0.9628,0.4160 L0.9786,0.4352 L0.9904,0.4559 L0.9976,0.4777 L1.0000,0.5000 L0.9976,0.5223 L0.9904,0.5441 L0.9786,0.5648 L0.9628,0.5840 L0.9434,0.6012 L0.9211,0.6162 L0.8967,0.6289 L0.8709,0.6392 L0.8445,0.6472 L0.8183,0.6533 L0.7931,0.6577 L0.7695,0.6610 L0.7479,0.6637 L0.7289,0.6663 L0.7126,0.6695 L0.6991,0.6739 L0.6883,0.6800 L0.6800,0.6883 L0.6739,0.6991 L0.6695,0.7126 L0.6663,0.7289 L0.6637,0.7479 L0.6610,0.7695 L0.6577,0.7931 L0.6533,0.8183 L0.6472,0.8445 L0.6392,0.8709 L0.6289,0.8967 L0.6162,0.9211 L0.6012,0.9434 L0.5840,0.9628 L0.5648,0.9786 L0.5441,0.9904 L0.5223,0.9976 L0.5000,1.0000 L0.4777,0.9976 L0.4559,0.9904 L0.4352,0.9786 L0.4160,0.9628 L0.3988,0.9434 L0.3838,0.9211 L0.3711,0.8967 L0.3608,0.8709 L0.3528,0.8445 L0.3467,0.8183 L0.3423,0.7931 L0.3390,0.7695 L0.3363,0.7479 L0.3337,0.7289 L0.3305,0.7126 L0.3261,0.6991 L0.3200,0.6883 L0.3117,0.6800 L0.3009,0.6739 L0.2874,0.6695 L0.2711,0.6663 L0.2521,0.6637 L0.2305,0.6610 L0.2069,0.6577 L0.1817,0.6533 L0.1555,0.6472 L0.1291,0.6392 L0.1033,0.6289 L0.0789,0.6162 L0.0566,0.6012 L0.0372,0.5840 L0.0214,0.5648 L0.0096,0.5441 L0.0024,0.5223 L0.0000,0.5000 L0.0024,0.4777 L0.0096,0.4559 L0.0214,0.4352 L0.0372,0.4160 L0.0566,0.3988 L0.0789,0.3838 L0.1033,0.3711 L0.1291,0.3608 L0.1555,0.3528 L0.1817,0.3467 L0.2069,0.3423 L0.2305,0.3390 L0.2521,0.3363 L0.2711,0.3337 L0.2874,0.3305 L0.3009,0.3261 L0.3117,0.3200 L0.3200,0.3117 L0.3261,0.3009 L0.3305,0.2874 L0.3337,0.2711 L0.3363,0.2521 L0.3390,0.2305 L0.3423,0.2069 L0.3467,0.1817 L0.3528,0.1555 L0.3608,0.1291 L0.3711,0.1033 L0.3838,0.0789 L0.3988,0.0566 L0.4160,0.0372 L0.4352,0.0214 L0.4559,0.0096 L0.4777,0.0024 Z"/></clipPath>
+  <clipPath id="c-burst" clipPathUnits="objectBoundingBox"><path d="M0.5000,0.0000 L0.5220,0.0098 L0.5420,0.0332 L0.5601,0.0566 L0.5786,0.0670 L0.6004,0.0600 L0.6261,0.0431 L0.6527,0.0299 L0.6755,0.0323 L0.6912,0.0526 L0.7010,0.0826 L0.7105,0.1088 L0.7262,0.1214 L0.7511,0.1196 L0.7817,0.1123 L0.8099,0.1114 L0.8277,0.1249 L0.8329,0.1518 L0.8312,0.1833 L0.8328,0.2092 L0.8463,0.2238 L0.8727,0.2292 L0.9041,0.2332 L0.9283,0.2441 L0.9366,0.2651 L0.9295,0.2932 L0.9170,0.3218 L0.9124,0.3452 L0.9239,0.3623 L0.9492,0.3760 L0.9765,0.3913 L0.9918,0.4107 L0.9881,0.4339 L0.9694,0.4577 L0.9488,0.4798 L0.9400,0.5000 L0.9488,0.5202 L0.9694,0.5423 L0.9881,0.5661 L0.9918,0.5893 L0.9765,0.6087 L0.9492,0.6240 L0.9239,0.6377 L0.9124,0.6548 L0.9170,0.6782 L0.9295,0.7068 L0.9366,0.7349 L0.9283,0.7559 L0.9041,0.7668 L0.8727,0.7708 L0.8463,0.7762 L0.8328,0.7908 L0.8312,0.8167 L0.8329,0.8482 L0.8277,0.8751 L0.8099,0.8886 L0.7817,0.8877 L0.7511,0.8804 L0.7262,0.8786 L0.7105,0.8912 L0.7010,0.9174 L0.6912,0.9474 L0.6755,0.9677 L0.6527,0.9701 L0.6261,0.9569 L0.6004,0.9400 L0.5786,0.9330 L0.5601,0.9434 L0.5420,0.9668 L0.5220,0.9902 L0.5000,1.0000 L0.4780,0.9902 L0.4580,0.9668 L0.4399,0.9434 L0.4214,0.9330 L0.3996,0.9400 L0.3739,0.9569 L0.3473,0.9701 L0.3245,0.9677 L0.3088,0.9474 L0.2990,0.9174 L0.2895,0.8912 L0.2738,0.8786 L0.2489,0.8804 L0.2183,0.8877 L0.1901,0.8886 L0.1723,0.8751 L0.1671,0.8482 L0.1688,0.8167 L0.1672,0.7908 L0.1537,0.7762 L0.1273,0.7708 L0.0959,0.7668 L0.0717,0.7559 L0.0634,0.7349 L0.0705,0.7068 L0.0830,0.6782 L0.0876,0.6548 L0.0761,0.6377 L0.0508,0.6240 L0.0235,0.6087 L0.0082,0.5893 L0.0119,0.5661 L0.0306,0.5423 L0.0512,0.5202 L0.0600,0.5000 L0.0512,0.4798 L0.0306,0.4577 L0.0119,0.4339 L0.0082,0.4107 L0.0235,0.3913 L0.0508,0.3760 L0.0761,0.3623 L0.0876,0.3452 L0.0830,0.3218 L0.0705,0.2932 L0.0634,0.2651 L0.0717,0.2441 L0.0959,0.2332 L0.1273,0.2292 L0.1537,0.2238 L0.1672,0.2092 L0.1688,0.1833 L0.1671,0.1518 L0.1723,0.1249 L0.1901,0.1114 L0.2183,0.1123 L0.2489,0.1196 L0.2738,0.1214 L0.2895,0.1088 L0.2990,0.0826 L0.3088,0.0526 L0.3245,0.0323 L0.3473,0.0299 L0.3739,0.0431 L0.3996,0.0600 L0.4214,0.0670 L0.4399,0.0566 L0.4580,0.0332 L0.4780,0.0098 Z"/></clipPath>
+  <symbol id="khatam" viewBox="0 0 24 24"><path d="M12 1l2.6 4.7 5.2-1.5-1.5 5.2L23 12l-4.7 2.6 1.5 5.2-5.2-1.5L12 23l-2.6-4.7-5.2 1.5 1.5-5.2L1 12l4.7-2.6-1.5-5.2 5.2 1.5z"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12a1.5 1.5 0 0 1-1.5 1.4h-9A1.5 1.5 0 0 1 6 20z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="filter" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="teaglass" viewBox="0 0 24 24"><path d="M7 4h10l-1.4 14.5a2 2 0 0 1-2 1.8h-3.2a2 2 0 0 1-2-1.8z"/><path d="M7.6 9.5h8.8"/><path d="M5 21h14"/></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15z"/><path d="M5 19l8-8"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="flower" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><path d="M12 9.6C10 6 10.5 3.5 12 3c1.5.5 2 3 0 6.6zM12 14.4c2 3.6 1.5 6.1 0 6.6-1.5-.5-2-3 0-6.6zM9.6 12C6 14 3.5 13.5 3 12c.5-1.5 3-2 6.6 0zM14.4 12c3.6-2 6.1-1.5 6.6 0-.5 1.5-3 2-6.6 0z"/></symbol>
+  <symbol id="sigbars" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></symbol>
+  <symbol id="battery" viewBox="0 0 26 13"><rect x="1" y="1" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/><rect x="2.8" y="2.8" width="15" height="7.4" rx="2" fill="currentColor"/><rect x="23.6" y="4.3" width="1.6" height="4.4" rx=".8" fill="currentColor" opacity=".55"/></symbol>
+ </defs>
+</svg>
+
+
+<!-- ================= DESKTOP: LANDING ================= -->
+<section class="scr" id="d-landing">
+  <nav class="nav">
+    <span class="wm">kai</span>
+    <ul><li>Menu</li><li>Order ahead</li><li>Yalda</li><li>Visit</li></ul>
+    <div class="act">
+      <span class="badge" style="background:var(--ink);color:var(--pist);height:32px;padding:0 14px"><span class="dot"></span>Open until 18:00</span>
+      <span class="icon-btn" style="box-shadow:inset 0 0 0 1.5px var(--ink)"><svg class="ic"><use href="#bag"/></svg></span>
+      <span class="btn btn-filled h48">Order for pickup</span>
+    </div>
+  </nav>
+  <!-- hero -->
+  <div style="position:absolute;left:32px;top:168px;width:640px">
+    <span class="badge" style="background:var(--pist);height:32px;padding:0 14px;font-size:14px"><svg class="ic s"><use href="#clock"/></svg>Order now, ready in about 10 minutes</span>
+    <h1 class="e" style="font-size:96px;line-height:96px;margin-top:32px">Tea first.<br>Baklava<br><span style="color:var(--redT)">second.</span></h1>
+    <p class="tl" style="margin-top:32px;max-width:560px">A Persian café on rue de Charonne. Samovar tea, pastries out of the oven at 7, and breakfast the Tehran way.</p>
+    <div class="row g8" style="margin-top:40px">
+      <span class="btn btn-filled">Order for pickup<svg class="ic"><use href="#arrow"/></svg></span>
+      <span class="btn btn-text">See the full menu</span>
+    </div>
+  </div>
+  <div style="position:absolute;left:720px;top:120px;width:688px;height:656px">
+    <div class="burst" style="position:absolute;inset:0;background:var(--red)"></div>
+    <div class="sunny" style="position:absolute;left:64px;top:48px;width:560px;height:560px"><img src="photos/teaglass.jpg" alt=""></div>
+    <div style="position:absolute;right:0;bottom:40px;background:var(--ink);color:var(--saf);border-radius:16px;padding:12px 16px;transform:rotate(-6deg);box-shadow:0 12px 16px -8px rgba(0,0,0,.35)">
+      <div class="ts">Brewed on the samovar</div><div class="mono bm" style="color:#fff">since 08:00 today</div>
+    </div>
+  </div>
+  
+  <!-- favourites -->
+  <div style="position:absolute;top:832px;left:0;right:0;height:400px;background:var(--red);color:#fff;padding:56px 32px 0">
+    <div class="row sp"><h2 class="e" style="font-size:48px;line-height:56px">Today’s favourites</h2><span class="btn btn-outlined h48" style="color:#fff">All 24 items<svg class="ic"><use href="#arrow"/></svg></span></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px">
+      <div class="row g24"><div class="stk cookie" style="width:200px;height:200px"><div class="bd cookie"></div><img class="cookie" src="photos/baklavatea.jpg" alt=""></div>
+        <div class="col g8"><span class="tl" style="font-weight:600">Rose-water baklava</span><span class="fa bl" style="text-align:left">باقلوای گلاب</span><div class="row g8" style="margin-top:8px"><span class="pchip">€5.50</span><span class="add" style="background:var(--saf);color:var(--ink)"><svg class="ic"><use href="#plus"/></svg></span></div></div></div>
+      <div class="row g24"><div class="stk sunny" style="width:200px;height:200px"><div class="bd sunny"></div><img class="sunny" src="photos/latte2.jpg" alt=""></div>
+        <div class="col g8"><span class="tl" style="font-weight:600">Saffron latte</span><span class="fa bl" style="text-align:left">لاته زعفرانی</span><div class="row g8" style="margin-top:8px"><span class="pchip">€5.80</span><span class="add" style="background:var(--saf);color:var(--ink)"><svg class="ic"><use href="#plus"/></svg></span></div></div></div>
+      <div class="row g24"><div class="stk flower" style="width:200px;height:200px"><div class="bd flower"></div><img class="flower" src="photos/icecream4.jpg" alt=""></div>
+        <div class="col g8"><span class="tl" style="font-weight:600">Saffron bastani</span><span class="fa bl" style="text-align:left">بستنی زعفرانی</span><div class="row g8" style="margin-top:8px"><span class="pchip">€6.00</span><span class="add" style="background:var(--saf);color:var(--ink)"><svg class="ic"><use href="#plus"/></svg></span></div></div></div>
+    </div>
+  </div>
+  <!-- breakfast -->
+  <div style="position:absolute;top:1232px;left:0;right:0;height:264px;background:var(--ink);color:#fff">
+    <div class="arch" style="position:absolute;left:32px;top:32px;width:352px;height:232px;border-radius:999px 999px 0 0"><img src="photos/samovar2.jpg" alt=""></div>
+    <div style="position:absolute;left:432px;top:48px;width:480px">
+      <h3 class="e" style="font-size:40px;line-height:48px;color:var(--saf)">Breakfast,<br>Tehran-style.</h3>
+      <p class="bl" style="margin-top:16px;color:var(--ink3)">Every day until 13:00. Barbari bread, feta, walnuts, herbs and eggs.</p>
+    </div>
+    <div class="art" style="right:40px;top:40px;font-size:144px;color:var(--pink)">صبحانه</div>
+  </div>
+  <!-- visit -->
+  <div style="position:absolute;top:1496px;left:0;right:0;height:144px;background:var(--pist);display:flex;align-items:center;padding:0 32px;gap:48px">
+    <h3 class="e" style="font-size:48px;line-height:56px">Come hungry.</h3>
+    <div class="row g8 tm" style="margin-left:auto"><svg class="ic"><use href="#pin"/></svg>18 rue de Charonne, Paris 11e</div>
+    <div class="col"><span class="tm">Tue–Sun 08:00–18:00</span><span class="bm">Closed on Mondays</span></div>
+  </div>
+</section>
+
+<!-- ================= DESKTOP: MENU (ordering) ================= -->
+<section class="scr" id="d-menu">
+  <nav class="nav">
+    <span class="wm">kai</span>
+    <ul><li class="on">Menu</li><li>Order ahead</li><li>Yalda</li><li>Visit</li></ul>
+    <div class="act"><span class="badge" style="background:var(--ink);color:var(--pist);height:32px;padding:0 14px"><span class="dot"></span>Open until 18:00</span></div>
+  </nav>
+  <div style="position:absolute;left:32px;top:128px;width:920px">
+    <div class="row sp" style="align-items:flex-end">
+      <div><h1 class="e" style="font-size:72px;line-height:80px">The menu</h1><p class="tl" style="margin-top:8px">Order now, pick up at the counter. No queue.</p></div>
+      <div class="art" style="position:static;font-size:120px;color:var(--redT)">منو</div>
+    </div>
+    <div class="row g8" style="margin-top:32px"><span class="chip on">Tea &amp; coffee</span><span class="chip">Pastries</span><span class="chip">Breakfast · until 13:00</span><span class="chip">Yalda</span></div>
+    <div style="margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      <div class="card" style="background:var(--red);color:#fff;padding:24px;height:304px">
+        <div class="stk sunny" style="width:184px;height:184px;position:absolute;right:24px;top:24px"><div class="bd sunny"></div><img class="sunny" src="photos/latte2.jpg" alt=""></div>
+        <div style="position:absolute;left:24px;bottom:24px;right:24px" class="row sp"><div class="col g4"><span class="tl" style="font-weight:600">Saffron latte</span><span class="fa bl" style="text-align:left">لاته زعفرانی</span><span class="bm" style="margin-top:4px">Espresso, saffron, a little rose.</span></div>
+          <div class="row g8"><span class="price tl">€5.80</span><span class="add" style="background:var(--saf);color:var(--ink)"><svg class="ic"><use href="#plus"/></svg></span></div></div>
+      </div>
+      <div class="card" style="background:var(--white);padding:24px;height:304px">
+        <div class="stk cookie" style="width:184px;height:184px;position:absolute;right:24px;top:24px"><div class="bd cookie" style="background:var(--saf)"></div><img class="cookie" src="photos/teaglass.jpg" alt=""></div>
+        <div style="position:absolute;left:24px;bottom:24px;right:24px" class="row sp"><div class="col g4"><span class="tl" style="font-weight:600">Chai-e dami</span><span class="fa bl" style="text-align:left">چای دمی</span><span class="bm" style="margin-top:4px">Brewed slowly on the samovar.</span></div>
+          <div class="row g8"><span class="price tl">€3.50</span><span class="stp"><span><svg class="ic"><use href="#minus"/></svg></span><b>2</b><span><svg class="ic"><use href="#plus"/></svg></span></span></div></div>
+      </div>
+      <div class="card" style="background:var(--pist);padding:24px;height:304px">
+        <div class="stk flower" style="width:184px;height:184px;position:absolute;right:24px;top:24px"><div class="bd flower"></div><img class="flower" src="photos/latte1.jpg" alt=""></div>
+        <div style="position:absolute;left:24px;bottom:24px;right:24px" class="row sp"><div class="col g4"><span class="tl" style="font-weight:600">Cardamom latte</span><span class="fa bl" style="text-align:left">لاته هل</span><span class="bm" style="margin-top:4px">Oat milk on request, same price.</span></div>
+          <div class="row g8"><span class="price tl">€5.00</span><span class="add"><svg class="ic"><use href="#plus"/></svg></span></div></div>
+      </div>
+      <div class="card" style="background:rgba(255,255,255,.55);padding:24px;height:304px;box-shadow:inset 0 0 0 2px rgba(31,13,10,.25)">
+        <div class="stk clover" style="width:184px;height:184px;position:absolute;right:24px;top:24px;filter:grayscale(1) opacity(.55)"><div class="bd clover"></div><img class="clover" src="photos/samovar2.jpg" alt=""></div>
+        <span class="badge" style="position:absolute;left:24px;top:24px;background:var(--ink);color:#fff">Sold out today</span>
+        <div style="position:absolute;left:24px;bottom:24px;right:24px" class="row sp"><div class="col g4" style="color:var(--mute)"><span class="tl" style="font-weight:600">Samovar for two</span><span class="fa bl" style="text-align:left">سماور دونفره</span><span class="bm" style="margin-top:4px">Back tomorrow from 08:00.</span></div>
+          <span class="price tl" style="color:var(--mute)">€12.00</span></div>
+      </div>
+    </div>
+  </div>
+  <!-- bag preview -->
+  <aside style="position:absolute;right:32px;top:128px;width:424px;background:var(--ink);color:#fff;border-radius:32px;padding:32px">
+    <div class="row sp"><h2 class="e" style="font-size:36px;line-height:44px;color:var(--saf)">Your bag</h2><span class="bm" style="color:var(--ink3)">3 items</span></div>
+    <div style="margin-top:16px">
+      <div class="list-row" style="border-color:var(--ink2)"><div class="th cookie"><img class="cookie" src="photos/teaglass.jpg" alt=""></div><div class="f1"><div class="tm">Chai-e dami</div><div class="bm" style="color:var(--ink3)">2 glasses</div></div><span class="price bl">€7.00</span></div>
+      <div class="list-row" style="border-color:var(--ink2)"><div class="th sunny"><img class="sunny" src="photos/baklavatea.jpg" alt=""></div><div class="f1"><div class="tm">Rose-water baklava</div><div class="bm" style="color:var(--ink3)">2 pieces</div></div><span class="price bl">€5.50</span></div>
+      <div class="list-row" style="border-color:var(--ink2);border-bottom:1.5px solid var(--ink2)"><div class="th flower"><img class="flower" src="photos/kadayif.jpg" alt=""></div><div class="f1"><div class="tm">Pistachio kadayif</div><div class="bm" style="color:var(--ink3)">1 slice</div></div><span class="price bl">€6.50</span></div>
+    </div>
+    <div class="row g12" style="margin-top:24px;background:var(--ink2);border-radius:16px;padding:16px">
+      <svg class="ic" style="color:var(--pist)"><use href="#clock"/></svg>
+      <div class="f1"><div class="tm">Ready at about 10:45</div><div class="bm" style="color:var(--ink3)">Or choose a later time at checkout</div></div>
+    </div>
+    <div class="row sp" style="margin-top:24px"><span class="tl">Total</span><span class="price hm" style="color:var(--saf)">€19.00</span></div>
+    <span class="btn btn-saf wide" style="margin-top:16px">Go to checkout<svg class="ic"><use href="#arrow"/></svg></span>
+  </aside>
+</section>
+
+<!-- ================= DESKTOP: ITEM DETAIL (dialog) ================= -->
+<section class="scr" id="d-item">
+  <nav class="nav" style="opacity:.35"><span class="wm">kai</span><ul><li class="on">Menu</li><li>Order ahead</li><li>Yalda</li><li>Visit</li></ul></nav>
+  <div style="position:absolute;inset:0;background:rgba(31,13,10,.55);z-index:7"></div>
+  <div style="position:absolute;left:220px;top:120px;width:1000px;height:660px;background:var(--saf);border-radius:40px;z-index:8;overflow:hidden;display:flex">
+    <div style="width:440px;background:var(--red);position:relative;flex:none">
+      <div class="stk sunny" style="position:absolute;left:40px;top:120px;width:360px;height:360px"><div class="bd sunny"></div><img class="sunny" src="photos/baklavatea.jpg" alt=""></div>
+      <span class="badge" style="position:absolute;left:32px;top:32px;background:var(--saf);color:var(--ink);height:32px;padding:0 14px">Out of the oven at 07:00</span>
+      <div class="art" style="left:32px;bottom:24px;font-size:72px;color:#fff;opacity:.95">گلاب</div>
+    </div>
+    <div class="f1" style="padding:40px 40px 32px;display:flex;flex-direction:column">
+      <div class="row sp" style="align-items:flex-start"><div><h2 class="e" style="font-size:44px;line-height:52px">Rose-water<br>baklava</h2><div class="fa b hs" style="text-align:left;margin-top:8px">باقلوای گلاب</div></div>
+        <span class="icon-btn" style="box-shadow:inset 0 0 0 1.5px var(--ink)"><svg class="ic"><use href="#close"/></svg></span></div>
+      <p class="bl" style="margin-top:16px">Thin filo, ground pistachio and a light rose-water syrup. Not too sweet, the way it is in Yazd.</p>
+      <div class="row g8" style="margin-top:16px"><span class="badge" style="box-shadow:inset 0 0 0 1.5px var(--ink)">Contains nuts</span><span class="badge" style="box-shadow:inset 0 0 0 1.5px var(--ink)">Gluten</span><span class="badge" style="box-shadow:inset 0 0 0 1.5px var(--ink)">Vegetarian</span></div>
+      <div class="ts up" style="margin-top:32px">How many pieces?</div>
+      <div class="seg" style="grid-template-columns:repeat(3,1fr);margin-top:12px">
+        <div class="on"><span class="ts">2 pieces</span><small>€5.50</small></div>
+        <div><span class="ts">6 pieces</span><small>€15.00</small></div>
+        <div><span class="ts">12 pieces · box</span><small>€28.00</small></div>
+      </div>
+      <div class="banner banner-info" style="margin-top:16px;padding:12px 16px"><svg class="ic"><use href="#teaglass"/></svg><div class="f1 bm"><b>Goes well with chai-e dami.</b> Add a glass for €3.50.</div><span class="ts" style="text-decoration:underline;text-underline-offset:4px">Add</span></div>
+      <div class="row g12" style="margin-top:auto"><span class="stp"><span><svg class="ic"><use href="#minus"/></svg></span><b>1</b><span><svg class="ic"><use href="#plus"/></svg></span></span><span class="btn btn-filled f1" style="justify-content:space-between">Add to bag<span class="price">€5.50</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DESKTOP: CHECKOUT ================= -->
+<section class="scr" id="d-checkout">
+  <nav class="nav"><span class="wm">kai</span><div class="row g8 tm" style="margin-left:auto"><svg class="ic"><use href="#back"/></svg>Back to the menu</div></nav>
+  <div style="position:absolute;left:32px;top:120px;width:840px">
+    <h1 class="e" style="font-size:64px;line-height:72px">Checkout</h1>
+    <div class="ts up" style="margin-top:40px">1 · When will you pick it up?</div>
+    <div class="row g12" style="margin-top:12px">
+      <div class="card f1" style="background:var(--ink);color:var(--saf);padding:16px 20px;border-radius:16px"><div class="row g12"><span class="radio on inv"></span><div><div class="tm">As soon as it’s ready</div><div class="mono bm" style="color:#fff">about 10:45 · 12 min</div></div></div></div>
+      <div class="card f1" style="padding:16px 20px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--ink)"><div class="row g12"><span class="radio"></span><div><div class="tm">Later today</div><div class="bm">Next free slot: 11:00</div></div></div></div>
+    </div>
+    <div class="ts up" style="margin-top:40px">2 · Who is it for?</div>
+    <div class="row g16" style="margin-top:12px">
+      <div class="field f1"><label>Name for the order</label><div class="box">Léa</div><span class="hint">We call this name at the counter.</span></div>
+      <div class="field f1"><label>Phone, optional</label><div class="box mono" style="font-weight:400">06 12 34 56 78</div><span class="hint">We text you once, when it’s ready.</span></div>
+    </div>
+    <div class="ts up" style="margin-top:40px">3 · Payment</div>
+    <div class="row g12" style="margin-top:12px">
+      <div class="card f1" style="padding:16px 20px;border-radius:16px;background:var(--white);box-shadow:inset 0 0 0 2px var(--ink)"><div class="row g12"><span class="radio on"></span><div class="f1"><div class="tm">Card ending 4242</div><div class="bm">Saved on this device</div></div></div></div>
+      <div class="card f1" style="padding:16px 20px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--ink)"><div class="row g12"><span class="radio"></span><div class="f1"><div class="tm">Phone wallet</div><div class="bm">Pay with your phone</div></div></div></div>
+    </div>
+  </div>
+  <aside style="position:absolute;right:32px;top:120px;width:440px;background:var(--ink);color:#fff;border-radius:32px;padding:32px">
+    <div class="row sp"><h2 class="hs" style="font-weight:600">Your order</h2><span class="ts" style="color:var(--saf);text-decoration:underline;text-underline-offset:4px">Edit</span></div>
+    <div style="margin-top:16px" class="col">
+      <div class="row sp bl" style="padding:12px 0;border-top:1.5px solid var(--ink2)"><span>2 × Chai-e dami</span><span class="price">€7.00</span></div>
+      <div class="row sp bl" style="padding:12px 0;border-top:1.5px solid var(--ink2)"><span>Rose-water baklava, 2 pcs</span><span class="price">€5.50</span></div>
+      <div class="row sp bl" style="padding:12px 0;border-top:1.5px solid var(--ink2);border-bottom:1.5px solid var(--ink2)"><span>Pistachio kadayif</span><span class="price">€6.50</span></div>
+    </div>
+    <div class="row g12" style="margin-top:24px"><svg class="ic" style="color:var(--pist)"><use href="#pin"/></svg><div><div class="tm">Pick up at the counter</div><div class="bm" style="color:var(--ink3)">18 rue de Charonne · no need to queue</div></div></div>
+    <div class="row sp" style="margin-top:32px"><span class="tl">Total</span><span class="price hm" style="color:var(--saf)">€19.00</span></div>
+    <span class="btn btn-saf wide" style="margin-top:16px">Pay €19.00 · ready about 10:45<svg class="ic"><use href="#arrow"/></svg></span>
+    <p class="bs" style="color:var(--ink3);margin-top:12px;text-align:center">Changed your mind? Cancel for free until we start making it.</p>
+  </aside>
+</section>
+
+<!-- ================= DESKTOP: ORDER STATUS ================= -->
+<section class="scr" id="d-status">
+  <nav class="nav"><span class="wm" style="color:var(--saf)">kai</span><ul style="color:var(--saf)"><li>Menu</li><li class="on">Your order</li><li>Visit</li></ul></nav>
+  <div style="position:absolute;left:32px;top:136px;width:720px;color:#fff">
+    <span class="badge" style="background:var(--pist);color:var(--ink);height:32px;padding:0 14px"><span class="dot"></span>Paid · €19.00</span>
+    <h1 class="e" style="font-size:88px;line-height:96px;color:var(--saf);margin-top:24px">It’s in the<br>oven, Léa.</h1>
+    <p class="tl" style="margin-top:24px;color:var(--ink3)">Ready at about <b class="mono" style="color:#fff">10:45</b>. We’ll text you when it’s on the counter.</p>
+    <div class="col" style="margin-top:48px;gap:0">
+      <div class="row g16" style="height:56px"><span class="add" style="background:var(--pist);color:var(--ink);width:32px;height:32px"><svg class="ic s"><use href="#check"/></svg></span><span class="tm f1">Order received</span><span class="mono bm" style="color:var(--ink3)">10:33</span></div>
+      <div class="row g16" style="height:56px"><span class="add" style="background:var(--saf);color:var(--ink);width:32px;height:32px"><span class="dot"></span></span><span class="tm f1" style="color:var(--saf)">Being made: 2 teas, baklava, kadayif</span><span class="mono bm" style="color:var(--ink3)">now</span></div>
+      <div class="row g16" style="height:56px;opacity:.55"><span style="width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff"></span><span class="tm f1">Ready at the counter</span><span class="mono bm">~10:45</span></div>
+    </div>
+  </div>
+  <div style="position:absolute;right:32px;top:136px;width:520px;height:600px;background:var(--saf);border-radius:40px;padding:40px;text-align:center" class="col">
+    <span class="ts up">Show this at the counter</span>
+    <div class="e" style="font-size:160px;line-height:168px;margin-top:24px;color:var(--redT)">K-27</div>
+    <div class="fa k" style="font-size:40px;line-height:48px;margin-top:8px">نوش جان</div>
+    <div class="bm" style="margin-top:4px">“Noosh-e jan”: enjoy it.</div>
+    <div style="margin-top:32px;border-top:1.5px solid rgba(31,13,10,.2);padding-top:16px;text-align:left" class="col g4 bm"><div class="row sp"><span>2 × Chai-e dami</span><span class="price">€7.00</span></div><div class="row sp"><span>Rose-water baklava, 2 pcs</span><span class="price">€5.50</span></div><div class="row sp"><span>Pistachio kadayif</span><span class="price">€6.50</span></div></div>
+    <div class="row g12" style="margin-top:auto;justify-content:center"><span class="btn btn-filled h48"><svg class="ic"><use href="#pin"/></svg>Directions</span><span class="btn btn-outlined h48">Cancel order</span></div>
+  </div>
+</section>
+
+<!-- ================= MOBILE ================= -->
+<!-- m-home -->
+<section class="scr mob" id="m-home" style="background:var(--saf)">
+  <div class="sb"><span>9:41</span><span class="r"><svg class="sig" viewBox="0 0 18 12"><use href="#sigbars"/></svg><svg class="bat" viewBox="0 0 26 13"><use href="#battery"/></svg></span></div>
+  <div class="appbar"><span class="wm" style="font-size:32px">kai</span><span class="badge" style="background:var(--ink);color:var(--pist);margin-left:auto"><span class="dot"></span>Open until 18:00</span><span class="icon-btn"><svg class="ic"><use href="#bag"/></svg></span></div>
+  <div style="position:absolute;top:128px;left:16px;right:16px">
+    <h1 class="e" style="font-size:44px;line-height:48px">Tea first.<br>Baklava <span style="color:var(--redT)">second.</span></h1>
+    <div class="card" style="margin-top:20px;background:var(--red);color:#fff;height:184px;overflow:hidden;padding:20px">
+      <div class="stk sunny" style="position:absolute;right:-24px;top:-12px;width:200px;height:200px"><div class="bd sunny"></div><img class="sunny" src="photos/teaglass.jpg" alt=""></div>
+      <div class="tl" style="font-weight:600;max-width:170px">Order ahead, skip the queue</div>
+      <div class="bm" style="margin-top:4px">Ready in about 10 min</div>
+      <span class="btn btn-saf h48" style="position:absolute;left:20px;bottom:20px">Start an order<svg class="ic"><use href="#arrow"/></svg></span>
+    </div>
+    <div class="row sp" style="margin-top:24px"><span class="tm">Today’s favourites</span><span class="ts" style="text-decoration:underline;text-underline-offset:4px">Full menu</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+      <div class="card" style="background:var(--white);height:200px;padding:12px">
+        <div class="stk cookie" style="width:96px;height:96px"><div class="bd cookie" style="background:var(--saf)"></div><img class="cookie" src="photos/baklavatea.jpg" alt=""></div>
+        <div class="ts" style="margin-top:8px">Rose-water baklava</div><div class="row sp" style="margin-top:4px"><span class="price bm">€5.50</span><span class="add" style="width:40px;height:40px"><svg class="ic"><use href="#plus"/></svg></span></div>
+      </div>
+      <div class="card" style="background:var(--pist);height:200px;padding:12px">
+        <div class="stk flower" style="width:96px;height:96px"><div class="bd flower"></div><img class="flower" src="photos/latte2.jpg" alt=""></div>
+        <div class="ts" style="margin-top:8px">Saffron latte</div><div class="row sp" style="margin-top:4px"><span class="price bm">€5.80</span><span class="add" style="width:40px;height:40px"><svg class="ic"><use href="#plus"/></svg></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tabbar"><div class="on"><span class="pill"><svg class="ic"><use href="#home"/></svg></span>Home</div><div><span class="pill"><svg class="ic"><use href="#list"/></svg></span>Menu</div><div><span class="pill"><svg class="ic"><use href="#clock"/></svg></span>Orders</div></div>
+  <div class="hi w"></div>
+</section>
+
+<!-- m-menu -->
+<section class="scr mob" id="m-menu" style="background:var(--saf)">
+  <div class="sb"><span>9:41</span><span class="r"><svg class="sig" viewBox="0 0 18 12"><use href="#sigbars"/></svg><svg class="bat" viewBox="0 0 26 13"><use href="#battery"/></svg></span></div>
+  <div class="appbar"><h1 class="e" style="font-size:32px;line-height:40px">Menu</h1><span class="fa k" style="font-size:28px;color:var(--redT);margin-left:8px">منو</span><span class="icon-btn" style="margin-left:auto"><svg class="ic"><use href="#search"/></svg></span></div>
+  <div class="row g8" style="position:absolute;top:120px;left:16px;right:0;overflow:hidden"><span class="chip on">Pastries</span><span class="chip">Tea &amp; coffee</span><span class="chip">Breakfast</span><span class="chip">Yalda</span></div>
+  <div style="position:absolute;top:180px;left:16px;right:16px">
+    <div class="list-row" style="border:none"><div class="th sunny"><img class="sunny" src="photos/baklavatea.jpg" alt=""></div><div class="f1"><div class="tm">Rose-water baklava</div><div class="fa bm" style="text-align:left">باقلوای گلاب</div><div class="row g8" style="margin-top:2px"><span class="price bm">from €5.50</span><span class="bs">· nuts</span></div></div><span class="stp"><span><svg class="ic"><use href="#minus"/></svg></span><b>1</b><span><svg class="ic"><use href="#plus"/></svg></span></span></div>
+    <div class="list-row"><div class="th cookie"><img class="cookie" src="photos/bread2.jpg" alt=""></div><div class="f1"><div class="tm">Pistachio baklava</div><div class="fa bm" style="text-align:left">باقلوای پسته</div><div class="row g8" style="margin-top:2px"><span class="price bm">from €4.80</span><span class="bs">· nuts</span></div></div><span class="add"><svg class="ic"><use href="#plus"/></svg></span></div>
+    <div class="list-row"><div class="th flower"><img class="flower" src="photos/kadayif.jpg" alt=""></div><div class="f1"><div class="tm">Pistachio kadayif</div><div class="fa bm" style="text-align:left">کادایف پسته</div><div class="row g8" style="margin-top:2px"><span class="price bm">€6.50</span><span class="bs">· nuts, dairy</span></div></div><span class="stp"><span><svg class="ic"><use href="#minus"/></svg></span><b>1</b><span><svg class="ic"><use href="#plus"/></svg></span></span></div>
+    <div class="list-row"><div class="th clover"><img class="clover" src="photos/pistcake1.jpg" alt=""></div><div class="f1"><div class="tm">Rose &amp; pistachio cake</div><div class="fa bm" style="text-align:left">کیک گل‌سرخ و پسته</div><div class="row g8" style="margin-top:2px"><span class="price bm">€7.00</span><span class="bs">· nuts, dairy</span></div></div><span class="add"><svg class="ic"><use href="#plus"/></svg></span></div>
+    <div class="list-row" style="opacity:.55"><div class="th cookie" style="filter:grayscale(1)"><img class="cookie" src="photos/cookies1.jpg" alt=""></div><div class="f1"><div class="tm">Yalda tin, for four</div><div class="bm"><b>Sold out today</b> · back Tue 08:00</div></div><span class="price bm">€38.00</span></div>
+  </div>
+  <div class="bagbar"><div class="col"><span class="tm">2 items</span><span class="price bm">€12.00</span></div><span class="go">View bag<svg class="ic"><use href="#arrow"/></svg></span></div>
+  <div class="tabbar"><div><span class="pill"><svg class="ic"><use href="#home"/></svg></span>Home</div><div class="on"><span class="pill"><svg class="ic"><use href="#list"/></svg></span>Menu</div><div><span class="pill"><svg class="ic"><use href="#clock"/></svg></span>Orders</div></div>
+  <div class="hi w"></div>
+</section>
+
+<!-- m-item -->
+<section class="scr mob" id="m-item" style="background:var(--red)">
+  <div class="sb" style="color:#fff"><span>9:41</span><span class="r"><svg class="sig" viewBox="0 0 18 12"><use href="#sigbars"/></svg><svg class="bat" viewBox="0 0 26 13"><use href="#battery"/></svg></span></div>
+  <div class="appbar"><span class="icon-btn" style="background:var(--saf)"><svg class="ic"><use href="#back"/></svg></span><span class="badge" style="background:var(--saf);margin-left:auto">Out of the oven at 07:00</span></div>
+  <div class="stk sunny" style="position:absolute;left:83px;top:116px;width:224px;height:224px"><div class="bd sunny"></div><img class="sunny" src="photos/baklavatea.jpg" alt=""></div>
+  <div class="sheet" style="top:364px;background:var(--saf);padding:24px 16px 0">
+    <div class="row sp" style="align-items:flex-start"><div><h2 class="e" style="font-size:30px;line-height:36px">Rose-water<br>baklava</h2><div class="fa b tl" style="text-align:left;margin-top:4px">باقلوای گلاب</div></div><span class="price hs" style="margin-top:2px">€5.50</span></div>
+    <p class="bm" style="margin-top:8px">Thin filo, ground pistachio, a light rose-water syrup.</p>
+    <div class="row g8" style="margin-top:8px"><span class="badge" style="box-shadow:inset 0 0 0 1.5px var(--ink)">Contains nuts</span><span class="badge" style="box-shadow:inset 0 0 0 1.5px var(--ink)">Gluten</span></div>
+    <div class="ts up" style="margin-top:16px">How many pieces?</div>
+    <div class="seg" style="grid-template-columns:repeat(3,1fr);margin-top:8px">
+      <div class="on"><span class="ts">2 pcs</span><small>€5.50</small></div><div><span class="ts">6 pcs</span><small>€15.00</small></div><div><span class="ts">12 · box</span><small>€28.00</small></div>
+    </div>
+    <div class="banner banner-info" style="margin-top:16px;padding:12px"><svg class="ic"><use href="#teaglass"/></svg><div class="f1 bm"><b>Goes well with chai-e dami</b>, €3.50</div><span class="ts" style="text-decoration:underline;text-underline-offset:4px">Add</span></div>
+  </div>
+  <div class="actbar" style="background:var(--saf)"><span class="stp"><span><svg class="ic"><use href="#minus"/></svg></span><b>1</b><span><svg class="ic"><use href="#plus"/></svg></span></span><span class="btn btn-filled f1" style="justify-content:space-between;padding:0 20px">Add to bag<span class="price">€5.50</span></span></div>
+  <div class="hi"></div>
+</section>
+
+<!-- m-bag -->
+<section class="scr mob" id="m-bag" style="background:var(--saf)">
+  <div class="sb"><span>9:41</span><span class="r"><svg class="sig" viewBox="0 0 18 12"><use href="#sigbars"/></svg><svg class="bat" viewBox="0 0 26 13"><use href="#battery"/></svg></span></div>
+  <div class="appbar"><span class="icon-btn"><svg class="ic"><use href="#back"/></svg></span><h1 class="e" style="font-size:28px;line-height:36px">Your bag</h1></div>
+  <div style="position:absolute;top:120px;left:16px;right:16px">
+    <div class="list-row" style="border:none"><div class="th cookie" style="width:56px;height:56px"><img class="cookie" src="photos/teaglass.jpg" alt=""></div><div class="f1"><div class="tm">Chai-e dami</div><div class="price bm">€7.00</div></div><span class="stp"><span><svg class="ic"><use href="#minus"/></svg></span><b>2</b><span><svg class="ic"><use href="#plus"/></svg></span></span></div>
+    <div class="list-row"><div class="th sunny" style="width:56px;height:56px"><img class="sunny" src="photos/baklavatea.jpg" alt=""></div><div class="f1"><div class="tm">Rose-water baklava</div><div class="bm">2 pcs · <span class="price">€5.50</span></div></div><span class="stp"><span><svg class="ic"><use href="#minus"/></svg></span><b>1</b><span><svg class="ic"><use href="#plus"/></svg></span></span></div>
+    <div class="list-row" style="border-bottom:1.5px solid rgba(31,13,10,.16)"><div class="th flower" style="width:56px;height:56px"><img class="flower" src="photos/kadayif.jpg" alt=""></div><div class="f1"><div class="tm">Pistachio kadayif</div><div class="price bm">€6.50</div></div><span class="stp"><span><svg class="ic"><use href="#minus"/></svg></span><b>1</b><span><svg class="ic"><use href="#plus"/></svg></span></span></div>
+    <div class="ts up" style="margin-top:24px">Pickup time</div>
+    <div class="card" style="margin-top:8px;background:var(--ink);color:#fff;border-radius:16px;padding:16px" ><div class="row g12"><span class="radio on inv"></span><div class="f1"><div class="tm" style="color:var(--saf)">As soon as it’s ready</div><div class="mono bm">about 10:45</div></div></div></div>
+    <div class="card" style="margin-top:8px;border-radius:16px;padding:16px;box-shadow:inset 0 0 0 1.5px var(--ink)"><div class="row g12"><span class="radio"></span><div class="f1"><div class="tm">Later today</div><div class="bm">Until 17:45, in 15-minute slots</div></div></div></div>
+  </div>
+  <div class="actbar" style="flex-direction:column;gap:8px"><div class="row sp"><span class="tm">Total</span><span class="price hs">€19.00</span></div><span class="btn btn-filled wide">Continue<svg class="ic"><use href="#arrow"/></svg></span></div>
+  <div class="hi"></div>
+</section>
+
+<!-- m-checkout -->
+<section class="scr mob" id="m-checkout" style="background:var(--saf)">
+  <div class="sb"><span>9:41</span><span class="r"><svg class="sig" viewBox="0 0 18 12"><use href="#sigbars"/></svg><svg class="bat" viewBox="0 0 26 13"><use href="#battery"/></svg></span></div>
+  <div class="appbar"><span class="icon-btn"><svg class="ic"><use href="#back"/></svg></span><h1 class="e" style="font-size:28px;line-height:36px">Checkout</h1></div>
+  <div style="position:absolute;top:120px;left:16px;right:16px" class="col g16">
+    <div class="card row g12" style="background:var(--pist);border-radius:16px;padding:16px"><svg class="ic"><use href="#clock"/></svg><div class="f1"><div class="tm">Ready at about 10:45</div><div class="bm">18 rue de Charonne, at the counter</div></div><span class="ts" style="text-decoration:underline;text-underline-offset:4px">Change</span></div>
+    <div class="field"><label>Name for the order</label><div class="box">Léa</div><span class="hint">We call this name at the counter.</span></div>
+    <div class="field"><label>Phone, optional</label><div class="box mono" style="font-weight:400">06 12 34 56 78</div><span class="hint">We text you once, when it’s ready. Nothing else.</span></div>
+    <div><div class="ts up">Pay with</div>
+      <div class="card" style="margin-top:8px;border-radius:16px;padding:16px;background:var(--white);box-shadow:inset 0 0 0 2px var(--ink)"><div class="row g12"><span class="radio on"></span><div class="f1 tm">Card ending 4242</div></div></div>
+      <div class="card" style="margin-top:8px;border-radius:16px;padding:16px;box-shadow:inset 0 0 0 1.5px var(--ink)"><div class="row g12"><span class="radio"></span><div class="f1 tm">Phone wallet</div></div></div>
+    </div>
+  </div>
+  <div class="actbar" style="flex-direction:column;gap:8px"><span class="btn btn-filled wide">Pay €19.00<svg class="ic"><use href="#arrow"/></svg></span><p class="bs" style="text-align:center">Cancel for free until we start making it.</p></div>
+  <div class="hi"></div>
+</section>
+
+<!-- m-status -->
+<section class="scr mob" id="m-status" style="background:var(--ink);color:#fff">
+  <div class="sb" style="color:#fff"><span>9:41</span><span class="r"><svg class="sig" viewBox="0 0 18 12"><use href="#sigbars"/></svg><svg class="bat" viewBox="0 0 26 13"><use href="#battery"/></svg></span></div>
+  <div class="appbar"><span class="icon-btn" style="color:#fff"><svg class="ic"><use href="#close"/></svg></span><span class="badge" style="background:var(--pist);color:var(--ink);margin-left:auto">Paid · €19.00</span></div>
+  <div style="position:absolute;top:128px;left:16px;right:16px">
+    <h1 class="e" style="font-size:40px;line-height:44px;color:var(--saf)">It’s in the<br>oven, Léa.</h1>
+    <p class="bl" style="margin-top:8px;color:var(--ink3)">Ready at about <b class="mono" style="color:#fff">10:45</b>. We’ll text you.</p>
+    <div class="card" style="margin-top:24px;background:var(--saf);color:var(--ink);border-radius:32px;padding:24px;text-align:center">
+      <div class="ts up">Show this at the counter</div>
+      <div class="e" style="font-size:88px;line-height:96px;color:var(--redT);margin-top:8px">K-27</div>
+      <div class="fa k" style="font-size:24px;line-height:32px">نوش جان</div>
+    </div>
+    <div class="col" style="margin-top:16px">
+      <div class="row g12" style="height:48px"><span class="add" style="background:var(--pist);color:var(--ink);width:28px;height:28px"><svg class="ic s"><use href="#check"/></svg></span><span class="tm f1">Order received</span><span class="mono bm" style="color:var(--ink3)">10:33</span></div>
+      <div class="row g12" style="height:48px"><span class="add" style="background:var(--saf);color:var(--ink);width:28px;height:28px"><span class="dot"></span></span><span class="tm f1" style="color:var(--saf)">Being made</span><span class="mono bm" style="color:var(--ink3)">now</span></div>
+      <div class="row g12" style="height:48px;opacity:.55"><span style="width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff"></span><span class="tm f1">Ready at the counter</span><span class="mono bm">~10:45</span></div>
+    </div>
+  </div>
+  <div class="actbar"><span class="btn btn-outlined f1" style="color:var(--saf)"><svg class="ic"><use href="#pin"/></svg>Directions, 4 min walk</span></div>
+  <div class="hi w"></div>
+</section>
+
+<!-- ===== STATES ===== -->
+<!-- s-empty -->
+<section class="scr mob" id="s-empty" style="background:var(--saf)">
+  <div class="sb"><span>9:41</span><span class="r"><svg class="sig" viewBox="0 0 18 12"><use href="#sigbars"/></svg><svg class="bat" viewBox="0 0 26 13"><use href="#battery"/></svg></span></div>
+  <div class="appbar"><span class="icon-btn"><svg class="ic"><use href="#back"/></svg></span><h1 class="e" style="font-size:28px;line-height:36px">Your bag</h1></div>
+  <div style="position:absolute;top:184px;left:24px;right:24px;text-align:center" class="col">
+    <div class="stk flower" style="width:200px;height:200px;margin:0 auto"><div class="bd flower"></div><img class="flower" src="photos/teaglass.jpg" alt=""></div>
+    <h2 class="e" style="font-size:32px;line-height:40px;margin-top:32px">Nothing here yet.</h2>
+    <p class="bl" style="margin-top:8px">The samovar is on, though. Most people start with a glass of chai-e dami and two pieces of baklava.</p>
+  </div>
+  <div class="actbar" style="flex-direction:column;gap:8px"><span class="btn btn-filled wide">Add tea and baklava · €9.00<svg class="ic"><use href="#plus"/></svg></span><span class="btn btn-text" style="align-self:center">Browse the menu</span></div>
+  <div class="hi"></div>
+</section>
+
+<!-- s-soldout -->
+<section class="scr mob" id="s-soldout" style="background:#7A1B22">
+  <div class="sb" style="color:#fff"><span>9:41</span><span class="r"><svg class="sig" viewBox="0 0 18 12"><use href="#sigbars"/></svg><svg class="bat" viewBox="0 0 26 13"><use href="#battery"/></svg></span></div>
+  <div class="appbar"><span class="icon-btn" style="background:var(--saf)"><svg class="ic"><use href="#back"/></svg></span></div>
+  <div class="stk cookie" style="position:absolute;left:95px;top:120px;width:200px;height:200px;filter:grayscale(1) drop-shadow(0 16px 16px rgba(0,0,0,.3))"><div class="bd cookie"></div><img class="cookie" src="photos/cookies1.jpg" alt=""></div>
+  <div class="sheet" style="top:352px;background:var(--saf);padding:24px 16px 0">
+    <span class="badge" style="background:var(--ink);color:#fff">Sold out today</span>
+    <h2 class="e" style="font-size:30px;line-height:36px;margin-top:12px">Yalda tin, for four</h2>
+    <p class="bm" style="margin-top:8px">We baked 40 this morning and they’re gone. The next batch is ready on Tuesday at 08:00.</p>
+    <div class="card row g12" style="margin-top:16px;background:var(--white);border-radius:16px;padding:12px"><div class="th sunny" style="width:56px;height:56px"><img class="sunny" src="photos/baklavatea.jpg" alt=""></div><div class="f1"><div class="ts">Still warm: baklava box, 12 pcs</div><div class="price bm">€28.00</div></div><span class="add"><svg class="ic"><use href="#plus"/></svg></span></div>
+  </div>
+  <div class="actbar" style="background:var(--saf);flex-direction:column;gap:8px"><span class="btn btn-filled wide">Reserve one for Tuesday<svg class="ic"><use href="#arrow"/></svg></span><p class="bs" style="text-align:center">You pay when you pick it up.</p></div>
+  <div class="hi"></div>
+</section>
+
+<!-- s-closed -->
+<section class="scr mob" id="s-closed" style="background:var(--ink);color:#fff">
+  <div class="sb" style="color:#fff"><span>21:12</span><span class="r"><svg class="sig" viewBox="0 0 18 12"><use href="#sigbars"/></svg><svg class="bat" viewBox="0 0 26 13"><use href="#battery"/></svg></span></div>
+  <div class="appbar"><span class="wm" style="font-size:32px;color:var(--saf)">kai</span><span class="badge" style="box-shadow:inset 0 0 0 1.5px var(--ink3);color:var(--ink3);margin-left:auto"><span class="dot"></span>Closed · opens 08:00</span></div>
+  <div class="art" style="right:16px;top:144px;font-size:84px;color:var(--pink)">شب بخیر</div>
+  <div style="position:absolute;top:296px;left:16px;right:16px">
+    <h1 class="e" style="font-size:40px;line-height:44px;color:var(--saf)">The samovar is<br>off for tonight.</h1>
+    <p class="bl" style="margin-top:12px;color:var(--ink3)">We open tomorrow, Tuesday, at 08:00. Order now and it’ll be waiting for you.</p>
+    <div class="ts up" style="margin-top:24px;color:var(--saf)">Tuesday pickup</div>
+    <div class="seg" style="grid-template-columns:repeat(4,1fr);margin-top:8px">
+      <div class="on" style="background:var(--saf);color:var(--ink)"><span class="ts mono">08:00</span></div><div style="box-shadow:inset 0 0 0 1.5px var(--ink3)"><span class="ts mono">08:15</span></div><div style="box-shadow:inset 0 0 0 1.5px var(--ink3)"><span class="ts mono">08:30</span></div><div style="box-shadow:inset 0 0 0 1.5px var(--ink3)"><span class="ts mono">08:45</span></div>
+    </div>
+  </div>
+  <div class="actbar"><span class="btn btn-saf wide">Order for Tuesday 08:00<svg class="ic"><use href="#arrow"/></svg></span></div>
+  <div class="hi w"></div>
+</section>
+
+<!-- s-slot -->
+<section class="scr mob" id="s-slot" style="background:var(--saf)">
+  <div class="sb"><span>9:41</span><span class="r"><svg class="sig" viewBox="0 0 18 12"><use href="#sigbars"/></svg><svg class="bat" viewBox="0 0 26 13"><use href="#battery"/></svg></span></div>
+  <div class="appbar"><span class="icon-btn"><svg class="ic"><use href="#back"/></svg></span><h1 class="e" style="font-size:28px;line-height:36px">Pickup time</h1></div>
+  <div style="position:absolute;top:120px;left:16px;right:16px">
+    <div class="banner banner-warning"><svg class="ic"><use href="#clock"/></svg><div class="f1"><div class="tm">11:30 just filled up</div><div class="bm">Someone ordered a breakfast for six. We moved you to 11:45, or pick another time.</div></div></div>
+    <div class="ts up" style="margin-top:24px">Later today</div>
+    <div class="seg" style="grid-template-columns:repeat(4,1fr);margin-top:8px">
+      <div><span class="ts mono">11:00</span></div><div><span class="ts mono">11:15</span></div><div class="full"><span class="ts mono">11:30</span><small>full</small></div><div class="on"><span class="ts mono">11:45</span></div>
+      <div><span class="ts mono">12:00</span></div><div><span class="ts mono">12:15</span></div><div><span class="ts mono">12:30</span></div><div class="full"><span class="ts mono">12:45</span><small>full</small></div>
+      <div><span class="ts mono">13:00</span></div><div><span class="ts mono">13:15</span></div><div><span class="ts mono">13:30</span></div><div><span class="ts mono">13:45</span></div>
+    </div>
+    <p class="bm" style="margin-top:16px">Breakfast stops at 13:00. Slots after that are for tea and pastries only.</p>
+  </div>
+  <div class="actbar"><span class="btn btn-filled wide">Pick up at 11:45 · pay €19.00<svg class="ic"><use href="#arrow"/></svg></span></div>
+  <div class="hi"></div>
+</section>
+
+<!-- ===== OPTIONS: pickup time (explorations) ===== -->
+<section class="scr" id="opt-a" style="width:390px;height:456px;background:var(--saf);padding:24px 16px">
+  <div class="ts up">Option A · Free time picker</div>
+  <h3 class="e" style="font-size:28px;line-height:36px;margin-top:8px">Pick any time</h3>
+  <div style="margin-top:24px;height:232px;border-radius:24px;background:var(--white);position:relative;overflow:hidden" class="row">
+    <div style="position:absolute;left:12px;right:12px;top:92px;height:48px;border-radius:12px;background:rgba(31,13,10,.08)"></div>
+    <div class="col f1 mono" style="align-items:center;gap:12px;font-size:20px;line-height:36px;position:relative"><span style="opacity:.2">08</span><span style="opacity:.45">09</span><span style="font-size:26px">10</span><span style="opacity:.45">11</span><span style="opacity:.2">12</span></div>
+    <div class="mono" style="font-size:26px;position:relative">:</div>
+    <div class="col f1 mono" style="align-items:center;gap:12px;font-size:20px;line-height:36px;position:relative"><span style="opacity:.2">35</span><span style="opacity:.45">36</span><span style="font-size:26px">37</span><span style="opacity:.45">38</span><span style="opacity:.2">39</span></div>
+  </div>
+  <div class="banner banner-warning" style="margin-top:16px;padding:12px"><svg class="ic"><use href="#close"/></svg><div class="bm">Lets people choose 10:37 when the kitchen can’t make it.</div></div>
+</section>
+<section class="scr" id="opt-b" style="width:390px;height:456px;background:var(--saf);padding:24px 16px">
+  <div class="ts up">Option B · Now, or a 15-min slot</div>
+  <h3 class="e" style="font-size:28px;line-height:36px;margin-top:8px">When it suits you</h3>
+  <div class="card" style="margin-top:12px;background:var(--ink);color:#fff;border-radius:16px;padding:14px 16px"><div class="row g12"><span class="radio on inv"></span><div class="f1"><div class="tm" style="color:var(--saf)">As soon as it’s ready</div><div class="mono bm">about 10:45</div></div></div></div>
+  <div class="card" style="margin-top:8px;border-radius:16px;padding:14px 16px;box-shadow:inset 0 0 0 1.5px var(--ink)"><div class="row g12"><span class="radio"></span><div class="f1"><div class="tm">Later today</div><div class="bm">Next free slot: 11:00</div></div></div></div>
+  <div class="seg" style="grid-template-columns:repeat(4,1fr);margin-top:12px"><div><span class="ts mono">11:00</span></div><div><span class="ts mono">11:15</span></div><div class="full"><span class="ts mono">11:30</span><small>full</small></div><div><span class="ts mono">11:45</span></div></div>
+  <div class="banner banner-info" style="margin-top:8px;padding:8px 12px"><svg class="ic"><use href="#check"/></svg><div class="bm">Every slot has a cap, so full times look full.</div></div>
+  <div class="row" style="margin-top:12px;height:48px;border-radius:24px;background:var(--ink);color:var(--saf);padding:0 24px;justify-content:space-between"><span class="tm">Pay &amp; pick up at 10:45</span><span class="mono tm">€19.00</span></div>
+</section>
+<section class="scr" id="opt-c" style="width:390px;height:456px;background:var(--saf);padding:24px 16px">
+  <div class="ts up">Option C · As soon as possible only</div>
+  <h3 class="e" style="font-size:28px;line-height:36px;margin-top:8px">Ready in 12 min</h3>
+  <div style="margin-top:24px;height:232px;border-radius:24px;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px">
+    <div class="e" style="font-size:72px;line-height:80px;color:#fff">12</div><div class="tm">minutes, at the counter</div>
+  </div>
+  <div class="banner banner-warning" style="margin-top:16px;padding:12px"><svg class="ic"><use href="#close"/></svg><div class="bm">No way to order a Yalda tin or a team breakfast ahead.</div></div>
+</section>
+
+<!-- ===== SYSTEM ===== -->
+<section class="scr" id="d-system" style="width:1440px;height:720px;background:#FFF;padding:56px">
+  <div class="row sp" style="align-items:flex-end"><h2 class="e" style="font-size:56px;line-height:64px">The kai kit</h2><span class="bl" style="max-width:520px;text-align:right">Five colours, three type families, five shapes. Every pair below is checked for contrast.</span></div>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px">
+    <div class="card" style="background:var(--saf);height:168px;padding:16px"><div class="tm">Saffron</div><div class="mono bm">#FFC51F</div><div class="bs" style="position:absolute;bottom:16px">Ink on it 11.8 : 1<br>Red text <b>#A50E19</b> 5.0 : 1</div></div>
+    <div class="card" style="background:var(--red);height:168px;padding:16px;color:#fff"><div class="tm">Pomegranate</div><div class="mono bm">#E32630</div><div class="bs" style="position:absolute;bottom:16px">White on it 4.6 : 1</div></div>
+    <div class="card" style="background:var(--ink);height:168px;padding:16px;color:#fff"><div class="tm">Ink</div><div class="mono bm">#1F0D0A</div><div class="bs" style="position:absolute;bottom:16px">Saffron on it 11.8 : 1</div></div>
+    <div class="card" style="background:var(--pist);height:168px;padding:16px"><div class="tm">Pistachio</div><div class="mono bm">#93D04A</div><div class="bs" style="position:absolute;bottom:16px">Ink on it 10.1 : 1</div></div>
+    <div class="card" style="background:var(--pink);height:168px;padding:16px"><div class="tm">Rose</div><div class="mono bm">#FF92BD</div><div class="bs" style="position:absolute;bottom:16px">Ink on it 9.0 : 1</div></div>
+  </div>
+  <div class="row" style="margin-top:40px;gap:56px;align-items:flex-start">
+    <div class="col g12" style="width:520px">
+      <div class="e" style="font-size:48px;line-height:56px">Erica One</div><div class="bm">Headlines only. Short, loud, never more than three lines.</div>
+      <div class="row g16" style="margin-top:8px;align-items:baseline"><span class="tl" style="font-weight:600">General Sans</span><span class="mono tl">Geist Mono €5.50</span></div><div class="bm">Interface text, and every price and time in mono so digits line up.</div>
+      <div class="row g16" style="margin-top:8px;align-items:baseline"><span class="fa k" style="font-size:40px;line-height:48px">چای</span><span class="fa b tl">باقلوای گلاب</span></div><div class="bm">Kalameh for Persian: names under every item, right to left.</div>
+    </div>
+    <div class="col g16 f1">
+      <div class="row g16">
+        <div class="cookie" style="width:104px;height:104px;background:var(--red)"></div><div class="sunny" style="width:104px;height:104px;background:var(--saf)"></div><div class="flower" style="width:104px;height:104px;background:var(--pist)"></div><div class="clover" style="width:104px;height:104px;background:var(--pink)"></div><div class="burst" style="width:104px;height:104px;background:var(--ink)"></div>
+      </div>
+      <div class="bm">Material 3 Expressive shapes frame every photo. Same five, everywhere.</div>
+      <div class="row g8" style="margin-top:8px;flex-wrap:wrap"><span class="btn btn-filled h48">Order for pickup</span><span class="btn btn-outlined h48">Directions</span><span class="chip on">Pastries</span><span class="chip">Breakfast</span><span class="stp"><span><svg class="ic"><use href="#minus"/></svg></span><b>2</b><span><svg class="ic"><use href="#plus"/></svg></span></span><span class="pchip">€5.50</span><span class="badge" style="background:var(--ink);color:#fff">Sold out today</span></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

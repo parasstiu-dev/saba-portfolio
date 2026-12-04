@@ -1,0 +1,398 @@
+{
+  "slug": "docket",
+  "title": "Docket",
+  "tagline": "AI reads the 140-page auction file. A person checks every fact in seconds.",
+  "kind": "Self-initiated concept",
+  "year": "2026",
+  "role": "Product design, UX writing",
+  "platform": "Web app (desktop)",
+  "tools": ["HTML/CSS", "Ensemble design system"],
+  "accent": "#E8612C",
+  "tint": "#E4EAF2",
+  "cover": "cover.jpg",
+  "thumb": "thumb.jpg",
+  "summary": "Docket is a review workspace for analysts and paralegals who buy property at French judicial auctions. AI pulls the 25 facts an investor needs out of long legal files, and the product is built around one job: letting a person check each fact against its source sentence, fast, and sign it off. I designed the flows, the states and every word on screen.",
+  "facts": [
+    {"label": "Challenge", "value": "AI extraction is fast but sometimes wrong. If people re-read 140 pages to trust it, nothing is saved."},
+    {"label": "For", "value": "Analysts and paralegals preparing bids on seized property in Île-de-France"},
+    {"label": "Made", "value": "12 desktop screens, 8 detail studies, review flow, states, microcopy, one-page export"},
+    {"label": "Status", "value": "Concept. Not built, not tested with users yet"}
+  ],
+  "chapters": [
+    {
+      "id": "overview",
+      "nav": "Overview",
+      "blocks": [
+        {
+          "type": "text",
+          "kicker": "The idea",
+          "heading": "Don't ask people to trust the AI. Make checking it faster than doubting it.",
+          "body": [
+            "A judicial auction file in France often runs past a hundred pages: the lawyer's sale terms, a bailiff's visit report, the land registry extract, technical surveys. An investor needs maybe 25 facts from it. The starting bid, the hearing date, the deposit, who lives there, what is owed, what can go wrong.",
+            "Language models can pull those facts out in a minute. The hard part is what comes after: a person has to put their name on them. Docket is designed for that moment."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/b-hero.jpg",
+          "alt": "Docket review screen: a French auction document on the left with a highlighted sentence, a list of extracted facts on the right with one fact open for checking, and a keyboard shortcut sheet.",
+          "caption": "The review screen. Left: the source document. Right: the facts, with what needs a person first. The open fact shows the exact sentence it came from.",
+          "width": "full"
+        },
+        {
+          "type": "stat",
+          "items": [
+            {"value": "4 keys", "label": "run the whole review: J, K, Enter, E"},
+            {"value": "6 states", "label": "per fact, each named in words, never a bare score"},
+            {"value": "1 page", "label": "investor summary, every fact cited to its page"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "nav": "Context",
+      "blocks": [
+        {
+          "type": "text",
+          "kicker": "Context",
+          "heading": "A seized flat in Saint-Denis, a hearing in seven weeks",
+          "body": [
+            "When a bank seizes a property, the court sells it at auction. In Île-de-France that means the tribunals of Bobigny, Créteil, Nanterre or Paris. Bids go through a lawyer, a deposit of 10% of the starting bid is due before bidding, and anyone can overbid by 10% within ten days of the sale. Miss a detail and the cost is real: buying a flat you thought was empty and finding a tenant, or a co-ownership debt you didn't see.",
+            "The people doing this work are analysts and paralegals at small investment firms. They review dozens of dossiers a month, mostly at a desk, mostly against a deadline. They are experts. They don't need the product to explain auctions to them. They need it to stay out of the way."
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "A 140-page judicial auction file, turned into the 25 facts an investor needs, each one linked to the exact page and sentence.",
+          "by": "The brief"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "nav": "Problem",
+      "blocks": [
+        {
+          "type": "text",
+          "kicker": "Problem",
+          "heading": "Extraction is the easy half",
+          "body": [
+            "A list of facts with no way to check them is worse than no list. The reviewer either trusts it blindly, which is dangerous with legal money, or re-reads the whole file to be sure, which makes the AI pointless.",
+            "So the design question was never 'how do we show AI results'. It was: how does a person confirm 25 facts against their sources in minutes, see at a glance which ones need real thought, and leave a record that holds up when someone asks who decided what?"
+          ]
+        },
+        {
+          "type": "callouts",
+          "heading": "Constraints I set myself",
+          "items": [
+            {"title": "The AI will be wrong sometimes", "body": "Scans, handwriting, two documents that disagree. The design has to work on its worst day, not its best."},
+            {"title": "Every value needs an owner", "body": "The summary goes to people deciding on six-figure bids. Machine values and human values must never blur."},
+            {"title": "French documents, English interface", "body": "Sources stay in French and are quoted as they are. Labels are in plain English, with the French legal term where people search for it."},
+            {"title": "Desktop and keyboard first", "body": "Reviewers live in this screen for hours. Every frequent action needs a key, and the source must stay visible."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "benchmarks",
+      "nav": "What I looked at",
+      "blocks": [
+        {
+          "type": "text",
+          "kicker": "What I looked at",
+          "heading": "Borrowed from tools people already move fast in",
+          "body": [
+            "Linear's triage: one item in focus, J and K to move, a single key to decide. Superhuman: shortcuts printed right next to the action, so people learn them by using the product.",
+            "GitHub pull request reviews: comments pinned to an exact line, conversations that are resolved on purpose, and a clear record of who approved. Google Docs version history: every change has a name and a time.",
+            "NotebookLM and Acrobat's AI Assistant: answers with citations you can click to jump to the passage. Useful, but built for asking questions, not for confirming a fixed checklist. Stripe's dashboard: dense tables that stay readable because numbers line up and filters are visible chips, not hidden menus."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "insight",
+      "nav": "Insight",
+      "blocks": [
+        {
+          "type": "text",
+          "kicker": "Insight",
+          "heading": "The job isn't reading 140 pages. It's confirming 25 sentences.",
+          "body": [
+            "Every fact in the file comes from one or two sentences. If each fact sits one keystroke away from its sentence, checking it takes seconds. The reviewer reads what matters, and only that.",
+            "That turned into three rules: show the sentence, not a score. Put what needs a person first. Never let a value lose track of who set it."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/d-hover.jpg",
+          "alt": "Close-up: hovering the fact 'Overbid window' highlights the matching sentence in Article 14 of the document, with a tooltip 'Article 14, line 2, click to pin'.",
+          "caption": "Hover a fact and its sentence lights up in the document. G jumps there.",
+          "width": "narrow"
+        }
+      ]
+    },
+    {
+      "id": "explorations",
+      "nav": "Explorations",
+      "blocks": [
+        {
+          "type": "options",
+          "heading": "How to show that a fact might be wrong",
+          "items": [
+            {
+              "title": "A. A confidence score on every fact",
+              "body": "The obvious move, and what most AI tools do. I rejected it. A score tells you how sure the model is, not what to look at. In my sample dossier the occupancy fact would score high, because the sentence is perfectly clear. It's still wrong: a later document contradicts it. And 0.61 vs 0.58 means nothing to a paralegal.",
+              "verdict": "rejected",
+              "src": "img/o-percent.jpg"
+            },
+            {
+              "title": "B. A reason in plain words",
+              "body": "'Check this' plus why: handwritten, calculated, two figures on the page, two documents disagree. The reason tells the reviewer exactly what to look for, so the check takes seconds. The model's raw score is still stored in History for audits. It just isn't the headline.",
+              "verdict": "chosen",
+              "src": "img/o-plain.jpg"
+            }
+          ]
+        },
+        {
+          "type": "options",
+          "heading": "Where to edit a wrong value",
+          "items": [
+            {
+              "title": "A. An edit drawer",
+              "body": "Clean, familiar, easy to build. But it slides over the document, which is the one thing you need to see while you type the right value.",
+              "verdict": "rejected",
+              "src": "img/o-drawer.jpg"
+            },
+            {
+              "title": "B. Inline, inside the fact",
+              "body": "Press E and the fact becomes a field, in place. The sentence stays highlighted on the left. Docket's original value is shown struck through, and an optional 'why' goes into History.",
+              "verdict": "chosen",
+              "src": "img/o-inline.jpg"
+            }
+          ]
+        },
+        {
+          "type": "options",
+          "heading": "How to lay out the review",
+          "items": [
+            {
+              "title": "Notes drawn on top of the document",
+              "body": "Feels close to paper. Falls apart at 140 pages: you scroll to find facts, and you can't see the whole checklist at once.",
+              "verdict": "rejected"
+            },
+            {
+              "title": "A chat where you ask the file questions",
+              "body": "Good for exploring. Bad for sign-off: an investor needs the same 25 answers every time, in the same order, with a record. A chat can't be checked off.",
+              "verdict": "rejected"
+            },
+            {
+              "title": "Split view: document left, fact list right",
+              "body": "The list is the checklist and the queue. The document follows whichever fact is in focus. A scrollbar 'fact map' shows where the open work sits in the file.",
+              "verdict": "chosen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "nav": "Solution",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "img/f-dossiers.jpg",
+          "alt": "Dossiers table with 13 of 40 dossiers: address, court, key date, amount, a facts progress bar, status, owner and last update. Saint-Denis row shows '12 need you'.",
+          "caption": "The dossiers list, sorted by the next hearing. The facts column says what's left in words: '12 need you', 'Page unreadable', '25/25'.",
+          "width": "full"
+        },
+        {
+          "type": "steps",
+          "heading": "The review flow",
+          "items": [
+            {"title": "Open the dossier with the closest hearing", "body": "Key date first, because a hearing is the real deadline. Leases show their end date in the same column."},
+            {"title": "Work the 'Needs you' queue", "body": "Facts flagged for a person come first, grouped by topic: sale, occupancy, property, encumbrances, risks. J and K move. The document scrolls to each fact's sentence."},
+            {"title": "Accept with Enter", "body": "Accepting moves straight to the next fact that needs you. One hand on J and Enter clears the easy ones."},
+            {"title": "Fix with E, in place", "body": "The value becomes a field. Docket's value stays visible, struck through. Saved values are marked as yours, not the AI's."},
+            {"title": "Settle disagreements, or ask", "body": "When two documents disagree, both sentences sit side by side with their dates and authors. Pick one with 1 or 2, or hand it to a colleague with H."},
+            {"title": "Export one page", "body": "The investor summary cites a page for every fact. Anything unverified is labelled as such, never hidden."}
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/f-review.jpg",
+          "alt": "Review screen: the 'Deposit to bid' fact is open, flagged 'Calculated', with the source sentence from Article 13 quoted and highlighted in the document.",
+          "caption": "'Deposit to bid' isn't written in the file as an amount. The page gives a rule (10% of the starting bid). Docket says so, instead of passing off a calculation as a quote.",
+          "width": "full"
+        },
+        {
+          "type": "image",
+          "src": "img/f-edit.jpg",
+          "alt": "Editing 'Co-ownership arrears' inline: the scanned syndic letter on the left shows a typed total of 6 412,38 euros and a handwritten update of 6 941,20 euros. The field holds 6,941.20 with an optional reason.",
+          "caption": "A scanned letter with a handwritten update. The reviewer types the new value, keeps the source in view, and says why. The reason goes to History.",
+          "width": "full"
+        },
+        {
+          "type": "image",
+          "src": "img/f-conflict.jpg",
+          "alt": "Conflict view: the sale terms (June 2026) say the flat is vacant; the bailiff's report (October 2026) says a tenant lives there on a verbal lease. The reviewer chooses 'Occupied'.",
+          "caption": "The most expensive mistake in this business: a flat sold as vacant that isn't. Docket doesn't pick a winner. It shows both sentences, who wrote them and when.",
+          "width": "full"
+        },
+        {
+          "type": "gallery",
+          "cols": 2,
+          "items": [
+            {"src": "img/g-comments.jpg", "alt": "Comment thread on the Occupancy fact with an @mention list open.", "caption": "Comments live on the fact, not in a side channel. Only people on the dossier get notified."},
+            {"src": "img/g-handoff.jpg", "alt": "Hand off dialog listing three colleagues with their workload and an automatic list of what's left.", "caption": "Hand-off writes the 'what's left' list for you, so nothing is lost between people."},
+            {"src": "img/g-history.jpg", "alt": "History tab showing a timeline of human and Docket actions, with a value change from 6,412.38 to 6,941.20 euros.", "caption": "History: people and Docket in one timeline. It can't be edited or deleted."},
+            {"src": "img/g-export.jpg", "alt": "Export screen with a one-page investor summary preview and export options.", "caption": "The one-page summary. Two facts not found in the documents are marked Unverified on the page itself."}
+          ]
+        },
+        {
+          "type": "image",
+          "src": "img/b-flow.jpg",
+          "alt": "Four screens in sequence: dossiers list, review queue, inline edit, export.",
+          "caption": "From list to signed-off summary in four screens.",
+          "width": "wide"
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "nav": "Words",
+      "blocks": [
+        {
+          "type": "text",
+          "kicker": "Words",
+          "heading": "Write for experts under a deadline",
+          "body": [
+            "The reviewers know auctions better than any interface will. So the copy never explains the law, never says 'please', and never hides behind a number. It says what happened, what it means for this fact, and what they can do next.",
+            "AI disclaimers were the hardest part. A banner saying 'AI can make mistakes' on every screen teaches people to ignore it. Instead, the state of each fact is the disclaimer: found, checked, by whom."
+          ]
+        },
+        {
+          "type": "copy",
+          "heading": "Before and after",
+          "items": [
+            {
+              "context": "A fact the model is unsure about",
+              "before": "Low confidence (0.42)",
+              "after": "Check this: handwritten note beside the amount.",
+              "why": "Says what to look at. The reviewer can confirm it in one glance instead of re-reading the page."
+            },
+            {
+              "context": "A value the AI calculated",
+              "before": "€18,000",
+              "after": "€18,000 · Calculated. The page gives a rule, not an amount: 10% of the €180,000 starting bid.",
+              "why": "A calculation shown as a quote is a quiet lie. Naming it keeps trust when the rule has a minimum or an exception."
+            },
+            {
+              "context": "Two documents disagree",
+              "before": "Data inconsistency detected",
+              "after": "The lawyer's sale terms say vacant. The bailiff's visit, nearly four months later, found a tenant. Pick the one that holds, or ask someone who knows.",
+              "why": "Names the sources and the gap in time, then hands the decision back to the expert."
+            },
+            {
+              "context": "A scanned page fails",
+              "before": "Error: OCR failed (page 47)",
+              "after": "We couldn't read page 47. It's a faint, tilted scan of the land registry extract. Two facts usually come from this page, so they're missing.",
+              "why": "Explains the cause in plain words and what it costs, followed by three ways forward."
+            },
+            {
+              "context": "Processing",
+              "before": "Processing… 67%",
+              "after": "Reading page 94 of 212. 17 facts ready to check.",
+              "why": "A real count instead of a guessed percentage, and a reason not to wait."
+            },
+            {
+              "context": "AI disclaimer",
+              "before": "AI-generated content may be inaccurate. Please verify all information before making decisions.",
+              "after": "Extracted by Docket from 4 documents. Verified by Inès Marchetti, 4 Dec 2026.",
+              "why": "On the export, the disclaimer becomes a signature: who extracted, who checked, when."
+            },
+            {
+              "context": "Empty workspace",
+              "before": "No documents found. Upload documents to get started.",
+              "after": "Bring in your first dossier. Auction files, leases, title reports. Docket pulls out the facts that matter and shows you the sentence each one came from.",
+              "why": "Says what to bring, and what you get back, in the reviewer's own vocabulary."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "states",
+      "nav": "Details & states",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "img/d-states.jpg",
+          "alt": "Six fact states: Verified, To confirm, Check this, Disagree, Not found, Edited, each with an icon, a word and an example row.",
+          "caption": "Six states, each with a shape, a word and a colour. Never colour alone. Orange only ever means 'a person is needed'.",
+          "width": "narrow"
+        },
+        {
+          "type": "image",
+          "src": "img/b-states.jpg",
+          "alt": "Four states: processing with real page counts, an unreadable scan with three options, an empty workspace, and view-only access.",
+          "caption": "The states most products skip.",
+          "width": "wide"
+        },
+        {
+          "type": "gallery",
+          "cols": 2,
+          "items": [
+            {"src": "img/g-processing.jpg", "alt": "Processing screen with three stages, four files with real page counts, and 17 facts ready to check.", "caption": "Processing: real counts, and you can start checking before Docket finishes reading."},
+            {"src": "img/g-scan.jpg", "alt": "Unreadable scanned page with a card offering enhanced reading, typing the facts, or uploading a clearer copy.", "caption": "A failed scan names the two facts it affects and offers three ways forward."},
+            {"src": "img/g-empty.jpg", "alt": "Empty workspace with an illustration, a drop zone and a sample dossier link.", "caption": "Empty workspace: one action, a sample to explore, and a plain answer about training."},
+            {"src": "img/g-viewer.jpg", "alt": "View-only review screen with a banner explaining access and no accept or edit buttons.", "caption": "View-only: same facts and sources, no actions, and the name of who can give access."}
+          ]
+        },
+        {
+          "type": "gallery",
+          "cols": 2,
+          "items": [
+            {"src": "img/d-factmap.jpg", "alt": "The fact map: ticks on the document scrollbar, orange for facts needing review, with a tooltip on page 87.", "caption": "The fact map turns the scrollbar into a to-do list for the whole file."},
+            {"src": "img/d-keys.jpg", "alt": "Keyboard shortcuts sheet grouped into Move and Decide.", "caption": "Shortcuts, in two groups. Each also appears next to its button."}
+          ]
+        },
+        {
+          "type": "callouts",
+          "heading": "Details that carry the trust",
+          "items": [
+            {"title": "Machine and human never blur", "body": "Every value says who set it. Edits keep Docket's original. History is read-only and exportable."},
+            {"title": "Accessible by default", "body": "States use icon + word + colour. Orange text uses a darker shade that passes 4.5:1. Every action has a key and a visible label."},
+            {"title": "Honest progress", "body": "Pages read, facts found, files waiting. No percentage that stalls at 99."},
+            {"title": "Permissions say who", "body": "View-only people see the name of the person who can give them access, not a generic 'contact your admin'."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "nav": "What I'd validate",
+      "blocks": [
+        {
+          "type": "text",
+          "kicker": "What I'd validate next",
+          "heading": "This is a concept. Here's what I'd test first.",
+          "body": [
+            "Reasons vs scores. Give reviewers the same dossier with planted errors, one group seeing 'Check this' reasons, one seeing scores. Measure errors caught and time spent. My assumption is that reasons win on both. I haven't proven it.",
+            "Rubber-stamping. Accept-and-advance is fast, maybe too fast. I'd watch for accepts that come in under two seconds on flagged facts, and test whether requiring the sentence to be opened (G) first slows people down in the right way.",
+            "The checklist itself. My 25 facts come from reading public auction terms, not from practitioners. I'd review them with auction lawyers and investment analysts, and expect different lists for leases and title reports.",
+            "Calculated values. Should Docket calculate at all, or only quote? Calculations save time but add a new way to be wrong."
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "What I'd keep, whatever the tests say",
+          "body": [
+            "The sentence next to the fact. The name next to the value. Those two make an AI tool something a professional can sign."
+          ]
+        }
+      ]
+    }
+  ],
+  "next": "kin"
+}

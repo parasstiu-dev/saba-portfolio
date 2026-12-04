@@ -4,385 +4,149 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About · Saba Looalian</title>
-<meta name="description" content="Saba Looalian: designer, UX writer and theatre-maker in Paris.">
-<style>
-@font-face{font-family:Chillax;src:url(fonts/Chillax-500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:Chillax;src:url(fonts/Chillax-600.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:Gambarino;src:url(fonts/Gambarino-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Switzer;src:url(fonts/Switzer-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Switzer;src:url(fonts/Switzer-500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:Switzer;src:url(fonts/Switzer-600.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Geist Mono";src:url(fonts/GeistMono-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
-/* Material 3 type scale only; spacing on the 4/8dp grid only. */
-:root{
-  --ink:#18123A;--ink2:#5B5577;--line:#E3DEF2;
-  --violet:#6C4BFF;--violet2:#E6DFFF;--pink:#FF7EB9;--pink2:#FFDDEE;--sky:#4FB0FF;--sky2:#D4ECFF;
-  --lime:#C6EF4E;--lime2:#E4F7A6;--sun:#FFC83A;--sun2:#FFE9A8;--tomato:#FF6A4A;
-  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:40px;--s8:48px;--s9:64px;--s10:80px;--s11:96px;--s12:128px;
-  --m:32px;
-  --display:Chillax,Switzer,-apple-system,sans-serif;--accent:Gambarino,Georgia,serif;
-  --text:Switzer,-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;--mono:"Geist Mono",ui-monospace,monospace;
-  --spring:cubic-bezier(.34,1.56,.64,1);--soft:cubic-bezier(.2,.7,.2,1);
-}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font:400 16px/24px var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--violet);outline-offset:4px;border-radius:8px}
-h1,h2,h3,p,ul{margin:0}
-h1,h2,h3{font-weight:600;text-wrap:balance}
-ul{padding:0;list-style:none}
-.wrap{max-width:calc(1200px + var(--m)*2);margin:0 auto;padding:0 var(--m)}
-.d1{font:600 57px/64px var(--display);letter-spacing:-.02em}
-.d2{font:600 45px/52px var(--display);letter-spacing:-.015em}
-.h2{font:600 28px/36px var(--display)}
-.h3{font:600 24px/32px var(--display)}
-.t1{font:500 22px/28px var(--text)}
-.t2{font:600 16px/24px var(--text)}
-.b1{font:400 16px/24px var(--text)}
-.b2{font:400 14px/20px var(--text)}
-.l2{font:400 12px/16px var(--mono);letter-spacing:.06em;text-transform:uppercase}
-.mute{color:var(--ink2)}
-.acc{font-family:var(--accent);font-weight:400;letter-spacing:0}
-.btn{display:inline-flex;align-items:center;gap:var(--s2);min-height:48px;padding:var(--s3) var(--s5);border-radius:24px;font:600 14px/20px var(--text);text-decoration:none;background:var(--ink);color:#fff;transition:transform .4s var(--spring),box-shadow .3s}
-.btn:hover{transform:translateY(-2px) rotate(-1.5deg);box-shadow:0 12px 24px -12px rgba(24,18,58,.6)}
-.btn.v{background:var(--violet)}
-.btn.sun{background:var(--sun);color:var(--ink)}
-.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.chip{display:inline-flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s3);border-radius:16px;font:400 12px/16px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--violet2)}
-.chip i{width:8px;height:8px;border-radius:50%;background:var(--violet)}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--soft),transform .8s var(--spring)}
-.rv.in{opacity:1;transform:none}
-.sec{padding:var(--s12) 0 0}
-.head{display:grid;gap:var(--s4);margin-bottom:var(--s8)}
-
-/* Top bar */
-.bar{position:sticky;top:var(--s4);z-index:20;margin:var(--s4) auto 0;max-width:calc(1200px + var(--m)*2);padding:0 var(--m)}
-.bar .in{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s2) var(--s2) var(--s2) var(--s4);border-radius:32px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 0 0 1px var(--line),0 8px 24px -16px rgba(24,18,58,.3)}
-.logo{display:flex;align-items:center;gap:var(--s2);font:600 14px/20px var(--text);text-decoration:none;min-height:48px}
-.logo svg{width:24px;height:24px;transition:transform .6s var(--spring)}
-.logo:hover svg{transform:rotate(180deg) scale(1.15)}
-.nav{display:flex;gap:var(--s1)}
-.nav a{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s4);border-radius:24px;font:500 14px/20px var(--text);text-decoration:none;color:var(--ink2)}
-.nav a:hover{color:var(--ink);background:var(--violet2)}
-.nav a[aria-current]{color:var(--ink);background:var(--violet2)}
-
-/* Hero: curtain opens on the photo */
-.hero{padding:var(--s11) 0 0}
-.hero .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s9);align-items:center}
-.stage{position:relative;aspect-ratio:1;max-width:480px;width:100%;justify-self:center}
-.frame{position:absolute;inset:0;border-radius:44% 56% 52% 48% / 48% 42% 58% 52%;overflow:hidden;background:var(--sky2);animation:morph 14s ease-in-out infinite;box-shadow:0 32px 64px -32px rgba(24,18,58,.5)}
-.frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.2s var(--soft)}
-.stage:hover .frame img{transform:scale(1.1)}
-.curtain{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#B3122E 0 24px,#8E0C23 24px 32px);transition:transform 1.4s var(--soft) .3s;z-index:2}
-.curtain.l{left:0;transform-origin:left}.curtain.r{right:0;transform-origin:right}
-.open .curtain.l{transform:translateX(-102%) scaleX(.4)}
-.open .curtain.r{transform:translateX(102%) scaleX(.4)}
-.stk{position:absolute;z-index:3;transition:transform .6s var(--spring);cursor:pointer}
-.stk svg{width:100%;height:100%;display:block}
-.stk:hover{transform:rotate(-14deg) scale(1.12)}
-.stk.spin{animation:spin .9s var(--spring)}
-.stk.a{width:88px;height:88px;left:-16px;top:8%}
-.stk.b{width:72px;height:72px;right:0;top:-8px}
-.stk.c{right:-24px;bottom:12%;width:auto;height:auto;padding:var(--s2) var(--s4);border-radius:24px;background:var(--lime);font:600 14px/20px var(--text);transform:rotate(6deg)}
-.stk.c:hover{transform:rotate(-4deg) scale(1.08)}
-@keyframes morph{50%{border-radius:56% 44% 46% 54% / 42% 56% 44% 58%}}
-@keyframes spin{to{transform:rotate(360deg)}}
-.hello{display:grid;gap:var(--s5);justify-items:start}
-.hello h1 .ln{display:block}
-.name span{display:inline-block;transition:transform .4s var(--spring)}
-.name span:hover{transform:translateY(-8px) rotate(-6deg);color:var(--violet)}
-.hats{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.hats span{padding:var(--s2) var(--s4);border-radius:24px;font:500 14px/20px var(--text);transition:transform .4s var(--spring)}
-.hats span:hover{transform:translateY(-4px) rotate(-3deg)}
-.cta{display:flex;flex-wrap:wrap;gap:var(--s3)}
-
-/* Three worlds: flip cards */
-.worlds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}
-.flip{perspective:1200px;min-height:320px;text-align:left}
-.flip .card{position:relative;height:100%;min-height:320px;transform-style:preserve-3d;transition:transform .9s var(--spring)}
-.flip:hover .card,.flip.on .card{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:32px;padding:var(--s6);display:flex;flex-direction:column;justify-content:space-between;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.face.back{transform:rotateY(180deg);background:var(--ink);color:#fff;justify-content:flex-start;gap:var(--s4)}
-.face.back .mute{color:#C9C3E6}
-.big{font:600 57px/64px var(--display);letter-spacing:-.02em}
-.face .hint{display:flex;align-items:center;gap:var(--s2)}
-.face .hint svg{width:16px;height:16px;transition:transform .6s var(--spring)}
-.flip:hover .hint svg{transform:rotate(180deg)}
-
-/* Experience list */
-.rows li{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:var(--s5);align-items:center;padding:var(--s5) 0;border-top:1px solid var(--line);transition:padding .4s var(--spring),background .3s}
-.rows li:last-child{border-bottom:1px solid var(--line)}
-.rows li:hover{padding-left:var(--s4);padding-right:var(--s4);background:var(--c,var(--violet2));border-radius:16px;border-color:transparent}
-.rows li:hover + li{border-top-color:transparent}
-.rows .when{font:400 12px/16px var(--mono);letter-spacing:.06em;color:var(--ink2)}
-.rows .tag{font:400 12px/16px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:var(--s1) var(--s3);border-radius:16px;background:var(--c,var(--violet2))}
-.rows li:hover .tag{background:#fff}
-
-/* Stage tickets */
-.tickets{display:flex;gap:var(--s5);overflow-x:auto;scroll-snap-type:x mandatory;padding:var(--s4) var(--m) var(--s6);margin:0 calc(var(--m)*-1);scrollbar-width:none;cursor:grab}
-.tickets::-webkit-scrollbar{display:none}
-.tk{flex:none;width:280px;scroll-snap-align:start;border-radius:24px;background:var(--c);padding:var(--s5);display:grid;gap:var(--s4);position:relative;transition:transform .5s var(--spring);transform:rotate(var(--r,0deg))}
-.tk:hover{transform:rotate(0) translateY(-8px)}
-.tk:before,.tk:after{content:"";position:absolute;top:104px;width:24px;height:24px;border-radius:50%;background:#fff}
-.tk:before{left:-12px}.tk:after{right:-12px}
-.tk .perf{border-top:2px dashed rgba(24,18,58,.25);margin:0 calc(var(--s2)*-1)}
-.tk .yr{font:600 36px/44px var(--display)}
-.tk .role{font:400 12px/16px var(--mono);letter-spacing:.06em;text-transform:uppercase}
-
-/* Facts */
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}
-.box{border-radius:32px;padding:var(--s6);background:var(--c);display:grid;gap:var(--s5);align-content:start}
-.lang{display:grid;gap:var(--s2)}
-.lang .top{display:flex;justify-content:space-between}
-.meter{height:8px;border-radius:4px;background:rgba(24,18,58,.12);overflow:hidden}
-.meter b{display:block;height:100%;width:0;border-radius:4px;background:var(--ink);transition:width 1.4s var(--spring)}
-.in .meter b{width:var(--w)}
-.edu li{display:grid;gap:var(--s1)}
-.edu li + li{margin-top:var(--s4)}
-.honours li{display:flex;gap:var(--s3);align-items:flex-start}
-.honours li + li{margin-top:var(--s4)}
-.honours svg{width:24px;height:24px;flex:none;transition:transform .6s var(--spring)}
-.honours li:hover svg{transform:rotate(72deg) scale(1.2)}
-
-/* Why theatre */
-.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}
-.why div{display:grid;gap:var(--s3);padding-top:var(--s5);border-top:2px solid var(--ink)}
-.why .from{font:600 24px/32px var(--display)}
-.why .from em{font-family:var(--accent);font-style:normal;font-weight:400;color:var(--violet)}
-
-/* Footer */
-footer{margin-top:var(--s12);background:var(--ink);color:#fff;padding:var(--s11) 0 var(--s8);border-radius:48px 48px 0 0;position:relative;overflow:hidden}
-footer .mute{color:#C9C3E6}
-footer .grid{display:grid;gap:var(--s6)}
-.mail{font:600 36px/44px var(--display);text-decoration:none;display:inline-flex;gap:var(--s3);align-items:center;border-bottom:2px solid var(--sun);padding-bottom:var(--s1);width:max-content;max-width:100%;overflow-wrap:anywhere}
-.mail:hover{color:var(--sun)}
-.copied{font:400 12px/16px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--lime);opacity:0;transition:opacity .3s}
-.copied.show{opacity:1}
-.foot{display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s9);padding-top:var(--s5);border-top:1px solid rgba(255,255,255,.15)}
-.conf{position:fixed;pointer-events:none;z-index:50;width:8px;height:12px;border-radius:2px}
-
-@media (max-width:959px){
-  .hero .grid{grid-template-columns:minmax(0,1fr);gap:var(--s8)}
-  .stage{max-width:400px}
-  .worlds,.facts,.why{grid-template-columns:minmax(0,1fr)}
-  .flip,.flip .card{min-height:280px}
-}
-@media (max-width:599px){
-  :root{--m:16px}
-  .d1{font:600 36px/44px var(--display)}
-  .d2{font:600 32px/40px var(--display)}
-  .big{font:600 45px/52px var(--display)}
-  .sec{padding-top:var(--s11)}
-  .hero{padding-top:var(--s8)}
-  .nav a{padding:0 var(--s3)}
-  .nav .hide-m{display:none}
-  .rows li{grid-template-columns:minmax(0,1fr);gap:var(--s2)}
-  .rows .tag{justify-self:start}
-  .stk.a{width:64px;height:64px;left:0}
-  .stk.c{right:0}
-  .mail{font:600 24px/32px var(--display)}
-  .face{padding:var(--s5)}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*:before,*:after{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}
-  .curtain{display:none}
-}
-</style>
+<meta name="description" content="Saba Looalian: product designer, UX writer and theatre-maker in Paris.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="fonts/Chillax-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Switzer-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <path id="p-star" d="M50.0 2.0 L59.9 26.0 L83.9 16.1 L74.0 40.1 L98.0 50.0 L74.0 59.9 L83.9 83.9 L59.9 74.0 L50.0 98.0 L40.1 74.0 L16.1 83.9 L26.0 59.9 L2.0 50.0 L26.0 40.1 L16.1 16.1 L40.1 26.0Z"/>
-  <path id="p-spark" d="M50 2 C54 34 66 46 98 50 C66 54 54 66 50 98 C46 66 34 54 2 50 C34 46 46 34 50 2Z"/>
-  <path id="p-flower" d="M50 14 a18 18 0 0 1 31 18 a18 18 0 0 1 0 36 a18 18 0 0 1 -31 18 a18 18 0 0 1 -31 -18 a18 18 0 0 1 0 -36 a18 18 0 0 1 31 -18Z"/>
-</defs></svg>
-
-<div class="bar"><div class="in">
-  <a class="logo" href="index.html" aria-label="Saba Looalian, home">
-    <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#p-flower" fill="#6C4BFF"/><circle cx="50" cy="50" r="12" fill="#FFC83A"/></svg>
-    Saba Looalian
-  </a>
-  <nav class="nav" aria-label="Pages">
-    <a href="index.html#work" class="hide-m">Work</a>
+<!-- Header and footer between markers are generated by build/build_cases.py. -->
+<!--HDR:START-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap in">
+  <a class="brand" href="index.html" aria-label="Saba Looalian, home"><b aria-hidden="true">SL</b>Saba Looalian</a>
+  <nav class="menu" id="menu" aria-label="Main">
+    <a href="index.html#work">Work</a>
+    <a href="work/ensemble/index.html">Design system</a>
+    <a href="index.html#writing">Writing</a>
     <a href="about.html" aria-current="page">About</a>
-    <a class="btn v" href="mailto:saba7looalian@gmail.com" style="color:#fff">Say hello</a>
+    <a href="Saba-Looalian-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <a class="btn btn-filled btn-sm" href="mailto:saba7looalian@gmail.com">Say hello</a>
   </nav>
-</div></div>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div></header>
+<!--HDR:END-->
 
-<main>
-<section class="hero">
-<div class="wrap grid">
-  <div class="stage" id="stage">
-    <div class="frame"><img src="img/about/saba.jpg" alt="Portrait of Saba Looalian" width="640" height="640"><span class="curtain l" aria-hidden="true"></span><span class="curtain r" aria-hidden="true"></span></div>
-    <button class="stk a" type="button" aria-label="Spin the star"><svg viewBox="0 0 100 100"><use href="#p-star" fill="#FFC83A"/><circle cx="40" cy="46" r="4" fill="#18123A"/><circle cx="60" cy="46" r="4" fill="#18123A"/><path d="M42 58 q8 8 16 0" stroke="#18123A" stroke-width="4" fill="none" stroke-linecap="round"/></svg></button>
-    <button class="stk b" type="button" aria-label="Spin the flower"><svg viewBox="0 0 100 100"><use href="#p-flower" fill="#FF7EB9"/><circle cx="50" cy="50" r="14" fill="#FFC83A"/></svg></button>
-    <span class="stk c" aria-hidden="true">Lahijan → Paris</span>
-  </div>
-
-  <div class="hello">
-    <span class="chip rv"><i></i>About</span>
-    <h1 class="d1 rv"><span class="ln">I'm <span class="name" id="name">Saba</span>.</span><span class="ln">Designer, writer, <span class="acc">theatre‑maker.</span></span></h1>
-    <p class="t1 mute rv">I wrote plays before I wrote interfaces. Now I design products and write the words inside them.</p>
-    <div class="hats rv">
-      <span style="background:var(--violet2)">Product design</span>
-      <span style="background:var(--pink2)">UX writing</span>
-      <span style="background:var(--lime2)">Storytelling</span>
-      <span style="background:var(--sky2)">EN · FR · FA</span>
+<main id="main">
+<section class="about-hero" id="top" aria-labelledby="about-h">
+  <div class="wrap grid">
+    <div class="copy">
+      <p class="eyebrow rv">About</p>
+      <h1 class="display-l rv" id="about-h">I’m Saba. Designer, writer, <span class="serif hl">theatre‑maker.</span></h1>
+      <p class="title-l lead rv">I wrote plays before I wrote interfaces. Now I design products and write the words inside them.</p>
+      <div class="cta rv">
+        <a class="btn btn-filled" href="index.html#work">See my work</a>
+        <a class="btn btn-outlined" href="Saba-Looalian-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      </div>
     </div>
-    <div class="cta rv">
-      <a class="btn" href="index.html#work">See my work</a>
-      <a class="btn ghost" href="#contact">Get in touch</a>
-    </div>
+    <figure class="rv portrait"><img src="img/about/saba.jpg" alt="Portrait of Saba Looalian" width="640" height="640" fetchpriority="high"><span class="stk a" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 14 a18 18 0 0 1 31 18 a18 18 0 0 1 0 36 a18 18 0 0 1 -31 18 a18 18 0 0 1 -31 -18 a18 18 0 0 1 0 -36 a18 18 0 0 1 31 -18Z" fill="#FF7EB9"/><circle cx="50" cy="50" r="13" fill="#FFC83A"/></svg></span></figure>
   </div>
-</div>
 </section>
 
-<!-- Three worlds -->
 <section class="sec" aria-labelledby="w-h">
-<div class="wrap">
-  <div class="head rv"><h2 class="d2" id="w-h">Three worlds, <span class="acc">one craft.</span></h2><p class="t1 mute">Tap a card to flip it.</p></div>
-  <div class="worlds">
-    <button class="flip rv" type="button" aria-label="Design: flip for details">
-      <div class="card">
-        <div class="face" style="background:var(--violet2)"><span class="l2">Design</span><div><div class="big">3</div><p class="t2">Product teams, as designer &amp; UX writer</p></div><span class="hint b2 mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>Flip</span></div>
-        <div class="face back"><span class="l2">Snapp · Lobbe · Dexign Studio</span><p class="h3">Screens and the words on them.</p><p class="b1 mute">Ride&#8209;hailing at Snapp, AI meeting notes at Lobbe, client work at Dexign.</p></div>
-      </div>
-    </button>
-    <button class="flip rv" type="button" aria-label="Stage: flip for details">
-      <div class="card">
-        <div class="face" style="background:var(--pink2)"><span class="l2">Stage</span><div><div class="big">12</div><p class="t2">Plays, performances and films since 2016</p></div><span class="hint b2 mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>Flip</span></div>
-        <div class="face back"><span class="l2">Director · Writer · Performer</span><p class="h3">Street theatre to online performance.</p><p class="b1 mute">Tehran, Lahijan, Rasht and an Iran–Germany collective.</p></div>
-      </div>
-    </button>
-    <button class="flip rv" type="button" aria-label="Words: flip for details">
-      <div class="card">
-        <div class="face" style="background:var(--lime2)"><span class="l2">Words</span><div><div class="big">2014</div><p class="t2">First magazine, as editor</p></div><span class="hint b2 mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>Flip</span></div>
-        <div class="face back"><span class="l2">Magazines · Radio · Teaching</span><p class="h3">Short stories, radio scripts, classes.</p><p class="b1 mute">Taught Persian literature and theatre for five years.</p></div>
-      </div>
-    </button>
+  <div class="wrap">
+    <div class="sec-head rv"><p class="eyebrow">Background</p><h2 class="display-m" id="w-h">Three worlds, <span class="serif">one craft.</span></h2></div>
+    <ul class="worlds">
+      <li class="rv" style="--c:var(--violet-2)"><p class="label mute">Design</p><p class="big">3</p><p class="title-m">Product teams, as designer and UX writer</p><p class="body-m where">Ride‑hailing at Snapp, AI meeting notes at Lobbe, client work at Dexign Studio.</p></li>
+      <li class="rv" style="--c:var(--pink-2)"><p class="label mute">Stage</p><p class="big">12</p><p class="title-m">Plays, performances and films since 2016</p><p class="body-m where">Director, writer and performer. Street theatre to online performance, in Tehran, Lahijan, Rasht and an Iran–Germany collective.</p></li>
+      <li class="rv" style="--c:var(--lime-2)"><p class="label mute">Words</p><p class="big">2014</p><p class="title-m">First magazine, as editor</p><p class="body-m where">Short stories, radio scripts, and five years teaching Persian literature and theatre.</p></li>
+    </ul>
   </div>
-</div>
 </section>
 
-<!-- Experience -->
 <section class="sec" aria-labelledby="x-h">
-<div class="wrap">
-  <div class="head rv"><h2 class="d2" id="x-h">Experience</h2></div>
-  <ul class="rows rv">
-    <li style="--c:var(--violet2)"><span class="when">2026</span><div><p class="t2">Product designer &amp; UX writer</p><p class="b2 mute">Lobbe, AI meeting notes · freelance</p></div><span class="tag">Design</span></li>
-    <li style="--c:var(--violet2)"><span class="when">2022 – 2024</span><div><p class="t2">Product designer &amp; UX writer</p><p class="b2 mute">Snapp, Tehran</p></div><span class="tag">Design</span></li>
-    <li style="--c:var(--violet2)"><span class="when">2019 – 2021</span><div><p class="t2">Designer &amp; UX writer</p><p class="b2 mute">Dexign Studio</p></div><span class="tag">Design</span></li>
-    <li style="--c:var(--lime2)"><span class="when">2020 – 2022</span><div><p class="t2">Short‑story writer</p><p class="b2 mute">Dalan Magazine, Tehran</p></div><span class="tag">Words</span></li>
-    <li style="--c:var(--sky2)"><span class="when">2019 – 2022</span><div><p class="t2">Persian literature instructor</p><p class="b2 mute">Charsoo Institute, Tehran</p></div><span class="tag">Teaching</span></li>
-    <li style="--c:var(--pink2)"><span class="when">2017 – 2018</span><div><p class="t2">Head of the Theatre Centre</p><p class="b2 mute">University of Guilan, Rasht</p></div><span class="tag">Stage</span></li>
-    <li style="--c:var(--lime2)"><span class="when">2016 – 2018</span><div><p class="t2">Writer</p><p class="b2 mute">Radio Guilan and Ghorab Magazine, Rasht</p></div><span class="tag">Words</span></li>
-  </ul>
-</div>
+  <div class="wrap">
+    <div class="sec-head rv"><p class="eyebrow">Experience</p><h2 class="display-m" id="x-h">Where I’ve worked</h2></div>
+    <ul class="rows rv">
+      <li><span class="when">2026 · freelance</span><div><p class="title-m">Product designer &amp; UX writer</p><p class="body-m mute">Lobbe, AI meeting notes</p></div><span class="tag">Design</span></li>
+      <li><span class="when">2022 – 2024</span><div><p class="title-m">Product designer &amp; UX writer</p><p class="body-m mute">Snapp, Tehran</p></div><span class="tag">Design</span></li>
+      <li><span class="when">2019 – 2021</span><div><p class="title-m">Designer &amp; UX writer</p><p class="body-m mute">Dexign Studio</p></div><span class="tag">Design</span></li>
+      <li><span class="when">2020 – 2022</span><div><p class="title-m">Short‑story writer</p><p class="body-m mute">Dalan Magazine, Tehran</p></div><span class="tag">Words</span></li>
+      <li><span class="when">2019 – 2022</span><div><p class="title-m">Persian literature instructor</p><p class="body-m mute">Charsoo Institute, Tehran</p></div><span class="tag">Teaching</span></li>
+      <li><span class="when">2017 – 2018</span><div><p class="title-m">Head of the Theatre Centre</p><p class="body-m mute">University of Guilan, Rasht</p></div><span class="tag">Stage</span></li>
+      <li><span class="when">2016 – 2018</span><div><p class="title-m">Writer</p><p class="body-m mute">Radio Guilan and Ghorab Magazine, Rasht</p></div><span class="tag">Words</span></li>
+    </ul>
+  </div>
 </section>
 
-<!-- Stage tickets -->
 <section class="sec" aria-labelledby="s-h">
-<div class="wrap">
-  <div class="head rv"><h2 class="d2" id="s-h">On stage, <span class="acc">selected.</span></h2><p class="t1 mute">Drag the tickets.</p></div>
-  <div class="tickets rv" id="tickets">
-    <article class="tk" style="--c:var(--sun2);--r:-2deg"><span class="yr">2026</span><div><p class="t2">The Second Witness</p><p class="b2 mute">Lecture‑performance, Paris · in development</p></div><div class="perf"></div><span class="role">Writer · Performer</span></article>
-    <article class="tk" style="--c:var(--pink2);--r:1.5deg"><span class="yr">2022</span><div><p class="t2">752</p><p class="b2 mute">Private Monologue Carnival, Tehran</p></div><div class="perf"></div><span class="role">Director · Writer</span></article>
-    <article class="tk" style="--c:var(--sky2);--r:-1deg"><span class="yr">2022</span><div><p class="t2">Carrier</p><p class="b2 mute">Tajrobe Theatre Festival, Tehran</p></div><div class="perf"></div><span class="role">Director · Writer</span></article>
-    <article class="tk" style="--c:var(--lime2);--r:2deg"><span class="yr">2021</span><div><p class="t2">Entrepreneurchy</p><p class="b2 mute">Re‑Connect Online Performance Festival</p></div><div class="perf"></div><span class="role">Director · Writer · Performer</span></article>
-    <article class="tk" style="--c:var(--violet2);--r:-1.5deg"><span class="yr">2021</span><div><p class="t2">Zugzwang</p><p class="b2 mute">Beyond Borders, Iran–Germany collective</p></div><div class="perf"></div><span class="role">Performer</span></article>
-    <article class="tk" style="--c:var(--sun2);--r:1deg"><span class="yr">2016</span><div><p class="t2">The Island</p><p class="b2 mute">Shahrvand Street Theatre Festival, Lahijan</p></div><div class="perf"></div><span class="role">Director · Writer</span></article>
+  <div class="wrap">
+    <div class="sec-head rv"><p class="eyebrow">Theatre</p><h2 class="display-m" id="s-h">On stage, <span class="serif">selected.</span></h2></div>
+    <ul class="plays">
+      <li class="rv"><span class="yr">2026</span><p class="title-m">The Second Witness</p><p class="body-m mute">Lecture‑performance, Paris · in development</p><span class="role">Writer · Performer</span></li>
+      <li class="rv"><span class="yr">2022</span><p class="title-m">752</p><p class="body-m mute">Private Monologue Carnival, Tehran</p><span class="role">Director · Writer</span></li>
+      <li class="rv"><span class="yr">2022</span><p class="title-m">Carrier</p><p class="body-m mute">Tajrobe Theatre Festival, Tehran</p><span class="role">Director · Writer</span></li>
+      <li class="rv"><span class="yr">2021</span><p class="title-m">Entrepreneurchy</p><p class="body-m mute">Re‑Connect Online Performance Festival</p><span class="role">Director · Writer · Performer</span></li>
+      <li class="rv"><span class="yr">2021</span><p class="title-m">Zugzwang</p><p class="body-m mute">Beyond Borders, Iran–Germany collective</p><span class="role">Performer</span></li>
+      <li class="rv"><span class="yr">2016</span><p class="title-m">The Island</p><p class="body-m mute">Shahrvand Street Theatre Festival, Lahijan</p><span class="role">Director · Writer</span></li>
+    </ul>
   </div>
-</div>
 </section>
 
-<!-- Why theatre -->
 <section class="sec" aria-labelledby="y-h">
-<div class="wrap">
-  <div class="head rv"><h2 class="d2" id="y-h">What the stage <span class="acc">taught me.</span></h2></div>
-  <div class="why">
-    <div class="rv"><p class="from">Dialogue → <em>microcopy</em></p><p class="b1 mute">Words that sound like a person, not a system.</p></div>
-    <div class="rv"><p class="from">Directing → <em>attention</em></p><p class="b1 mute">Knowing where the audience looks, and when.</p></div>
-    <div class="rv"><p class="from">Dramaturgy → <em>flow</em></p><p class="b1 mute">Every scene earns the next one.</p></div>
+  <div class="wrap">
+    <div class="sec-head rv"><p class="eyebrow">Why it matters</p><h2 class="display-m" id="y-h">What the stage <span class="serif">taught me.</span></h2></div>
+    <ul class="stage3" style="margin-top:0">
+      <li class="rv" style="--c:var(--pink-2)"><p class="from">Dialogue → <em>microcopy</em></p><p class="body-m mute">A line has to sound like a person under pressure. So does an error message.</p></li>
+      <li class="rv" style="--c:var(--sky-2)"><p class="from">Directing → <em>attention</em></p><p class="body-m mute">On stage you choose where every eye goes next. A screen is the same job, smaller.</p></li>
+      <li class="rv" style="--c:var(--lime-2)"><p class="from">Dramaturgy → <em>flow</em></p><p class="body-m mute">Every scene has to earn the next one. So does every step of a flow.</p></li>
+    </ul>
   </div>
-</div>
 </section>
 
-<!-- Education, languages, honours -->
 <section class="sec" aria-labelledby="e-h">
-<div class="wrap">
-  <div class="head rv"><h2 class="d2" id="e-h">The basics</h2></div>
-  <div class="facts">
-    <div class="box rv" style="--c:var(--sky2)">
-      <span class="l2">Education</span>
-      <ul class="edu">
-        <li><span class="l2 mute">2026 – now</span><p class="t2">Master's, Iranian Studies</p><p class="b2 mute">Sorbonne Nouvelle, Paris</p></li>
-        <li><span class="l2 mute">2024 – 2025</span><p class="t2">M1, Filmmaking</p><p class="b2 mute">3iS, Paris</p></li>
-        <li><span class="l2 mute">2018 – 2022</span><p class="t2">BA, Dramatic Literature</p><p class="b2 mute">College of Fine Arts, University of Tehran</p></li>
-      </ul>
-    </div>
-    <div class="box rv" style="--c:var(--pink2)" id="langs">
-      <span class="l2">Languages</span>
-      <div class="lang"><div class="top"><span class="t2">Persian</span><span class="b2 mute">Native</span></div><div class="meter"><b style="--w:100%"></b></div></div>
-      <div class="lang"><div class="top"><span class="t2">English</span><span class="b2 mute">Advanced</span></div><div class="meter"><b style="--w:84%"></b></div></div>
-      <div class="lang"><div class="top"><span class="t2">French</span><span class="b2 mute">Beginner</span></div><div class="meter"><b style="--w:25%"></b></div></div>
-    </div>
-    <div class="box rv" style="--c:var(--lime2)">
-      <span class="l2">Honours</span>
-      <ul class="honours">
-        <li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#p-star" fill="#18123A"/></svg><p class="b2">Selected twice for public performance, Tajrobe Theatre Festival (2019, 2022)</p></li>
-        <li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#p-star" fill="#18123A"/></svg><p class="b2">Ranked 77th nationally, Art University Entrance Exam (2018)</p></li>
-        <li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#p-star" fill="#18123A"/></svg><p class="b2">National Literature Olympiad (2015)</p></li>
-      </ul>
+  <div class="wrap">
+    <div class="sec-head rv"><p class="eyebrow">The basics</p><h2 class="display-m" id="e-h">Education, languages, honours</h2></div>
+    <div class="basics">
+      <div class="rv" style="--c:var(--sky-2)">
+        <p class="label mute">Education</p>
+        <ul>
+          <li><span class="label-s mute">2026 – now</span><p class="title-m">Master’s, Iranian Studies</p><p class="body-m mute">Sorbonne Nouvelle, Paris</p></li>
+          <li><span class="label-s mute">2024 – 2025</span><p class="title-m">M1, Filmmaking</p><p class="body-m mute">3iS, Paris</p></li>
+          <li><span class="label-s mute">2018 – 2022</span><p class="title-m">BA, Dramatic Literature</p><p class="body-m mute">College of Fine Arts, University of Tehran</p></li>
+        </ul>
+      </div>
+      <div class="rv" style="--c:var(--pink-2)">
+        <p class="label mute">Languages</p>
+        <ul>
+          <li class="lv"><p class="title-m">English</p><p class="body-m mute">Advanced</p></li>
+          <li class="lv"><p class="title-m">Persian</p><p class="body-m mute">Native</p></li>
+          <li class="lv"><p class="title-m">French</p><p class="body-m mute">Beginner</p></li>
+        </ul>
+      </div>
+      <div class="rv" style="--c:var(--sun-2)">
+        <p class="label mute">Honours</p>
+        <ul>
+          <li><p class="body-m">Selected twice for public performance, Tajrobe Theatre Festival (2019, 2022)</p></li>
+          <li><p class="body-m">Ranked 77th nationally, Art University Entrance Exam (2018)</p></li>
+          <li><p class="body-m">National Literature Olympiad (2015)</p></li>
+        </ul>
+      </div>
     </div>
   </div>
-</div>
 </section>
 </main>
 
-<footer id="contact">
-<div class="wrap grid">
-  <span class="l2 mute">Say hello</span>
-  <h2 class="d2">Let's make something people <span class="acc">enjoy using.</span></h2>
-  <a class="mail" id="mail" href="mailto:saba7looalian@gmail.com">saba7looalian@gmail.com</a>
-  <span class="copied" id="copied" aria-live="polite">Copied to clipboard</span>
-  <div class="cta"><a class="btn sun" href="mailto:saba7looalian@gmail.com">Write to me</a><a class="btn ghost" href="index.html#work">See my work</a><a class="btn ghost" href="Saba-Looalian-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></div>
-  <div class="foot"><span class="b2 mute">Paris · remote · references on request</span><a class="b2" href="#top" onclick="scrollTo({top:0,behavior:'smooth'});return false">Back to top ↑</a></div>
-</div>
-</footer>
+<!--FOOT:START-->
+<footer class="foot" id="contact"><span class="stk" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50.0 2.0 L59.9 26.0 L83.9 16.1 L74.0 40.1 L98.0 50.0 L74.0 59.9 L83.9 83.9 L59.9 74.0 L50.0 98.0 L40.1 74.0 L16.1 83.9 L26.0 59.9 L2.0 50.0 L26.0 40.1 L16.1 16.1 L40.1 26.0Z" fill="#FFC83A"/></svg></span><div class="wrap">
+  <p class="eyebrow">Contact</p>
+  <h2 class="display-m" style="margin-top:var(--s4)">A flow that needs untangling, <span class="serif">or words that need writing?</span></h2>
+  <a class="mail" href="mailto:saba7looalian@gmail.com">saba7looalian@gmail.com</a>
+  <div class="cta">
+    <a class="btn btn-filled" href="mailto:saba7looalian@gmail.com">Say hello <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn-outlined" href="Saba-Looalian-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+  </div>
+  <dl class="facts">
+    <div><dt>Based in</dt><dd>Paris · remote</dd></div>
+    <div><dt>Open to</dt><dd>Freelance and full-time roles</dd></div>
+    <div><dt>Languages</dt><dd>English (advanced), Persian (native), French (beginner)</dd></div>
+    <div><dt>More</dt><dd><a href="about.html">About me</a> · <a href="Saba-Looalian-Resume.pdf" target="_blank" rel="noopener">Résumé</a></dd></div>
+  </dl>
+  <div class="base"><p class="label-s">© 2026 Saba Looalian · Concept photos from Unsplash</p><a class="body-m" href="#top">Back to top</a></div>
+</div></footer>
+<!--FOOT:END-->
 
-<script>
-(function(){
-  var R=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // curtain opens
-  var st=document.getElementById('stage');
-  requestAnimationFrame(function(){setTimeout(function(){st.classList.add('open')},R?0:200)});
-  // reveal
-  var els=document.querySelectorAll('.rv,#langs');
-  if('IntersectionObserver' in window&&!R){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
-    els.forEach(function(e){io.observe(e)});
-  } else els.forEach(function(e){e.classList.add('in')});
-  // name letters hop
-  var nm=document.getElementById('name');nm.innerHTML=nm.textContent.split('').map(function(c){return '<span>'+c+'</span>'}).join('');
-  // confetti
-  var cols=['#6C4BFF','#FF7EB9','#FFC83A','#C6EF4E','#4FB0FF'];
-  function burst(x,y){if(R)return;for(var i=0;i<24;i++){(function(){var d=document.createElement('i');d.className='conf';d.style.left=x+'px';d.style.top=y+'px';d.style.background=cols[i%5];document.body.appendChild(d);var a=Math.random()*Math.PI*2,v=80+Math.random()*120,dx=Math.cos(a)*v,dy=Math.sin(a)*v-80;d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+dx+'px,'+(dy+160)+'px) rotate('+(Math.random()*720)+'deg)',opacity:0}],{duration:1100,easing:'cubic-bezier(.2,.7,.2,1)'}).onfinish=function(){d.remove()}})()}}
-  document.querySelectorAll('.stk[type=button]').forEach(function(b){b.addEventListener('click',function(){b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');var r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)})});
-  // flip cards (tap)
-  document.querySelectorAll('.flip').forEach(function(f){f.addEventListener('click',function(){f.classList.toggle('on')})});
-  // drag tickets
-  var t=document.getElementById('tickets'),down=false,sx=0,sl=0;
-  t.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=t.scrollLeft;t.style.scrollSnapType='none';t.style.cursor='grabbing'});
-  addEventListener('pointerup',function(){if(!down)return;down=false;t.style.scrollSnapType='';t.style.cursor=''});
-  addEventListener('pointermove',function(e){if(down)t.scrollLeft=sl-(e.clientX-sx)});
-  // copy email on footer click + confetti
-  var m=document.getElementById('mail'),cp=document.getElementById('copied');
-  m.addEventListener('click',function(e){var r=m.getBoundingClientRect();burst(r.left+r.width/2,r.top);if(navigator.clipboard){navigator.clipboard.writeText('saba7looalian@gmail.com').then(function(){cp.classList.add('show');setTimeout(function(){cp.classList.remove('show')},1800)}).catch(function(){})}});
-})();
-</script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
