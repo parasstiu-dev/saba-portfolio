@@ -1,0 +1,145 @@
+{
+  "slug": "yoga",
+  "title": "whoami",
+  "tagline": "A yoga studio app whose screens take the colour of the class's real hour.",
+  "kind": "Self-initiated concept",
+  "year": "2026",
+  "role": "Product design, UX writing",
+  "platform": "iOS app",
+  "duration": "2 weeks",
+  "tools": ["Figma", "HTML/CSS", "Headless Chrome"],
+  "accent": "#6B4FA8",
+  "tint": "#EEE9FB",
+  "cover": "cover.jpg",
+  "thumb": "thumb.jpg",
+  "cover_alt": "Three whoami screens on a dusk-to-night sky: today at 07:12, a 16:30 slow flow class, and a night-time progress screen",
+  "summary": [
+    "whoami is a booking app for one small yoga studio in Niavaran, north Tehran. Most studio apps are timetables with a buy button. I wanted booking to feel as calm as the class.",
+    "The bold idea is a sky rule: every screen wears the sky of its class's real hour in Tehran. A 16:30 class in Azar is dusk, because the sun sets at 16:55. Under the softness sits a strict booking flow: credits, a mat map, a cancel-by time and a waitlist that never charges you for nothing."
+  ],
+  "facts": [
+    {"label": "Challenge", "value": "Book a mat in a few taps, know exactly what it costs and when you can still cancel, without the app feeling like a gym timetable."},
+    {"label": "Outcome", "value": "17 screens in English and Persian: onboarding, schedule, class, mat map, confirmation, calendar, pack, progress, teacher, cancel, waitlist, closed day, notifications and breath."},
+    {"label": "My part", "value": "Concept, flows, UI, illustration system and every word on screen, in English and Persian."}
+  ],
+  "chapters": [
+    {"id": "overview", "nav": "Overview", "blocks": [
+      {"type": "text", "kicker": "The hook", "heading": "Book the class, and see the sky you'll practise under.", "body": [
+        "A yoga class is booked for an hour of the day, not for a row in a table. So whoami shows that hour. Morning screens are peach and lilac, the midday schedule is pale blue, a 16:30 class is pink dusk, and the progress screen at 21:30 is night.",
+        "It is a self-initiated concept. There is no client, and nothing here was tested with users. What I'd validate is listed at the end."
+      ]},
+      {"type": "image", "src": "img/b-sky.jpg", "alt": "Five whoami screens in a row, from dawn onboarding to a night-time progress screen, each with a label for its sky", "caption": "The sky rule across five screens. Photos from Unsplash.", "width": "full"}
+    ]},
+    {"id": "context", "nav": "Context", "blocks": [
+      {"type": "text", "kicker": "Who and where", "heading": "One studio, twelve mats, people who come after work.", "body": [
+        "The studio is imagined as a small two-room space in Niavaran with a handful of teachers. People buy packs of classes, book a mat, and come in the morning or straight after work.",
+        "In a small room, the mat matters: near the window, away from the door, close to the teacher. And because packs are prepaid, the cancel-by time is the one rule people need to know before they tap Book."
+      ]},
+      {"type": "callouts", "heading": "What people are trying to do", "items": [
+        {"title": "Find a class that fits today", "body": "By time of day first, then by teacher and level."},
+        {"title": "Keep their spot", "body": "Pick a mat they like, or let the app pick one."},
+        {"title": "Know the rules up front", "body": "What it costs from the pack, and the last moment to cancel for free."},
+        {"title": "Come back without guilt", "body": "Busy weeks happen. The app should not punish them."}
+      ]}
+    ]},
+    {"id": "problem", "nav": "Problem", "blocks": [
+      {"type": "text", "kicker": "What was wrong with my first version", "heading": "It looked lovely and hid the rules.", "body": [
+        "I had a first set of five screens with the same pastel world. Reviewing them as a senior designer would, I found the softness was covering real gaps.",
+        "The class screen had no description, level, room, credit cost or cancel policy, just a big button. The confirmation called itself a \"class pass\", the same word people use for membership. The schedule held three classes on an arc, with no teacher, length or seats. A \"dusk\" class sat at 18:00, which is already dark in Tehran in December. And English screens carried faint Persian echo lines that failed contrast and doubled what screen readers read out."
+      ]},
+      {"type": "compare", "heading": "The class screen, before and after", "before": {"src": "img/c-before-detail.jpg", "caption": "Before: a photo, a title and a button. No cost, no policy, no teacher."}, "after": {"src": "img/c-after-detail.jpg", "caption": "After: the class is at 16:30 so it really is dusk. Description, teacher, room, the pack credit and the free-cancel time sit above the button."}}
+    ]},
+    {"id": "constraints", "nav": "Constraints", "blocks": [
+      {"type": "callouts", "heading": "Rules I set before redesigning", "items": [
+        {"title": "Keep the identity", "body": "Same sky, clouds, arches and sleepy sun. Make it cleaner, not different."},
+        {"title": "Real time, real place", "body": "Jalali dates, a week that starts on Saturday, a studio closed on Fridays, and Tehran's real sunrise and sunset in Azar."},
+        {"title": "Readable on every sky", "body": "Text at 4.5:1 or better on the lightest and darkest gradient, checked, not guessed."},
+        {"title": "Two languages, not one translated", "body": "English and Persian each get their own words, digits and direction."}
+      ]}
+    ]},
+    {"id": "benchmarks", "nav": "What I looked at", "blocks": [
+      {"type": "text", "kicker": "Benchmarks", "heading": "Studio apps are clear. Calm apps are kind. Few are both.", "body": [
+        "Mindbody and ClassPass set the pattern for studio booking: a day-by-day schedule, a book button per class, credits, a late-cancel rule and a waitlist that books you when a spot opens. They are clear, but they look like timetables, and the cancel rule often appears late in the flow.",
+        "Cycling-studio booking flows let you pick a bike on a room map. I borrowed that for mats, with an \"any free mat\" exit for people who don't care.",
+        "Calm and Headspace show how soft visuals can still be readable. They also count consecutive days, which is the part I chose not to copy. Down Dog asks for pace and length before a home practice, which shaped my two-question onboarding."
+      ]}
+    ]},
+    {"id": "insight", "nav": "Insight", "blocks": [
+      {"type": "text", "kicker": "Insight", "heading": "Time of day is the real filter, so make it the visual language.", "body": [
+        "People choose a class by when it fits their day before they choose by teacher. If the hour is the first decision, it can also be the identity: the sky tells you when, before you read a word.",
+        "The softness then has a job. It sets the tone, while the words do the work: what it costs, where you'll stand, and until when you can change your mind."
+      ]},
+      {"type": "image", "src": "img/b-system.jpg", "alt": "Four sky swatches for dawn, noon, dusk and night with their text colours, and specimens of the four typefaces", "caption": "Four skies, one ink colour, four typefaces. Ink #463C66 measures 5.0 to 7.6:1 on the light skies; on night skies text turns white.", "width": "wide"}
+    ]},
+    {"id": "explorations", "nav": "Explorations", "blocks": [
+      {"type": "options", "heading": "Directions I tried for the whole app", "items": [
+        {"title": "Ring motif", "body": "An earlier version built on rings and circles. It felt decorative and heavy, and it was rejected as ugly. Nothing from it survives.", "verdict": "rejected"},
+        {"title": "Monochrome dot matrix", "body": "Black screens and dot-matrix numbers. Strong, but it felt like a gym, not a quiet room. That language moved to my ZOOR gym concept instead.", "verdict": "rejected", "src": "img/o-mono.jpg"},
+        {"title": "Sky storybook", "body": "Pastel skies that follow the hour, soft clouds, arch windows. It fits the practice and gives every screen a reason for its colour.", "verdict": "chosen"}
+      ]},
+      {"type": "options", "heading": "Three ways to show the schedule", "items": [
+        {"title": "Sun arc only", "body": "Classes as points on the sun's path. Beautiful with three classes, unreadable with eight, and it hides teacher, length and seats.", "verdict": "rejected", "src": "img/o-arc.jpg"},
+        {"title": "Plain list only", "body": "Clear and dense, but it loses the one idea that makes the app different.", "verdict": "rejected"},
+        {"title": "Small arc above a grouped list", "body": "The arc shows where the classes sit in the day and when the sun sets. The list underneath, grouped into morning, midday and evening, does the reading.", "verdict": "chosen", "src": "img/o-final.jpg"}
+      ]}
+    ]},
+    {"id": "solution", "nav": "Solution", "blocks": [
+      {"type": "image", "src": "img/b-book.jpg", "alt": "Four booking screens in order: class detail, mat map, confirmation postcard and calendar sheet", "caption": "Booking a mat: read the class, choose a mat, keep the confirmation, add it to the calendar.", "width": "full"},
+      {"type": "steps", "heading": "The booking flow, step by step", "items": [
+        {"title": "Read the class", "body": "Length, level, room, teacher and a two-line description. Just above the button: \"Uses 1 of your 3 classes · Free to cancel until 12:30\". The button says the next step and the scarcity: \"Choose a mat · 4 left\"."},
+        {"title": "Choose a mat", "body": "A plan of Room Sarv with the teacher's mat, windows, door and the props shelf. Taken mats are hatched, not just grey, so the state survives without colour. \"Any free mat is fine\" skips the choice."},
+        {"title": "Keep the postcard", "body": "The confirmation is a postcard with a stamp and a QR code to show at the desk. It repeats the mat, the room and the cancel-by time, with Add to calendar and Get directions."},
+        {"title": "Add to calendar", "body": "A sheet with the real address and two toggles: a reminder two hours before, to cross town at rush hour, and an alert at the cancel-by time. A note says the phone calendar will show the Gregorian date."}
+      ]},
+      {"type": "compare", "heading": "The confirmation, before and after", "before": {"src": "img/c-before-booked.jpg", "caption": "Before: \"class pass\" and \"you're in\". No room, no cancel time, no way to get there."}, "after": {"src": "img/c-after-booked.jpg", "caption": "After: \"see you at dusk\", the mat and room, the free-cancel time, and directions."}},
+      {"type": "image", "src": "img/b-you.jpg", "alt": "Three screens on a night sky: membership pack, progress as constellations, and a teacher profile", "caption": "Pack, progress and teachers. Progress is 23 classes as stars, grouped by month.", "width": "wide"},
+      {"type": "text", "kicker": "Progress without streaks", "heading": "Count what happened, never what was missed.", "body": [
+        "The You screen shows classes as stars in three month-shaped constellations: Mehr 7, Aban 9, Azar 7. There is no streak, no flame and no \"don't break the chain\". The line under it says it plainly: a quiet week is part of the practice too.",
+        "Two small tiles give the kind of fact people enjoy: the hour they practise most and the teacher they book most."
+      ]}
+    ]},
+    {"id": "words", "nav": "Words", "blocks": [
+      {"type": "text", "kicker": "UX writing", "heading": "Display lines dream. Everything you act on is plain.", "body": [
+        "Large display lines are lowercase in Gambarino and allowed to be gentle: \"see you at dusk\". Anything people act on, like buttons, times, prices and rules, is sentence case and literal. Names keep their capitals."
+      ]},
+      {"type": "copy", "heading": "Before and after", "items": [
+        {"context": "Confirmation label", "before": "class pass", "after": "Booking confirmed · Your mat", "why": "\"Pass\" is also the word for membership. People could not tell whether they had booked a class or bought something."},
+        {"context": "Class screen button", "before": "book a mat · 18:00", "after": "Choose a mat · 4 left", "why": "The button names the next step, not the end of the flow, and says how many mats are left."},
+        {"context": "Confirmation headline", "before": "you're in", "after": "see you at dusk", "why": "It keeps the warmth and quietly repeats when the class is, in the studio's own sky language."},
+        {"context": "Cancel sheet, common pattern", "before": "Are you sure? · Yes / No", "after": "cancel your mat? · Keep my mat / Cancel my mat", "why": "Both buttons say what happens to the mat. The sheet also says who gets it next: the first person on the waitlist."},
+        {"context": "Waitlist", "before": "Join waitlist", "after": "You'd be 2nd in line. If a mat opens before 17:30, it's yours automatically and we'll message you. If not, nothing is taken from your pack.", "why": "Place in line, deadline and cost: the three things people worry about, answered before they tap."},
+        {"context": "Progress, common pattern", "before": "You lost your 5-day streak", "after": "no streaks here. a quiet week is part of the practice too.", "why": "A yoga habit should not be built on fear of missing a day."}
+      ]},
+      {"type": "image", "src": "img/b-fa.jpg", "alt": "English and Persian versions of the today screen and the class screen, side by side, with notes on what is mirrored", "caption": "English and Persian. The Persian is its own text with Persian digits and Jalali dates, in Ravagh.", "width": "wide"},
+      {"type": "callouts", "heading": "How I handle two languages", "items": [
+        {"title": "No decorative echoes", "body": "The first version printed faint Persian under English headings. It failed contrast and screen readers read it twice. The English locale is now English only."},
+        {"title": "A real Persian locale", "body": "Full right-to-left layout, Persian digits, Jalali dates, toman prices, and wording written in Persian rather than translated."},
+        {"title": "Mirror direction, not decoration", "body": "Reading order, back arrows, chevrons and tab order flip. Photos, clouds, hills and the sun's path stay as they are."}
+      ]}
+    ]},
+    {"id": "states", "nav": "States", "blocks": [
+      {"type": "image", "src": "img/b-states.jpg", "alt": "Five state screens: cancel sheet, waitlist, closed Friday, lock-screen notifications and a home breathing exercise", "caption": "Cancel, waitlist, a closed day, notifications and a three-minute breath at home.", "width": "full"},
+      {"type": "callouts", "heading": "Edges I designed on purpose", "items": [
+        {"title": "Late cancel", "body": "After 12:30 the class still counts, but cancelling still frees the mat for someone else. The rule is said once, in plain words."},
+        {"title": "Full class", "body": "Join the waitlist, see your place, and know the auto-book deadline. No charge if nothing opens."},
+        {"title": "Closed day", "body": "Fridays show a sleeping moon, the next class time, and a three-minute breath you can do at home."},
+        {"title": "Notifications", "body": "Each one has the news and the next step: \"Mat 11 is yours for yin & stillness, Saturday 19:30. Can't make it? Cancel free until 17:30.\""}
+      ]},
+      {"type": "callouts", "heading": "Accessibility", "items": [
+        {"title": "Contrast, measured", "body": "Body text #463C66 on the pastel skies measures 5.0 to 7.6:1. Night screens use white and #F3EEFF. Text on the confirmation postcard and sheets stays ink."},
+        {"title": "State without colour", "body": "Taken mats are hatched, your mat is filled, free mats are outlined, with a legend. The selected day in the week strip has a white pill and a dot."},
+        {"title": "Labelled navigation", "body": "All four tabs have text labels, not icons alone. Buttons, tabs, pace chips and icon buttons are at least 48 tall."},
+        {"title": "One reading per idea", "body": "Removing the Persian echo lines means a screen reader reads each heading once, in one language."}
+      ]}
+    ]},
+    {"id": "next", "nav": "What I'd test", "blocks": [
+      {"type": "stat", "items": [{"value": "17", "label": "screens, in English and Persian"}, {"value": "4", "label": "skies, set by the class's real hour"}, {"value": "0", "label": "streaks"}]},
+      {"type": "text", "kicker": "What I'd validate next", "heading": "Does the sky help, or is it just pretty?", "body": [
+        "Assumption: the colour of a screen helps people remember when their class is. I'd test it with a quick recall task: show the booked screen for five seconds, then ask what time the class is, with and without the sky colours.",
+        "Assumption: showing the cancel-by time before the Book button lowers late cancels. I'd measure late cancels per hundred bookings at one studio, before and after.",
+        "And I'd watch five regulars book on the mat map, to see whether \"Any free mat is fine\" is used or ignored."
+      ]}
+    ]}
+  ],
+  "next": "gym"
+}

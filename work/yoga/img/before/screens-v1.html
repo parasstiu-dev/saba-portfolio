@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>whoami — yoga studio, tehran · sky storybook screens</title>
+<style>
+@font-face{font-family:"Gambarino";src:url("fonts/Gambarino-400.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Pally";src:url("fonts/Pally-500.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"Pally";src:url("fonts/Pally-700.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"General Sans";src:url("file:///Users/parastiu/Library/Fonts/GeneralSans-Regular.otf");font-weight:400}
+@font-face{font-family:"General Sans";src:url("file:///Users/parastiu/Library/Fonts/GeneralSans-Medium.otf");font-weight:500}
+@font-face{font-family:"General Sans";src:url("file:///Users/parastiu/Library/Fonts/GeneralSans-Semibold.otf");font-weight:600}
+@font-face{font-family:"Ravagh";src:url("file:///Users/parastiu/Library/Fonts/Ravagh-Medium.ttf");font-weight:500}
+
+:root{--ink:#2A2148;--plum:#4A3478}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1d1838;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-family:"General Sans",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+
+.scr{position:relative;width:390px;height:844px;overflow:hidden;flex:none}
+.abs{position:absolute}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.16;mix-blend-mode:soft-light;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.status{position:absolute;z-index:40;top:0;left:0;right:0;height:48px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;font:600 14px/20px "General Sans"}
+.status .ic{display:flex;gap:8px;align-items:center}
+.homebar{position:absolute;z-index:40;bottom:8px;left:50%;width:136px;height:4px;margin-left:-68px;border-radius:4px;background:currentColor;opacity:.8}
+.appbar{position:absolute;z-index:30;top:48px;left:24px;right:24px;height:64px;display:flex;align-items:center;justify-content:space-between}
+
+/* M3 type scale */
+.dsp1{font:400 57px/64px "Gambarino";letter-spacing:-.5px}
+.dsp2{font:400 45px/52px "Gambarino";letter-spacing:-.4px}
+.dsp3{font:400 36px/44px "Gambarino";letter-spacing:-.2px}
+.hl1{font:400 32px/40px "Gambarino"}
+.tl1{font:700 22px/28px "Pally"}
+.tl2{font:700 16px/24px "Pally"}
+.bd2{font:500 14px/20px "General Sans"}
+.lb1{font:600 14px/20px "General Sans"}
+.lb2{font:600 12px/16px "General Sans";letter-spacing:.4px}
+.lb3{font:600 11px/16px "General Sans";letter-spacing:1.2px;text-transform:uppercase}
+.fa{font-family:"Ravagh";font-weight:500;direction:rtl}
+
+.btn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:rgba(255,255,255,.45);backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 2px rgba(74,52,120,.10),0 4px 12px -4px rgba(74,52,120,.18)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+/* wordmark: sparkle instead of the dot on the i, cloud tucked behind */
+.wm{position:relative;isolation:isolate;display:inline-flex;align-items:flex-end;font:700 22px/28px "Pally";letter-spacing:-.3px}
+.wm .cl{position:absolute;left:-12px;top:4px;width:44px;height:22px;z-index:-1;filter:drop-shadow(0 2px 3px rgba(107,79,168,.18))}
+.wm .sp{position:absolute;left:50%;margin-left:-6px;top:-2px;width:12px;height:12px}
+
+/* delicate nav */
+.nav{position:absolute;z-index:30;left:24px;right:24px;bottom:24px;height:64px;border-radius:32px;display:flex;align-items:center;justify-content:space-around;
+  background:rgba(255,255,255,.42);backdrop-filter:blur(20px) saturate(1.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(74,52,120,.08),0 12px 32px -12px rgba(74,52,120,.35)}
+.nav .it{position:relative;width:56px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:rgba(42,33,72,.5)}
+.nav .it.on{color:var(--ink)}
+.nav .it .lb{font:600 11px/16px "General Sans";letter-spacing:.3px}
+.nav .it .tw{position:absolute;top:0;right:8px;width:10px;height:10px}
+
+/* photo masks with thin offset outline */
+.arch{border-radius:999px 999px 28px 28px}
+.outl{position:absolute;border:1.5px solid rgba(255,255,255,.85)}
+</style>
+</head>
+<body>
+
+<!-- shared defs -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FBF6FF"/><stop offset="1" stop-color="#E4D9FB"/></linearGradient>
+    <linearGradient id="gCloudPeach" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FFF1F3"/><stop offset="1" stop-color="#F9CFDC"/></linearGradient>
+    <linearGradient id="gCloudNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3B6F5"/><stop offset="1" stop-color="#7E6CC8"/></linearGradient>
+    <radialGradient id="gSun" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#FFF6C9"/><stop offset=".55" stop-color="#FFD98A"/><stop offset="1" stop-color="#FFB877"/></radialGradient>
+    <radialGradient id="gMoon" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFBE6"/><stop offset="1" stop-color="#FFDF9E"/></radialGradient>
+    <symbol id="sparkle" viewBox="-1 -1 2 2"><path d="M0 -1C.1 -.22 .22 -.1 1 0C.22 .1 .1 .22 0 1C-.1 .22 -.22 .1 -1 0C-.22 -.1 -.1 -.22 0 -1Z"/></symbol>
+    <symbol id="cloud" viewBox="0 0 200 96"><path d="M28 92C12 92 4 80 8 68C12 56 24 50 36 52C36 34 52 22 70 26C78 10 100 4 118 12C132 2 158 8 164 28C182 28 196 44 192 62C196 76 188 92 170 92Z"/></symbol>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#6B4FA8" flood-opacity=".16"/></filter>
+  </defs>
+</svg>
+
+<!-- ===================== 1 · TODAY (dawn) ===================== -->
+<section class="scr" id="screen-1" style="background:linear-gradient(180deg,#CFC5F6 0%,#E9CBEC 38%,#FBD0DA 68%,#FFD8C8 100%)">
+  <div class="status"><span>9:41</span><span class="ic" data-st></span></div>
+  <div class="appbar">
+    <div class="wm"><svg class="cl"><use href="#cloud" fill="url(#gCloud)"/></svg>whoam<span style="position:relative">ı<svg class="sp"><use href="#sparkle" fill="#E7739B"/></svg></span></div>
+    <div class="btn" style="background:linear-gradient(145deg,#FFE3D6,#F7B9CF)"><span class="tl2">n</span></div>
+  </div>
+
+  <div class="abs" style="top:128px;left:24px;z-index:5">
+    <div class="fa lb1" style="opacity:.55;text-align:left">صبح بخیر</div>
+    <div class="dsp3" style="margin-top:4px">good morning,<br>nilou</div>
+  </div>
+
+  <!-- sun peeking behind the cloud photo -->
+  <svg class="abs" data-sun style="top:206px;left:262px;width:104px;height:104px;z-index:1"></svg>
+  <!-- cloud photo with offset outline -->
+  <svg class="abs" style="top:248px;left:24px;width:352px;height:290px;z-index:2;overflow:visible" viewBox="0 0 352 290">
+    <path transform="translate(10 10)" d="M40 270C14 270 0 250 4 226C8 204 26 192 44 194C30 164 44 128 78 124C80 84 112 56 150 66C168 30 214 22 242 48C270 34 310 52 312 90C338 100 346 136 330 160C344 180 342 214 324 230C334 256 316 272 292 270Z" fill="none" stroke="#fff" stroke-width="1.5" stroke-opacity=".9"/>
+  </svg>
+  <div class="abs" style="top:248px;left:24px;width:342px;height:280px;z-index:3;filter:drop-shadow(0 16px 24px rgba(120,70,140,.18))">
+    <div style="width:100%;height:100%;clip-path:path('M40 270C14 270 0 250 4 226C8 204 26 192 44 194C30 164 44 128 78 124C80 84 112 56 150 66C168 30 214 22 242 48C270 34 310 52 312 90C338 100 346 136 330 160C344 180 342 214 324 230C334 256 316 272 292 270Z');position:relative">
+      <img src="photos/1713201673819-122ab540f947.jpg" style="position:absolute;left:0;top:-40px;width:342px;height:420px;object-fit:cover;object-position:50% 70%">
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,214,200,.25),rgba(247,185,207,.18));mix-blend-mode:soft-light"></div>
+    </div>
+  </div>
+  <svg class="abs" style="top:236px;left:40px;width:16px;height:16px;z-index:4"><use href="#sparkle" fill="#fff"/></svg>
+  <svg class="abs" style="top:264px;left:20px;width:10px;height:10px;z-index:4"><use href="#sparkle" fill="#fff" opacity=".8"/></svg>
+
+  <!-- hills -->
+  <svg class="abs" style="left:0;bottom:0;width:390px;height:300px;z-index:1" viewBox="0 0 390 300" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="h1a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8C6F5"/><stop offset="1" stop-color="#C6B2EE"/></linearGradient>
+      <linearGradient id="h1b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7C3D8"/><stop offset="1" stop-color="#EFA9C6"/></linearGradient>
+      <linearGradient id="h1c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD3C3"/><stop offset="1" stop-color="#FDBBB4"/></linearGradient>
+    </defs>
+    <path d="M0 150C70 104 140 112 210 140S340 120 390 96V300H0Z" fill="url(#h1a)"/>
+    <path d="M0 196C60 170 120 160 190 184S320 210 390 168V300H0Z" fill="url(#h1b)"/>
+    <path d="M0 236C90 214 170 220 250 236S350 240 390 226V300H0Z" fill="url(#h1c)"/>
+  </svg>
+
+  <!-- next class -->
+  <div class="abs" style="z-index:6;left:24px;right:24px;top:576px;height:96px;border-radius:28px;padding:16px 16px 16px 16px;display:flex;align-items:center;gap:16px;
+     background:rgba(255,255,255,.5);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 16px 32px -16px rgba(120,70,140,.35)">
+    <div class="arch" style="position:relative;width:48px;height:64px;flex:none;overflow:hidden;background:linear-gradient(180deg,#F6A9C6,#A995E8);box-shadow:inset 0 -2px 6px rgba(74,52,120,.25)">
+      <svg style="position:absolute;left:12px;top:14px;width:24px;height:24px" data-moon-mini></svg>
+      <svg style="position:absolute;left:6px;top:8px;width:6px;height:6px"><use href="#sparkle" fill="#fff"/></svg>
+    </div>
+    <div style="flex:1">
+      <div class="lb3" style="opacity:.55">tonight</div>
+      <div class="tl2">slow flow · 18:00</div>
+    </div>
+    <div class="btn" style="background:var(--ink);color:#fff;box-shadow:0 6px 16px -6px rgba(42,33,72,.6)"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  </div>
+
+  <nav class="nav" data-nav="0"></nav>
+  <div class="grain"></div>
+  <div class="homebar"></div>
+</section>
+
+<!-- ===================== 2 · TIMETABLE (noon) ===================== -->
+<section class="scr" id="screen-2" style="background:linear-gradient(180deg,#9CCDF6 0%,#BCDDFA 45%,#D8E6FC 75%,#E3DCFA 100%)">
+  <div class="status"><span>9:41</span><span class="ic" data-st></span></div>
+  <div class="appbar">
+    <div></div>
+    <div class="btn"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></svg></div>
+  </div>
+  <div class="abs" style="top:64px;left:24px;z-index:5">
+    <div class="fa lb1" style="opacity:.55;text-align:left">شنبه</div>
+    <div class="dsp3" style="margin-top:4px">saturday</div>
+  </div>
+
+  <!-- day strip -->
+  <div id="days" class="abs" style="top:152px;left:24px;right:24px;display:flex;justify-content:space-between;z-index:5"></div>
+
+  <!-- sun path -->
+  <svg class="abs" style="top:216px;left:0;width:390px;height:360px;z-index:2" viewBox="0 0 390 360">
+    <path id="arcp" d="M48 300Q195 -96 342 300" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 9"/>
+  </svg>
+  <!-- stops are positioned on the curve: t=.12 (83,216) · t=.5 (195,102) · t=.88 (307,216) -->
+  <div id="stops"></div>
+
+  <!-- clouds + hills at the horizon -->
+  <svg class="abs" style="top:544px;left:-32px;width:200px;height:96px;z-index:3;filter:url(#soft)"><use href="#cloud" fill="url(#gCloud)"/></svg>
+  <svg class="abs" style="top:528px;left:236px;width:184px;height:88px;z-index:3;filter:url(#soft)"><use href="#cloud" fill="url(#gCloud)"/></svg>
+  <svg class="abs" style="left:0;bottom:0;width:390px;height:260px;z-index:4" viewBox="0 0 390 260" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="h2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE8D6"/><stop offset="1" stop-color="#A6DDC6"/></linearGradient>
+      <linearGradient id="h2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3D9FA"/><stop offset="1" stop-color="#C2C6F4"/></linearGradient>
+    </defs>
+    <path d="M0 110C80 70 150 80 220 104S340 96 390 70V260H0Z" fill="url(#h2b)"/>
+    <path d="M0 156C70 132 150 128 230 150S350 158 390 140V260H0Z" fill="url(#h2a)"/>
+  </svg>
+
+  <nav class="nav" data-nav="1"></nav>
+  <div class="grain"></div>
+  <div class="homebar"></div>
+</section>
+
+<!-- ===================== 3 · CLASS DETAIL (dusk) ===================== -->
+<section class="scr" id="screen-3" style="background:linear-gradient(180deg,#FBC2CF 0%,#EDB6DC 35%,#C9AFEB 70%,#B3A2EC 100%)">
+  <div class="status"><span>9:41</span><span class="ic" data-st></span></div>
+  <div class="appbar">
+    <div class="btn"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></div>
+    <div class="btn"><svg class="i" viewBox="0 0 24 24"><path d="M12 19s-7-4.4-7-9.5A3.8 3.8 0 0 1 12 7a3.8 3.8 0 0 1 7 2.5C19 14.6 12 19 12 19z"/></svg></div>
+  </div>
+
+  <!-- arch photo + offset outline -->
+  <div class="outl arch" style="top:136px;left:75px;width:256px;height:336px;z-index:1"></div>
+  <div class="abs arch" style="top:128px;left:67px;width:256px;height:336px;overflow:hidden;z-index:2;box-shadow:0 20px 40px -16px rgba(90,50,130,.4)">
+    <img src="photos/1593164842249-d74fc06dae05.jpg" style="width:100%;height:100%;object-fit:cover;object-position:62% 100%">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(251,194,207,.0) 40%,rgba(179,162,236,.35));mix-blend-mode:multiply"></div>
+  </div>
+  <svg class="abs" data-moon style="top:104px;left:24px;width:80px;height:80px;z-index:3"></svg>
+  <svg class="abs" style="top:208px;left:336px;width:16px;height:16px;z-index:3"><use href="#sparkle" fill="#fff"/></svg>
+  <svg class="abs" style="top:236px;left:352px;width:8px;height:8px;z-index:3"><use href="#sparkle" fill="#fff" opacity=".8"/></svg>
+  <svg class="abs" style="top:400px;left:208px;width:176px;height:84px;z-index:4;filter:url(#soft)"><use href="#cloud" fill="url(#gCloudPeach)"/></svg>
+  <svg class="abs" style="top:432px;left:16px;width:120px;height:58px;z-index:4;filter:url(#soft)"><use href="#cloud" fill="url(#gCloudPeach)"/></svg>
+
+  <div class="abs" style="top:512px;left:24px;right:24px;text-align:center;z-index:5">
+    <div class="lb3" style="opacity:.6">dusk class</div>
+    <div class="dsp2" style="margin-top:4px">slow flow</div>
+    <div style="margin-top:16px;display:flex;justify-content:center;align-items:center;gap:12px" class="lb1">
+      <span style="display:flex;align-items:center;gap:4px"><svg class="i" style="width:20px;height:20px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>60 min</span>
+      <svg width="8" height="8"><use href="#sparkle" fill="#2A2148" opacity=".45"/></svg>
+      <span>with tara</span>
+      <svg width="8" height="8"><use href="#sparkle" fill="#2A2148" opacity=".45"/></svg>
+      <span>4 mats left</span>
+    </div>
+  </div>
+
+  <div class="abs" style="z-index:6;left:24px;right:24px;bottom:40px;height:64px;border-radius:32px;background:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 16px 32px -12px rgba(42,33,72,.55),inset 0 1px 0 rgba(255,255,255,.15)">
+    <span class="tl2" style="color:#fff">book a mat</span>
+    <svg width="8" height="8"><use href="#sparkle" fill="#FFD8C8"/></svg>
+    <span class="tl2" style="color:#FFD8C8">18:00</span>
+  </div>
+  <div class="grain"></div>
+  <div class="homebar"></div>
+</section>
+
+<!-- ===================== 4 · BOOKED (night) ===================== -->
+<section class="scr" id="screen-4" style="background:linear-gradient(180deg,#221C52 0%,#352C78 45%,#5A4BA6 80%,#7D67C0 100%);color:#fff">
+  <div class="status"><span>9:41</span><span class="ic" data-st="w"></span></div>
+  <div id="stars4"></div>
+  <svg class="abs" data-moon style="top:72px;left:288px;width:88px;height:88px;z-index:2"></svg>
+  <div class="appbar">
+    <div class="btn" style="background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)"><svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></div>
+  </div>
+  <div class="abs" style="top:128px;left:24px;z-index:5">
+    <div class="fa lb1" style="opacity:.65;text-align:left">ثبت شد</div>
+    <div class="dsp2" style="margin-top:4px">you're in</div>
+  </div>
+
+  <!-- postcard -->
+  <div class="abs" id="postcard" style="z-index:5;top:232px;left:24px;width:342px;height:392px;border-radius:24px;color:var(--ink);
+       background:linear-gradient(160deg,#FDE6EF 0%,#F8D6E6 100%);
+       box-shadow:0 32px 48px -20px rgba(10,6,40,.6),inset 0 0 0 1px rgba(255,255,255,.7),inset 0 -10px 24px -12px rgba(160,90,140,.25)">
+    <div class="lb3" style="position:absolute;top:24px;left:24px;opacity:.55">class pass</div>
+    <div class="hl1" style="position:absolute;top:48px;left:24px">slow flow</div>
+    <div class="bd2" style="position:absolute;top:92px;left:24px;opacity:.7">sat 14 azar · 18:00</div>
+
+    <!-- stamp -->
+    <div style="position:absolute;top:24px;right:24px;width:96px;height:116px;padding:6px;background:#fff;
+         -webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 8px) calc(100% - 8px) no-repeat,radial-gradient(circle at 4px 4px,transparent 2.6px,#000 3px) -4px -4px/8px 8px;
+         filter:drop-shadow(0 2px 3px rgba(74,52,120,.2))">
+      <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:2px;background:linear-gradient(180deg,#F7A9C4,#B9A2EE)">
+        <svg viewBox="0 0 84 104" width="84" height="104" style="position:absolute;inset:0" data-stamp></svg>
+      </div>
+    </div>
+    <!-- postmark -->
+    <svg style="position:absolute;top:104px;left:150px;width:128px;height:64px;transform:rotate(-8deg);opacity:.62" viewBox="0 0 128 64">
+      <rect x="2" y="6" width="84" height="52" rx="26" fill="none" stroke="#6A3E7E" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text x="44" y="29" text-anchor="middle" font-family="Pally" font-weight="700" font-size="11" fill="#6A3E7E">whoami</text>
+      <text x="44" y="43" text-anchor="middle" font-family="General Sans" font-weight="600" font-size="8" letter-spacing="1.2" fill="#6A3E7E">TEHRAN</text>
+      <path d="M90 20q6 -4 12 0t12 0t12 0M90 32q6 -4 12 0t12 0t12 0M90 44q6 -4 12 0t12 0t12 0" fill="none" stroke="#6A3E7E" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- perforated divider -->
+    <div style="position:absolute;top:184px;left:24px;right:24px;border-top:1.5px dashed rgba(42,33,72,.2)"></div>
+
+    <!-- dot code + mat -->
+    <div style="position:absolute;top:208px;left:24px;width:160px;height:160px;border-radius:16px;background:rgba(255,255,255,.75);box-shadow:inset 0 1px 3px rgba(74,52,120,.12);padding:16px">
+      <svg id="qr" viewBox="0 0 21 21" width="128" height="128"></svg>
+    </div>
+    <div style="position:absolute;top:208px;left:208px;right:24px">
+      <div class="lb3" style="opacity:.55">mat</div>
+      <div class="dsp1" style="margin-top:4px">07</div>
+      <div class="bd2" style="opacity:.7;margin-top:8px">studio niavaran</div>
+    </div>
+  </div>
+
+  <svg class="abs" style="top:616px;left:-40px;width:220px;height:106px;z-index:3"><use href="#cloud" fill="url(#gCloudNight)" opacity=".55"/></svg>
+  <svg class="abs" style="top:648px;left:236px;width:184px;height:88px;z-index:3"><use href="#cloud" fill="url(#gCloudNight)" opacity=".4"/></svg>
+
+  <div class="abs" style="z-index:6;left:24px;right:24px;bottom:40px;height:64px;border-radius:32px;background:linear-gradient(180deg,#FFE0D2,#FBC6D5);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 32px -12px rgba(10,6,40,.6),inset 0 1px 0 rgba(255,255,255,.8)">
+    <span class="tl2">add to calendar</span>
+  </div>
+  <div class="grain" style="opacity:.22"></div>
+  <div class="homebar"></div>
+</section>
+
+<!-- ===================== 5 · BREATHE (twilight) ===================== -->
+<section class="scr" id="screen-5" style="background:linear-gradient(180deg,#BBAAF0 0%,#D8B8EC 35%,#F6C3D9 70%,#FFD5C9 100%)">
+  <div class="status"><span>9:41</span><span class="ic" data-st></span></div>
+  <div id="stars5"></div>
+  <div class="appbar">
+    <div class="btn"><svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></div>
+    <div class="lb3" style="opacity:.6">3 min</div>
+    <div class="btn"><svg class="i" viewBox="0 0 24 24"><path d="M5 10v4h3l5 4V6L8 10z"/><path d="M16.5 9.5a4 4 0 0 1 0 5"/></svg></div>
+  </div>
+
+  <svg class="abs" id="lotus" style="top:176px;left:35px;width:320px;height:272px;z-index:3" viewBox="-160 -232 320 272"></svg>
+  <svg class="abs" style="top:400px;left:-16px;width:232px;height:112px;z-index:4;filter:url(#soft)"><use href="#cloud" fill="url(#gCloudPeach)"/></svg>
+  <svg class="abs" style="top:416px;left:184px;width:224px;height:108px;z-index:4;filter:url(#soft)"><use href="#cloud" fill="url(#gCloudPeach)"/></svg>
+  <svg class="abs" style="top:208px;left:40px;width:14px;height:14px;z-index:4"><use href="#sparkle" fill="#fff"/></svg>
+  <svg class="abs" style="top:168px;left:320px;width:18px;height:18px;z-index:4"><use href="#sparkle" fill="#fff"/></svg>
+  <svg class="abs" style="top:300px;left:344px;width:8px;height:8px;z-index:4"><use href="#sparkle" fill="#fff" opacity=".8"/></svg>
+
+  <div class="abs" style="top:544px;left:0;right:0;text-align:center;z-index:5">
+    <div class="dsp1">4</div>
+    <div class="tl1" style="margin-top:8px">breathe in</div>
+    <div class="fa lb1" style="opacity:.55;margin-top:4px">دم</div>
+  </div>
+
+  <!-- progress: petals -->
+  <div class="abs" style="top:704px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:5" id="petals"></div>
+
+  <div class="abs btn" style="z-index:6;bottom:32px;left:163px;width:64px;height:64px;background:var(--ink);color:#fff;box-shadow:0 12px 24px -8px rgba(42,33,72,.55)"><svg class="i" viewBox="0 0 24 24" style="stroke-width:2"><path d="M9 6v12M15 6v12"/></svg></div>
+  <div class="grain"></div>
+  <div class="homebar"></div>
+</section>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+// status icons
+document.querySelectorAll('[data-st]').forEach(el=>{const c=el.dataset.st==='w'?'#fff':'#2A2148';
+  el.innerHTML=`<svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1.5" fill="${c}"/><rect x="5" y="5" width="3" height="7" rx="1.5" fill="${c}"/><rect x="10" y="2.5" width="3" height="9.5" rx="1.5" fill="${c}"/><rect x="15" y="0" width="3" height="12" rx="1.5" fill="${c}"/></svg>
+  <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.2 10.6 8.4a3.7 3.7 0 0 0-5.2 0zM3.4 6.3a6.6 6.6 0 0 1 9.2 0l1.4-1.5a8.7 8.7 0 0 0-12 0zM.6 3.3a10.6 10.6 0 0 1 14.8 0L16 2.6" fill="${c}"/></svg>
+  <svg width="24" height="12" viewBox="0 0 24 12"><rect x=".5" y=".5" width="20" height="11" rx="4" fill="none" stroke="${c}" opacity=".5"/><rect x="2.5" y="2.5" width="14" height="7" rx="2.5" fill="${c}"/><rect x="21.5" y="4" width="2" height="4" rx="1" fill="${c}" opacity=".5"/></svg>`});
+
+// sun with a tiny face
+const sun=`<g>${Array.from({length:12},(_,k)=>{const a=k*30*Math.PI/180;return `<line x1="${Math.cos(a)*40}" y1="${Math.sin(a)*40}" x2="${Math.cos(a)*47}" y2="${Math.sin(a)*47}" stroke="#FFC98A" stroke-width="4" stroke-linecap="round"/>`}).join('')}
+  <circle r="33" fill="url(#gSun)"/>
+  <path d="M-15 -2q5 5 10 0M5 -2q5 5 10 0" fill="none" stroke="#8C4A3A" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="-18" cy="8" r="5" fill="#FF8FAE" opacity=".55"/><circle cx="18" cy="8" r="5" fill="#FF8FAE" opacity=".55"/>
+  <path d="M-4 9q4 4 8 0" fill="none" stroke="#8C4A3A" stroke-width="2.2" stroke-linecap="round"/></g>`;
+document.querySelectorAll('[data-sun]').forEach(s=>{s.setAttribute('viewBox','-52 -52 104 104');s.innerHTML=sun});
+
+// sleepy crescent moon
+let mid=0;
+function moon(face=true){const id='mm'+(mid++);return `<defs><mask id="${id}"><circle r="34" fill="#fff"/><circle cx="18" cy="-14" r="30" fill="#000"/></mask></defs>
+  <g mask="url(#${id})"><circle r="34" fill="url(#gMoon)"/></g>
+  ${face?`<path d="M-24 2q4 4 9 1" fill="none" stroke="#9A6A3A" stroke-width="2.2" stroke-linecap="round"/><circle cx="-17" cy="13" r="4.5" fill="#FF9DB5" opacity=".6"/>`:''}`}
+document.querySelectorAll('[data-moon]').forEach(s=>{s.setAttribute('viewBox','-44 -44 88 88');s.innerHTML=moon()});
+document.querySelectorAll('[data-moon-mini]').forEach(s=>{s.setAttribute('viewBox','-36 -36 72 72');s.innerHTML=moon(false)});
+
+// nav
+const navItems=[['today','<path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/>'],['classes','<rect x="4" y="5" width="16" height="15" rx="4"/><path d="M8 3v4M16 3v4M4 10h16"/>'],['breathe','<path d="M12 19c-3.5 0-7-2.5-8-7 3 0 5.5 1.5 8 4 2.5-2.5 5-4 8-4-1 4.5-4.5 7-8 7z"/><path d="M12 15.5c-1.8-1.6-2.5-3.8-2.5-5.5S10.5 6 12 4.5c1.5 1.5 2.5 3.5 2.5 5.5s-.7 3.9-2.5 5.5z"/>'],['pass','<path d="M5 6h14a1 1 0 0 1 1 1v3a2 2 0 0 0 0 4v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a2 2 0 0 0 0-4V7a1 1 0 0 1 1-1z"/>']];
+document.querySelectorAll('[data-nav]').forEach(n=>{const on=+n.dataset.nav;n.innerHTML=navItems.map(([l,p],k)=>`<div class="it ${k===on?'on':''}"><svg class="i" viewBox="0 0 24 24">${p}</svg>${k===on?`<span class="lb">${l}</span><svg class="tw"><use href="#sparkle" fill="#E7739B"/></svg>`:''}</div>`).join('')});
+
+// day strip
+const days=[['sa',14],['su',15],['mo',16],['tu',17],['we',18],['th',19],['fr',20]];
+document.getElementById('days').innerHTML=days.map(([l,n],k)=>`<div style="width:48px;display:flex;flex-direction:column;align-items:center;gap:8px">
+  <span class="lb2" style="opacity:.55">${l}</span>
+  <div style="position:relative;width:48px;height:48px;display:grid;place-items:center">
+    ${k===0?`<svg style="position:absolute;left:-4px;top:6px;width:56px;height:36px;filter:url(#soft)"><use href="#cloud" fill="url(#gCloud)"/></svg><svg style="position:absolute;right:-2px;top:-2px;width:10px;height:10px"><use href="#sparkle" fill="#E7739B"/></svg>`:''}
+    <span class="tl2" style="position:relative;top:${k===0?4:0}px;${k===0?'':'opacity:.7'}">${n}</span></div></div>`).join('');
+
+// sun-path stops (arch windows with the sky at that hour)
+const stops=[
+  {x:83,y:216,t:'07:00',n:'sunrise flow',g:'linear-gradient(180deg,#CBBEF5,#FFD3C3)',ic:'sunlow',side:'b'},
+  {x:195,y:102,t:'12:30',n:'yin & breath',g:'linear-gradient(180deg,#8EC6F5,#CFE6FC)',ic:'sun',side:'b'},
+  {x:307,y:216,t:'18:00',n:'slow flow',g:'linear-gradient(180deg,#F6A9C6,#A995E8)',ic:'moon',side:'b',sel:1}];
+(function(){const q=(t,a,b,c)=>(1-t)*(1-t)*a+2*t*(1-t)*b+t*t*c;let d='';for(let k=0;k<=60;k++){const t=.12+.76*k/60;d+=(k?'L':'M')+q(t,48,195,342).toFixed(1)+' '+q(t,300,-96,300).toFixed(1)}document.getElementById('arcp').setAttribute('d',d)})();
+document.getElementById('stops').innerHTML=stops.map(s=>{const w=s.sel?64:56,h=s.sel?80:72,X=s.x-w/2,Y=216+s.y-h/2;
+  const icon=s.ic==='moon'?`<svg style="position:absolute;left:${w/2-14}px;top:18px;width:28px;height:28px" viewBox="-36 -36 72 72">${moon(false)}</svg><svg style="position:absolute;left:10px;top:12px;width:6px;height:6px"><use href="#sparkle" fill="#fff"/></svg>`
+    : s.ic==='sun'?`<svg style="position:absolute;left:${w/2-18}px;top:14px;width:36px;height:36px" viewBox="-52 -52 104 104">${sun}</svg>`
+    : `<svg style="position:absolute;left:${w/2-18}px;top:${h-30}px;width:36px;height:36px" viewBox="-52 -52 104 104">${sun}</svg><div style="position:absolute;left:0;right:0;bottom:0;height:14px;background:#C9B4F0;border-radius:50% 50% 0 0/100% 100% 0 0"></div>`;
+  const lab=`<div style="position:absolute;white-space:nowrap;${s.side==='b'?`left:${s.x-60}px;width:120px;text-align:center;top:${Y+h+8}px`:s.side==='r'?`left:${X+w+12}px;top:${Y+12}px`:`left:${X-12}px;transform:translateX(-100%);text-align:right;top:${Y+12}px`}">
+     <div class="tl2">${s.t}</div><div class="lb2" style="opacity:.65">${s.n}</div></div>`;
+  return `${s.sel?`<div class="outl arch" style="left:${X+6}px;top:${Y+6}px;width:${w}px;height:${h}px;z-index:2"></div>`:''}
+   <div class="abs arch" style="left:${X}px;top:${Y}px;width:${w}px;height:${h}px;overflow:hidden;z-index:3;background:${s.g};box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -3px 8px rgba(74,52,120,.18),0 10px 20px -8px rgba(60,80,150,.35)">${icon}</div>
+   ${s.sel?`<svg class="abs" style="left:${X+w-4}px;top:${Y-8}px;width:14px;height:14px;z-index:4"><use href="#sparkle" fill="#fff"/></svg>`:''}
+   <div class="abs" style="z-index:5;left:0;top:0">${lab}</div>`}).join('');
+
+// stars
+function stars(el,n,seed,h){let r=seed;const rnd=()=>(r=(r*9301+49297)%233280)/233280;let s='';
+  for(let k=0;k<n;k++){const x=rnd()*390,y=48+rnd()*h,sz=rnd();
+    s+= sz>.86?`<svg class="abs" style="left:${x}px;top:${y}px;width:10px;height:10px;z-index:1"><use href="#sparkle" fill="#FFF4D6"/></svg>`
+      :`<div class="abs" style="left:${x}px;top:${y}px;width:${sz>.5?3:2}px;height:${sz>.5?3:2}px;border-radius:50%;background:#fff;opacity:${.4+sz*.5};z-index:1"></div>`}
+  el.innerHTML=s}
+stars(document.getElementById('stars4'),46,7,560);
+stars(document.getElementById('stars5'),14,21,200);
+
+// stamp illustration: lotus over little hills under a dusk sky
+document.querySelector('[data-stamp]').innerHTML=`
+  <circle cx="62" cy="22" r="9" fill="url(#gMoon)"/>
+  <path d="M0 76C20 66 40 68 56 74S76 76 84 70V104H0Z" fill="#E7A3C9"/>
+  <path d="M0 88C24 80 48 84 84 82V104H0Z" fill="#F7C9D7"/>
+  ${[-40,0,40].map(a=>`<path transform="translate(42 76) rotate(${a})" d="M0 0C-8 -8 -7 -22 0 -30C7 -22 8 -8 0 0Z" fill="#FFF2F6" stroke="#F09BBB" stroke-width="1"/>`).join('')}
+  <use href="#sparkle" x="12" y="14" width="6" height="6" fill="#fff"/>`;
+
+// QR-like dot pattern (plain, deterministic)
+(function(){let r=42;const rnd=()=>(r=(r*9301+49297)%233280)/233280;let s='';
+  const finder=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" rx="2" fill="#2A2148"/><rect x="${x+1}" y="${y+1}" width="5" height="5" rx="1.4" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" rx="1" fill="#2A2148"/>`;
+  const inF=(i,j)=>(i<8&&j<8)||(i>12&&j<8)||(i<8&&j>12);
+  for(let i=0;i<21;i++)for(let j=0;j<21;j++){if(inF(i,j))continue;if(rnd()>.52)s+=`<circle cx="${i+.5}" cy="${j+.5}" r=".42" fill="#2A2148"/>`}
+  document.getElementById('qr').innerHTML=finder(0,0)+finder(14,0)+finder(0,14)+s})();
+
+// lotus (layered gradient petals) + pad
+(function(){const L=document.getElementById('lotus');let d='<defs>';let g='';let n=0;
+  function petal(a,len,wd,c1,c2,op=1){const id='pt'+(n++);d+=`<linearGradient id="${id}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`;
+    g+=`<g transform="rotate(${a})" opacity="${op}"><path d="M0 0C${-wd} ${-len*.35} ${-wd*.62} ${-len*.82} 0 ${-len}C${wd*.62} ${-len*.82} ${wd} ${-len*.35} 0 0Z" fill="url(#${id})"/>
+      <path d="M0 ${-len*.12}Q${wd*.06} ${-len*.5} 0 ${-len*.86}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/></g>`}
+  // leaf pad
+  g+=`<ellipse cx="0" cy="18" rx="128" ry="18" fill="#9FD9C0" opacity=".9"/><ellipse cx="0" cy="14" rx="112" ry="12" fill="#BDE8D3"/>`;
+  [[-100,118,44],[100,118,44]].forEach(([a,l,w])=>petal(a,l,w,'#F6B7CE','#FFE1EA'));
+  [-66,-33,0,33,66].forEach(a=>petal(a,a===0?196:176,62,'#F2A3C3','#FFE4EC'));
+  [-48,-16,16,48].forEach(a=>petal(a,150,54,'#EE8DB4','#FFD2DF'));
+  [-26,0,26].forEach(a=>petal(a,112,46,'#FFB59F','#FFE6DA'));
+  g+=`<ellipse cx="0" cy="-4" rx="26" ry="8" fill="#FFD27A" opacity=".9"/>${[-16,-8,0,8,16].map(x=>`<circle cx="${x}" cy="${-8-Math.abs(x)*-.1}" r="2.4" fill="#FFB648"/>`).join('')}`;
+  L.innerHTML=d+'</defs>'+g})();
+
+// progress petals
+document.getElementById('petals').innerHTML=Array.from({length:6},(_,k)=>`<svg width="12" height="16" viewBox="-6 -16 12 16"><path d="M0 0C-6 -5 -5 -12 0 -16C5 -12 6 -5 0 0Z" fill="${k<2?'#2A2148':k===2?'#E7739B':'rgba(42,33,72,.2)'}"/></svg>`).join('');
+</script>
+</body>
+</html>

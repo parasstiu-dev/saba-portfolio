@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>whoami: case-study boards</title>
+<!--
+  Case-study boards for whoami (yoga). Each <section class="bd"> is one image.
+  Render one board: file://…/boards.html#<id>  at window = board size, scale 2.
+  Phones come from out/<frame>.png (rendered from screens.html).
+-->
+<style>
+@font-face{font-family:"Gambarino";src:url("fonts/Gambarino-400.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Pally";src:url("fonts/Pally-700.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"General Sans";src:url("fonts/GeneralSans-Regular.otf");font-weight:400}
+@font-face{font-family:"General Sans";src:url("fonts/GeneralSans-Medium.otf");font-weight:500}
+@font-face{font-family:"General Sans";src:url("fonts/GeneralSans-Semibold.otf");font-weight:600}
+@font-face{font-family:"Ravagh";src:url("fonts/RavaghFaNum-Medium.ttf");font-weight:500}
+@font-face{font-family:"Ravagh";src:url("fonts/RavaghFaNum-Bold.ttf");font-weight:700}
+:root{--ink:#2A2148;--ink2:#463C66}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1d1838;display:flex;flex-direction:column;gap:40px;padding:40px;font-family:"General Sans",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.bd{position:relative;overflow:hidden;flex:none}
+.abs{position:absolute}
+.row{display:flex;align-items:flex-start;justify-content:center}
+.col{display:flex;flex-direction:column;align-items:center}
+/* pearl device edge, thin bezel */
+.dev{position:relative;padding:5px;background:linear-gradient(150deg,#FFFFFF 0%,#EEE8FF 55%,#E2D8FA 100%);
+  box-shadow:0 0 0 1px rgba(74,52,120,.12),0 2px 4px rgba(74,52,120,.10),0 32px 56px -28px rgba(42,33,72,.45)}
+.dev img{display:block}
+.abs.dev{position:absolute}
+.night .dev{box-shadow:0 0 0 1px rgba(255,255,255,.2),0 32px 56px -24px rgba(5,3,30,.7)}
+.kick{font:600 13px/16px "General Sans";letter-spacing:1.6px;text-transform:uppercase;color:var(--ink2)}
+.night .kick{color:#E6DEFF}
+.disp{font:400 56px/60px "Gambarino";letter-spacing:-.5px;color:var(--ink)}
+.night .disp{color:#fff}
+.lab{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:20px;text-align:center}
+.lab b{font:600 16px/24px "General Sans";color:var(--ink)}
+.lab span{font:400 14px/20px "General Sans";color:var(--ink2)}
+.night .lab b{color:#fff}.night .lab span{color:#E6DEFF}
+.tchip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:16px;background:rgba(255,255,255,.62);font:600 14px/20px "General Sans";color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.tchip i{width:10px;height:10px;border-radius:5px;display:block}
+.num{font:400 28px/32px "Gambarino";color:var(--ink)}
+.arrow{width:40px;height:40px;flex:none;align-self:center;color:var(--ink2);margin-top:-80px}
+.wm{position:relative;isolation:isolate;display:inline-flex;align-items:flex-end;font:700 40px/48px "Pally";letter-spacing:-.6px;padding-left:12px;color:var(--ink)}
+.wm .cl{position:absolute;left:-8px;top:6px;width:84px;height:40px;z-index:-1;filter:drop-shadow(0 2px 4px rgba(107,79,168,.18))}
+.wm .sp{position:absolute;left:50%;margin-left:-10px;top:-4px;width:20px;height:20px}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.10;mix-blend-mode:soft-light;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.tag{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:14px;font:600 12px/16px "General Sans";letter-spacing:1.2px;text-transform:uppercase}
+.sw{width:100%;height:120px;border-radius:20px;position:relative;box-shadow:inset 0 0 0 1px rgba(42,33,72,.06)}
+.sw b{position:absolute;left:16px;bottom:14px;font:400 28px/32px "Gambarino"}
+.sw em{position:absolute;right:16px;bottom:18px;font:500 12px/16px "General Sans";font-style:normal}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="gCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FBF6FF"/><stop offset="1" stop-color="#E4D9FB"/></linearGradient>
+  <linearGradient id="gCloudPeach" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FFF1F3"/><stop offset="1" stop-color="#F9CFDC"/></linearGradient>
+  <linearGradient id="gCloudNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3B6F5"/><stop offset="1" stop-color="#7E6CC8"/></linearGradient>
+  <radialGradient id="gSun" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#FFF6C9"/><stop offset=".55" stop-color="#FFD98A"/><stop offset="1" stop-color="#FFB877"/></radialGradient>
+  <radialGradient id="gMoon" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFBE6"/><stop offset="1" stop-color="#FFDF9E"/></radialGradient>
+  <symbol id="sparkle" viewBox="-1 -1 2 2"><path d="M0 -1C.1 -.22 .22 -.1 1 0C.22 .1 .1 .22 0 1C-.1 .22 -.22 .1 -1 0C-.22 -.1 -.1 -.22 0 -1Z"/></symbol>
+  <symbol id="cloud" viewBox="0 0 200 96"><path d="M28 92C12 92 4 80 8 68C12 56 24 50 36 52C36 34 52 22 70 26C78 10 100 4 118 12C132 2 158 8 164 28C182 28 196 44 192 62C196 76 188 92 170 92Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#6B4FA8" flood-opacity=".14"/></filter>
+</defs></svg>
+
+<!-- ============ COVER 1200×750 ============ -->
+<section class="bd night" id="cover" style="width:1200px;height:750px;background:linear-gradient(180deg,#2A2163 0%,#5B3F8E 34%,#A564A8 62%,#EE9DB5 84%,#FFC9BF 100%)">
+  <div id="st-cover"></div>
+  <svg class="abs" style="left:96px;top:96px;width:88px;height:88px" viewBox="-44 -44 88 88"><circle r="30" fill="url(#gMoon)"/><circle cx="16" cy="-12" r="27" fill="#3B2C74"/></svg>
+  <div class="abs" style="left:96px;top:224px;width:500px">
+    <div class="wm" style="color:#fff"><svg class="cl" style="opacity:.3"><use href="#cloud" fill="#fff"/></svg>whoam<span style="position:relative">ı<svg class="sp"><use href="#sparkle" fill="#FFD8C8"/></svg></span></div>
+    <div class="disp" style="margin-top:32px;font-size:60px;line-height:64px">a yoga studio<br>that wears the sky</div>
+    <div style="margin-top:24px;font:400 18px/28px 'General Sans';color:#F3EEFF;max-width:380px">Booking app for a small studio in Niavaran, Tehran. Every screen takes the colour of the class's real hour.</div>
+  </div>
+  <svg class="abs" style="left:-80px;top:600px;width:520px;height:250px;filter:url(#soft)"><use href="#cloud" fill="url(#gCloudPeach)"/></svg>
+  <div class="abs dev" style="left:584px;top:128px;border-radius:40px;transform:rotate(-4deg)"><img src="out/y-today.png" width="236" height="511" style="border-radius:35px"></div>
+  <div class="abs dev" style="left:776px;top:72px;border-radius:44px;z-index:3"><img src="out/y-detail.png" width="260" height="563" style="border-radius:39px"></div>
+  <div class="abs dev" style="left:932px;top:176px;border-radius:40px;transform:rotate(4deg);z-index:2"><img src="out/y-you.png" width="236" height="511" style="border-radius:35px"></div>
+  <svg class="abs" style="left:640px;top:640px;width:400px;height:192px;filter:url(#soft);z-index:4"><use href="#cloud" fill="url(#gCloud)"/></svg>
+  <svg class="abs" style="left:1000px;top:660px;width:340px;height:164px;filter:url(#soft);z-index:4"><use href="#cloud" fill="url(#gCloudPeach)"/></svg>
+  <div class="grain"></div>
+</section>
+
+<!-- ============ THUMB 800×600 ============ -->
+<section class="bd" id="thumb" style="width:800px;height:600px;background:linear-gradient(180deg,#B9A8F0 0%,#E2B6E2 45%,#FBC2CF 75%,#FFD5C9 100%)">
+  <svg class="abs" style="left:96px;top:96px;width:20px;height:20px"><use href="#sparkle" fill="#fff"/></svg><svg class="abs" style="left:700px;top:300px;width:12px;height:12px"><use href="#sparkle" fill="#fff" opacity=".8"/></svg>
+  <svg class="abs" style="left:640px;top:80px;width:16px;height:16px"><use href="#sparkle" fill="#fff"/></svg>
+  <svg class="abs" style="left:80px;top:420px;width:12px;height:12px"><use href="#sparkle" fill="#fff"/></svg>
+  <div class="abs dev" style="left:160px;top:88px;border-radius:40px;transform:rotate(-5deg)"><img src="out/y-detail.png" width="232" height="502" style="border-radius:35px"></div>
+  <div class="abs dev" style="left:408px;top:56px;border-radius:40px;transform:rotate(4deg)"><img src="out/y-booked.png" width="232" height="502" style="border-radius:35px"></div>
+  <svg class="abs" style="left:-60px;top:470px;width:420px;height:200px;filter:url(#soft)"><use href="#cloud" fill="url(#gCloudPeach)"/></svg>
+  <svg class="abs" style="left:420px;top:480px;width:440px;height:212px;filter:url(#soft)"><use href="#cloud" fill="url(#gCloud)"/></svg>
+  <div class="grain"></div>
+</section>
+
+<!-- ============ SKY RULE, full 1200×780 ============ -->
+<section class="bd" id="b-sky" style="width:1200px;height:780px;background:linear-gradient(90deg,#FFE3D6 0%,#DCEBFC 30%,#F9D3E0 58%,#DCC9F5 82%,#C2AEEC 100%)">
+  <div class="abs" style="left:56px;top:48px"><div class="kick">The sky rule</div><div class="disp" style="font-size:40px;line-height:48px;margin-top:8px">each screen wears the hour of its class</div></div>
+  <div class="abs row" style="left:0;right:0;top:176px;gap:28px" id="skyrow"></div>
+  <div class="grain"></div>
+</section>
+
+<!-- ============ BOOKING FLOW, full 1200×800 ============ -->
+<section class="bd" id="b-book" style="width:1200px;height:800px;background:linear-gradient(180deg,#F3D6EC 0%,#E1D2F7 100%)">
+  <div class="abs" style="left:56px;top:48px"><div class="kick">Booking a mat</div><div class="disp" style="font-size:40px;line-height:48px;margin-top:8px">four screens, one decision each</div></div>
+  <div class="abs row" style="left:0;right:0;top:176px;gap:16px" id="bookrow"></div>
+  <div class="grain"></div>
+</section>
+
+<!-- ============ YOUR PRACTICE, wide 1200×800 ============ -->
+<section class="bd night" id="b-you" style="width:1200px;height:800px;background:linear-gradient(180deg,#221C52 0%,#3A2F80 55%,#6A55B4 100%)">
+  <div id="st-you"></div>
+  <div class="abs" style="left:56px;top:48px"><div class="kick">Membership, progress, teachers</div><div class="disp" style="font-size:40px;line-height:48px;margin-top:8px">count classes, never streaks</div></div>
+  <div class="abs row" style="left:0;right:0;top:184px;gap:48px" id="yourow"></div>
+  <div class="grain"></div>
+</section>
+
+<!-- ============ STATES, full 1200×800 ============ -->
+<section class="bd" id="b-states" style="width:1200px;height:744px;background:linear-gradient(180deg,#E7DDFB 0%,#F6D6E4 100%)">
+  <div class="abs" style="left:56px;top:48px"><div class="kick">States and edges</div><div class="disp" style="font-size:40px;line-height:48px;margin-top:8px">plans change, the tone stays kind</div></div>
+  <div class="abs row" style="left:0;right:0;top:184px;gap:24px" id="strow"></div>
+  <div class="grain"></div>
+</section>
+
+<!-- ============ PERSIAN, wide 1200×860 ============ -->
+<section class="bd" id="b-fa" style="width:1200px;height:860px;background:linear-gradient(180deg,#EDE6FD 0%,#F8DCE6 100%)">
+  <div class="abs" style="left:56px;top:48px"><div class="kick">English and Persian</div><div class="disp" style="font-size:40px;line-height:48px;margin-top:8px">mirror the direction, not the sky</div></div>
+  <div class="abs row" style="left:0;right:0;top:176px;gap:24px" id="farow"></div>
+  <div class="abs" style="left:56px;right:56px;bottom:48px;display:flex;gap:16px">
+    <div style="flex:1;padding:20px 24px;border-radius:20px;background:rgba(255,255,255,.66)"><div class="kick" style="color:#6B4FA8">Mirrored</div><div style="font:500 16px/24px 'General Sans';margin-top:8px">Reading order, back arrow, list chevrons, tab order, text alignment</div></div>
+    <div style="flex:1;padding:20px 24px;border-radius:20px;background:rgba(255,255,255,.66)"><div class="kick" style="color:#B23A66">Kept as is</div><div style="font:500 16px/24px 'General Sans';margin-top:8px">Photos, clouds, hills, the sun's path, times and prices (digits run left to right)</div></div>
+  </div>
+  <div class="grain"></div>
+</section>
+
+<!-- ============ SYSTEM, wide 1200×760 ============ -->
+<section class="bd" id="b-system" style="width:1200px;height:680px;background:#F6F2FF">
+  <div class="abs" style="left:56px;top:48px"><div class="kick">The small system</div><div class="disp" style="font-size:40px;line-height:48px;margin-top:8px">four skies, one ink, four typefaces</div></div>
+  <div class="abs" style="left:56px;top:168px;width:1088px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px" id="sw"></div>
+  <div class="abs" style="left:56px;top:392px;width:1088px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+    <div style="padding:24px;border-radius:24px;background:#fff;height:224px">
+      <div class="kick">Display · Gambarino</div>
+      <div style="font:400 52px/56px Gambarino;margin-top:20px">slow flow</div>
+      <div style="font:400 14px/20px 'General Sans';color:var(--ink2);margin-top:20px">Lowercase, only for big lines: 57, 45, 36, 28, 24.</div>
+    </div>
+    <div style="padding:24px;border-radius:24px;background:#fff;height:224px">
+      <div class="kick">Titles · Pally</div>
+      <div style="font:700 28px/36px Pally;margin-top:28px">Choose a mat</div>
+      <div style="font:400 14px/20px 'General Sans';color:var(--ink2);margin-top:28px">Rounded, for titles and buttons: 22 and 16.</div>
+    </div>
+    <div style="padding:24px;border-radius:24px;background:#fff;height:224px">
+      <div class="kick">Text · General Sans</div>
+      <div style="font:500 16px/24px 'General Sans';margin-top:24px">Free to cancel until 12:30. After that the class still counts.</div>
+      <div style="font:400 14px/20px 'General Sans';color:var(--ink2);margin-top:16px">Sentence case for anything people act on: 16, 14, 12, 11.</div>
+    </div>
+    <div style="padding:24px;border-radius:24px;background:#fff;height:224px" dir="rtl">
+      <div class="kick" dir="ltr" style="text-align:right">Persian · Ravagh</div>
+      <div style="font:700 36px/48px Ravagh;margin-top:16px">اسلو فلو</div>
+      <div style="font:500 15px/24px Ravagh;color:var(--ink2);margin-top:4px">شنبه ۱۴ آذر · ۱۶:۳۰ · مت ۷</div>
+      <div style="font:400 14px/20px 'General Sans';color:var(--ink2);margin-top:12px" dir="ltr">Persian digits, Jalali dates, its own words.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 800×600 single-phone boards (compare, options) ============ -->
+<section class="bd" id="c-before-detail" style="width:800px;height:600px;background:#ECE6F8"><div class="abs" style="left:0;right:0;top:40px;display:flex;justify-content:center"><div class="dev" style="border-radius:36px"><img src="img/before/screen-3.jpg" width="238" height="515" style="border-radius:31px"></div></div></section>
+<section class="bd" id="c-after-detail" style="width:800px;height:600px;background:#F6E2EE"><div class="abs" style="left:0;right:0;top:40px;display:flex;justify-content:center"><div class="dev" style="border-radius:36px"><img src="out/y-detail.png" width="238" height="515" style="border-radius:31px"></div></div></section>
+<section class="bd" id="c-before-booked" style="width:800px;height:600px;background:#ECE6F8"><div class="abs" style="left:0;right:0;top:40px;display:flex;justify-content:center"><div class="dev" style="border-radius:36px"><img src="img/before/screen-4.jpg" width="238" height="515" style="border-radius:31px"></div></div></section>
+<section class="bd" id="c-after-booked" style="width:800px;height:600px;background:#F6E2EE"><div class="abs" style="left:0;right:0;top:40px;display:flex;justify-content:center"><div class="dev" style="border-radius:36px"><img src="out/y-booked.png" width="238" height="515" style="border-radius:31px"></div></div></section>
+<section class="bd" id="o-mono" style="width:800px;height:600px;background:#E4E1EC"><div class="abs" style="left:0;right:0;top:40px;display:flex;justify-content:center"><div class="dev" style="border-radius:36px;background:#2A2A2A"><img src="img/before/mono-direction.jpg" width="238" height="515" style="border-radius:31px"></div></div></section>
+<section class="bd" id="o-arc" style="width:800px;height:600px;background:#E2ECF8"><div class="abs" style="left:0;right:0;top:40px;display:flex;justify-content:center"><div class="dev" style="border-radius:36px"><img src="img/before/screen-2.jpg" width="238" height="515" style="border-radius:31px"></div></div></section>
+<section class="bd" id="o-final" style="width:800px;height:600px;background:#DCEBFC"><div class="abs" style="left:0;right:0;top:40px;display:flex;justify-content:center"><div class="dev" style="border-radius:36px"><img src="out/y-classes.png" width="238" height="515" style="border-radius:31px"></div></div></section>
+
+<script>
+const $=s=>document.querySelector(s);
+function ph(id,w,lab,sub,extra){const h=Math.round(w*844/390),r=Math.round(w*.12);
+  return `<div class="col">${extra||''}<div class="dev" style="border-radius:${r+5}px"><img src="out/${id}.png" width="${w}" height="${h}" style="border-radius:${r}px"></div>${lab?`<div class="lab"><b>${lab}</b>${sub?`<span>${sub}</span>`:''}</div>`:''}</div>`}
+const chip=(t,c)=>`<div class="tchip" style="margin-bottom:16px"><i style="background:${c}"></i>${t}</div>`;
+$('#skyrow').innerHTML=[
+  ['y-onb','Onboarding','Now, 06:58','Dawn','#FFB877'],
+  ['y-today','Today','Now, 07:12','Morning','#FFD98A'],
+  ['y-classes','Classes','Midday list','Noon','#9CCDF6'],
+  ['y-detail','Slow flow','Class at 16:30','Dusk','#E98BB0'],
+  ['y-you','Your practice','Now, 21:30','Night','#2F2770']
+].map(x=>ph(x[0],196,x[1],x[2],chip(x[3],x[4]))).join('');
+const step=(n,t)=>`<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px"><span class="num">${n}</span><span style="font:600 15px/20px 'General Sans'">${t}</span></div>`;
+const arr=`<svg class="arrow" style="margin-top:290px;width:32px;height:32px"><use href="#i-arrow"/></svg>`;
+$('#bookrow').innerHTML=[
+  ['y-detail','01','Read the class','Policy and credits before the button'],
+  ['y-mats','02','Choose a mat','Or skip: any free mat is fine'],
+  ['y-booked','03','Keep the postcard','QR, mat, cancel-by time'],
+  ['y-cal','04','Add to calendar','Reminder fits Tehran traffic']
+].map((x,k)=>(k?arr:'')+ph(x[0],212,x[2],x[3],step(x[1],''))).join('');
+$('#yourow').innerHTML=[
+  ['y-pack','Your pack','3 of 10 left, top up in one tap'],
+  ['y-you','Your practice','23 classes as stars, no streaks'],
+  ['y-teacher','A teacher','Follow Neda, get told about new classes']
+].map(x=>ph(x[0],236,x[1],x[2])).join('');
+$('#strow').innerHTML=[
+  ['y-cancel','Cancel','Says who gets the mat'],
+  ['y-wait','Waitlist','Your place in line, no charge'],
+  ['y-empty','Closed day','Fridays rest, with a way out'],
+  ['y-notif','Notifications','Short, with the next step'],
+  ['y-breathe','At home','3-minute breath, counted']
+].map(x=>ph(x[0],200,x[1],x[2])).join('');
+const pair=(a,b,t)=>`<div style="display:flex;flex-direction:column;align-items:center"><div style="display:flex;gap:16px">${ph(a,212,'English')}${ph(b,212,'فارسی')}</div></div>`;
+$('#farow').innerHTML=pair('y-today','y-fa-today')+'<div style="width:24px"></div>'+pair('y-detail','y-fa-detail');
+document.querySelectorAll('#farow .lab b').forEach(b=>{if(b.textContent==='فارسی')b.style.font="700 16px/24px Ravagh"});
+$('#sw').innerHTML=[
+  ['dawn','linear-gradient(160deg,#CFC5F6,#FBD0DA 60%,#FFD8C8)','06:50 sunrise'],
+  ['noon','linear-gradient(160deg,#9CCDF6,#D8E6FC 70%,#E3DCFA)','12:00 to 14:00'],
+  ['dusk','linear-gradient(160deg,#FBC2CF,#D3B3E9 70%,#C2AEEC)','16:55 sunset'],
+  ['night','linear-gradient(160deg,#1F1A4E,#463A92 80%,#5A4AA6)','after 17:30']
+].map((x,k)=>`<div><div class="sw" style="background:${x[1]};height:160px"><b style="color:${k===3?'#fff':'#2A2148'}">${x[0]}</b><em style="color:${k===3?'#F3EEFF':'#463C66'}">${x[2]}</em></div>
+  <div style="display:flex;gap:8px;margin-top:12px;align-items:center"><span style="width:20px;height:20px;border-radius:10px;background:${k===3?'#fff':'#2A2148'}"></span><span style="font:500 14px/20px 'General Sans';color:#463C66">${k===3?'White text, ink #F3EEFF for muted':'Ink #2A2148, muted #463C66'}</span></div></div>`).join('');
+function stars(id,w,h,n){const el=document.getElementById(id);if(!el)return;let r=7,s='';const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+  for(let k=0;k<n;k++){const x=rnd()*w,y=rnd()*h,z=rnd();s+=z>.9?`<svg class="abs" style="left:${x}px;top:${y}px;width:12px;height:12px"><use href="#sparkle" fill="#FFF4D6"/></svg>`:`<div class="abs" style="left:${x}px;top:${y}px;width:${z>.5?3:2}px;height:${z>.5?3:2}px;border-radius:50%;background:#fff;opacity:${.3+z*.5}"></div>`}
+  el.innerHTML=s}
+stars('st-cover',1200,420,70);stars('st-you',1200,800,60);
+</script>
+<script>if(location.hash){document.body.style.cssText='padding:0;gap:0;background:none';document.querySelectorAll('.bd').forEach(e=>{if('#'+e.id!==location.hash)e.remove()})}</script>
+</body>
+</html>

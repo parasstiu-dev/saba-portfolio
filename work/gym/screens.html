@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ZOOR: functional and strength gym app, Tehran. Screens v2</title>
+<!--
+  ZOOR v2 · Saba Looalian · self-initiated concept
+  Render one frame: screens.html#<id>  (390×844 @2x)
+  One dot language: every number is drawn on a 5×7 grid of ROUND dots by dm() below (Latin and Persian digits),
+  the wordmark uses Doto with its roundness axis at 100 so both match. Unlit dots show on timers, like a real LED panel.
+  Grid 8dp · M3 type scale · 48dp targets · text ≥ 4.5:1 (grey #5E5E5E on white, #A3A3A3 on black)
+-->
+<link href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,100..900&display=block" rel="stylesheet">
+<style>
+@font-face{font-family:'General Sans';src:url('fonts/GeneralSans-Regular.otf');font-weight:400}
+@font-face{font-family:'General Sans';src:url('fonts/GeneralSans-Medium.otf');font-weight:500}
+@font-face{font-family:'General Sans';src:url('fonts/GeneralSans-Semibold.otf');font-weight:600}
+@font-face{font-family:'Geist Mono';src:url('fonts/GeistMono-Regular.ttf');font-weight:400}
+@font-face{font-family:'Ekraan';src:url('fonts/Ekraan-Bold.otf');font-weight:700}
+@font-face{font-family:'Yekan';src:url('fonts/YekanBakhFaNum-Regular.ttf');font-weight:400}
+@font-face{font-family:'Yekan';src:url('fonts/YekanBakhFaNum-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'Yekan';src:url('fonts/YekanBakhFaNum-Bold.ttf');font-weight:700}
+:root{--k:#000;--w:#fff;--g1:#111;--g2:#1A1A1A;--g3:#2E2E2E;--s-dk:#A3A3A3;--s-lt:#5E5E5E;--l1:#F2F2F2;--l2:#E4E4E4;--lime:#C8FF2E;
+  --sans:'General Sans',sans-serif;--mono:'Geist Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.scr{width:390px;height:844px;position:relative;overflow:hidden;flex:none}
+.dk{background:var(--k);color:var(--w)} .lt{background:var(--w);color:var(--k)}
+.abs{position:absolute}
+/* type: M3 scale */
+.hl{font:600 32px/40px var(--sans);letter-spacing:-.6px}
+.hm{font:600 28px/36px var(--sans);letter-spacing:-.4px}
+.hs{font:600 24px/32px var(--sans);letter-spacing:-.3px}
+.tl{font:600 22px/28px var(--sans);letter-spacing:-.2px}
+.tm{font:600 16px/24px var(--sans)}
+.bl{font:500 16px/24px var(--sans)}
+.bm{font:500 14px/20px var(--sans)}
+.lab{display:block;font:400 12px/16px var(--mono);letter-spacing:.8px;text-transform:uppercase}
+.dk .mut,.dk .lab{color:var(--s-dk)} .lt .mut,.lt .lab{color:var(--s-lt)}
+.dk .lab.on{color:var(--lime)} .lt .lab.on{color:#000}
+.c{text-align:center}
+.wm{display:inline-flex;align-items:flex-start;gap:6px}
+.wm:after{content:"";width:8px;height:8px;border-radius:4px;background:var(--lime);margin-top:-2px}
+.lt .wm:after{background:#000}
+.fa .sb>span:first-child{position:relative;top:3px;font-size:17px}
+.sb{position:absolute;top:0;left:0;right:0;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 24px 0 32px;font:600 15px/20px var(--sans);z-index:20}
+.sb .r{display:flex;gap:6px;align-items:center}
+.hi{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:136px;height:5px;border-radius:3px;z-index:50}
+.dk .hi{background:var(--w)} .lt .hi{background:var(--k)}
+.appbar{position:absolute;top:48px;left:16px;right:16px;height:64px;display:flex;align-items:center;justify-content:space-between;z-index:10}
+.icn{width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;flex:none}
+.dk .icn{border:1px solid var(--g3)} .lt .icn{border:1px solid var(--l2)}
+.icn.solid{background:#fff;color:#000;border:none}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.btn{position:absolute;left:24px;right:24px;height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 14px/20px var(--sans);letter-spacing:1px;text-transform:uppercase;white-space:nowrap;z-index:10}
+.btn.lime{background:var(--lime);color:#000}
+.btn.blk{background:#000;color:#fff}
+.btn.wht{background:#fff;color:#000}
+.btn.out{border:1.5px solid currentColor}
+.btn.big{height:64px;border-radius:32px;font-size:16px}
+.pho{filter:grayscale(1) contrast(1.15)}
+.card{border-radius:20px}
+.dk .card{background:var(--g1);border:1px solid #232323}
+.lt .card{background:var(--l1)}
+.row{display:flex;align-items:center;gap:16px}
+.hr{height:1px}
+.dk .hr{background:#262626} .lt .hr{background:var(--l2)}
+.chip{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:16px;font:600 12px/16px var(--sans);white-space:nowrap}
+.lt .chip{background:var(--l1)} .dk .chip{background:var(--g2)}
+.chip.on{background:#000;color:#fff} .dk .chip.on{background:var(--lime);color:#000}
+/* nav, every tab labelled */
+.nav{position:absolute;left:0;right:0;bottom:0;height:96px;display:flex;justify-content:space-around;padding:8px 16px 0;z-index:15}
+.dk .nav{background:linear-gradient(180deg,rgba(0,0,0,0),#000 24%)} .lt .nav{background:#fff;border-top:1px solid var(--l2)}
+.nav div{width:72px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 12px/16px var(--sans)}
+.dk .nav div{color:#9A9A9A} .lt .nav div{color:#6A6A6A}
+.dk .nav div.on{color:#fff} .lt .nav div.on{color:#000}
+.nav div.on b{position:absolute;margin-top:-52px;width:4px;height:4px;border-radius:2px;background:var(--lime)}
+.lt .nav div.on b{background:#000}
+.dm{display:inline-block;vertical-align:bottom}
+.fa{font-family:'Yekan';direction:rtl}
+.fa .lab,.fa.lab{font:600 13px/20px 'Yekan';letter-spacing:0;text-transform:none}
+.step{width:64px;height:64px;border-radius:32px;display:grid;place-items:center;flex:none}
+.dk .step{background:var(--g2);color:#fff}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="bat" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".5"/></symbol>
+<symbol id="sig" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></symbol>
+<symbol id="wifi" viewBox="0 0 16 12"><path d="M8 11.5l2.3-2.6a3.3 3.3 0 00-4.6 0zM3.6 6.8a6.3 6.3 0 018.8 0l1.6-1.8a8.7 8.7 0 00-12 0zM.2 3.4a11.2 11.2 0 0115.6 0L14.2 1.6A13.6 13.6 0 001.8 1.6z" fill="currentColor"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-plan" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h8M8 17h5"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+<symbol id="i-pr" viewBox="0 0 24 24"><path d="M2.5 12h19M5.5 8.5v7M8 7v10M16 7v10M18.5 8.5v7"/></symbol>
+<symbol id="i-me" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.3-3.6 4.2-5.5 7.5-5.5s6.2 1.9 7.5 5.5"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+<symbol id="i-skip" viewBox="0 0 24 24"><path d="M6 6l8 6-8 6zM18 6v12"/></symbol>
+<symbol id="i-restart" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5"/><path d="M5 4v4h4"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5.5" width="3.4" height="13" rx="1.3" fill="currentColor" stroke="none"/><rect x="13.6" y="5.5" width="3.4" height="13" rx="1.3" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11"/><circle cx="4.5" cy="7" r=".8" fill="currentColor"/><circle cx="4.5" cy="12" r=".8" fill="currentColor"/><circle cx="4.5" cy="17" r=".8" fill="currentColor"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><path d="M14 14h2v2M20 14v6h-6M17 17v3"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19 8a7.5 7.5 0 0 0-13.4 1M5 16a7.5 7.5 0 0 0 13.4-1"/><path d="M19 4v4h-4M5 20v-4h4"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M9 21l3-6 3 2v4M7 11l4-3 4 1 2 3M12 15l-1-7"/></symbol>
+</defs></svg>
+
+<!-- 01 ONBOARDING · GOAL -->
+<div class="scr dk" id="g-onb">
+  <div class="sb" data-t="08:02"></div>
+  <div class="appbar"><div class="icn" data-ic="back"></div><div style="display:flex;gap:6px"><i style="width:24px;height:6px;border-radius:3px;background:var(--lime)"></i><i style="width:6px;height:6px;border-radius:3px;background:#3A3A3A"></i><i style="width:6px;height:6px;border-radius:3px;background:#3A3A3A"></i></div><div class="tm" style="height:48px;display:flex;align-items:center;padding:0 8px">Skip</div></div>
+  <div class="abs" style="top:128px;left:24px;right:24px">
+    <span class="lab">Step 1 of 3</span>
+    <div class="hm" style="margin-top:8px">What are you<br>training for?</div>
+    <div class="bm mut" style="margin-top:8px">Pick the main one. Your plan is built around it.</div>
+  </div>
+  <div class="abs" style="top:304px;left:16px;right:16px;display:flex;flex-direction:column;gap:8px" id="goals"></div>
+  <div class="abs" style="top:620px;left:24px;right:24px">
+    <div class="row" style="justify-content:space-between"><span class="tm">Days a week</span><span class="bm mut">You can change this weekly</span></div>
+    <div style="display:flex;justify-content:space-between;margin-top:12px" id="days"></div>
+  </div>
+  <div class="btn lime" style="bottom:40px">Build my plan</div>
+  <div class="hi"></div>
+</div>
+
+<!-- 02 TODAY -->
+<div class="scr dk" id="g-today">
+  <div class="abs pho" style="top:0;left:0;right:0;height:440px;background:url(photos/pullup.jpg) center 22%/cover"></div>
+  <div class="abs" style="top:0;left:0;right:0;height:440px;background:linear-gradient(180deg,rgba(0,0,0,.6) 0,rgba(0,0,0,0) 26%,rgba(0,0,0,.15) 55%,#000 100%)"></div>
+  <div class="sb" data-t="07:40"></div>
+  <div class="appbar" style="left:24px"><span class="wm">ZOOR</span><div class="icn" style="border-color:rgba(255,255,255,.35)" data-ic="me"></div></div>
+  <div class="abs" style="top:268px;left:24px;right:24px">
+    <span class="lab on" style="display:flex;gap:8px;align-items:center"><i style="width:8px;height:8px;border-radius:4px;background:var(--lime)"></i>Week 3 · Day 2 of 3</span>
+    <div class="hl" style="margin-top:8px">Lower body</div>
+    <div class="bm" style="margin-top:4px;color:#CFCFCF">Back squat, Romanian deadlift, split squat and 2 more · about 55 min</div>
+  </div>
+  <div class="btn lime" style="top:400px"><svg class="i" style="width:20px;height:20px"><use href="#i-play"/></svg>Start workout</div>
+  <span class="abs lab" style="top:488px;left:24px">Booked tonight</span>
+  <div class="abs card row" style="top:512px;left:16px;right:16px;height:88px;padding:0 8px 0 16px">
+    <span class="hs" style="width:76px;font-variant-numeric:tabular-nums">18:00</span>
+    <div style="flex:1"><div class="tm">Functional</div><div class="bm mut">Coach Babak · Rack 07</div></div>
+    <div class="icn" style="border:none" data-ic="chev"></div>
+  </div>
+  <div class="abs card row" style="top:608px;left:16px;right:16px;height:72px;padding:0 8px 0 16px">
+    <span class="hs" style="width:76px;color:var(--lime)">12</span>
+    <div style="flex:1"><div class="tm">Sessions left</div><div class="bm mut">On your pass, until 30 Dey</div></div>
+    <div class="icn" style="border:none" data-ic="qr"></div>
+  </div>
+  <div class="nav" data-nav="0"></div>
+  <div class="hi"></div>
+</div>
+
+<!-- 03 PROGRAMME -->
+<div class="scr lt" id="g-prog">
+  <div class="sb" data-t="07:42"></div>
+  <div class="abs" style="top:64px;left:24px;right:24px">
+    <span class="lab">Your programme</span>
+    <div class="hm" style="margin-top:4px">Strength base</div>
+    <div class="bm mut" style="margin-top:4px">8 weeks · 3 days a week · started 1 Aban</div>
+  </div>
+  <div class="abs" style="top:184px;left:16px;right:16px;height:152px" id="weeks"></div>
+  <span class="abs lab" style="top:360px;left:24px">This week</span>
+  <div class="abs" style="top:384px;left:16px;right:16px" id="thisweek"></div>
+  <div class="abs card row" style="top:640px;left:16px;right:16px;padding:16px;gap:12px;align-items:flex-start">
+    <span style="width:8px;height:8px;border-radius:4px;background:#000;margin-top:8px;flex:none"></span>
+    <div class="bm">Week 4 is lighter on purpose. Your body gets stronger during the easy week, not only the hard ones.</div>
+  </div>
+  <div class="nav" data-nav="1"></div>
+  <div class="hi"></div>
+</div>
+
+<!-- 04 EXERCISE DETAIL -->
+<div class="scr lt" id="g-ex">
+  <div class="abs pho" style="top:0;left:0;right:0;height:300px;background:url(photos/racks.jpg) center 60%/cover"></div>
+  <div class="abs" style="top:0;left:0;right:0;height:300px;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 35%)"></div>
+  <div class="sb" data-t="18:06" style="color:#fff"></div>
+  <div class="appbar"><div class="icn solid" data-ic="back"></div></div>
+  <div class="abs row" style="top:208px;left:16px;height:48px;padding:0 16px 0 12px;border-radius:24px;background:rgba(0,0,0,.6);color:#fff;gap:8px;backdrop-filter:blur(8px)"><svg class="i" style="width:20px;height:20px"><use href="#i-play"/></svg><span class="tm">Watch demo · 0:30</span></div>
+  <div class="abs" style="top:276px;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:24px 24px 0">
+    <span class="lab">Exercise 1 of 5</span>
+    <div class="hm" style="margin-top:4px">Back squat</div>
+    <div class="row" style="margin-top:20px;gap:0;align-items:flex-end">
+      <div style="flex:1"><span class="lab">Sets × reps</span><div style="margin-top:8px"><span class="dm" data-dm="5×5" data-p="6" data-c="#000"></span></div></div>
+      <div style="flex:1"><span class="lab">Weight</span><div class="row" style="margin-top:8px;gap:6px;align-items:flex-end"><span class="dm" data-dm="100" data-p="6" data-c="#000"></span><span class="lab" style="color:#000">kg</span></div></div>
+    </div>
+    <div class="bm mut" style="margin-top:12px">Last time: 5 × 5 at 97.5 kg, Monday 9 Azar</div>
+    <span class="lab" style="margin-top:24px">Form cues</span>
+    <div id="cues" style="margin-top:8px"></div>
+  </div>
+  <div class="btn blk" style="bottom:40px">Start squats</div>
+  <div class="hi"></div>
+</div>
+
+<!-- 05 LOG A SET -->
+<div class="scr dk" id="g-log">
+  <div class="sb" data-t="18:14"></div>
+  <div class="appbar"><div class="icn" data-ic="close"></div><div class="c"><div class="tm">Back squat</div><span class="lab">Set 3 of 5</span></div><div class="icn" data-ic="list"></div></div>
+  <div class="abs" style="top:128px;left:24px;right:24px" id="sets"></div>
+  <div class="abs card" style="top:344px;left:16px;right:16px;height:352px;border-radius:28px;padding:24px 16px">
+    <span class="lab c">Weight · kg</span>
+    <div style="display:grid;grid-template-columns:64px 1fr 64px;align-items:center;justify-items:center;margin-top:12px">
+      <div class="step" data-ic="minus"></div>
+      <span class="dm" data-dm="100" data-p="10" data-c="#fff"></span>
+      <div class="step" data-ic="plus"></div>
+    </div>
+    <div class="lab c" style="margin-top:8px">Steps of 2.5 kg</div>
+    <div class="hr" style="margin:20px 0"></div>
+    <span class="lab c">Reps</span>
+    <div style="display:grid;grid-template-columns:64px 1fr 64px;align-items:center;justify-items:center;margin-top:12px">
+      <div class="step" data-ic="minus"></div>
+      <span class="dm" data-dm="5" data-p="10" data-c="#fff"></span>
+      <div class="step" data-ic="plus"></div>
+    </div>
+  </div>
+  <div class="btn lime big" style="bottom:48px"><svg class="i" style="width:22px;height:22px;stroke-width:2.2"><use href="#i-check"/></svg>Log set 3</div>
+  <div class="hi"></div>
+</div>
+
+<!-- 06 REST TIMER -->
+<div class="scr dk" id="g-rest">
+  <div class="sb" data-t="18:15"></div>
+  <div class="appbar"><div class="icn" data-ic="close"></div><div class="c"><div class="tm">Back squat</div><span class="lab">Set 3 done</span></div><div class="icn" data-ic="sound"></div></div>
+  <div class="abs" style="top:128px;left:24px;width:342px;height:342px">
+    <svg viewBox="0 0 340 340" width="342" height="342" data-ring="120,36,#fff"></svg>
+    <div class="abs c" style="inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+      <span class="lab on">Rest</span>
+      <span class="dm" style="margin-top:12px" data-dm="01:24" data-p="7" data-c="#fff" data-off=".09"></span>
+      <span class="lab" style="margin-top:16px">of 02:00</span>
+    </div>
+  </div>
+  <div class="abs c" style="top:496px;left:24px;right:24px">
+    <span class="lab">Next · set 4 of 5</span>
+    <div class="tl" style="margin-top:4px">100 kg × 5</div>
+  </div>
+  <div class="abs" style="top:584px;left:24px;right:24px;display:flex;gap:12px">
+    <div class="btn out" style="position:static;flex:1;height:56px;color:#fff;border-color:#3A3A3A;text-transform:none;font-size:16px;letter-spacing:0">−15 sec</div>
+    <div class="btn out" style="position:static;flex:1;height:56px;color:#fff;border-color:#3A3A3A;text-transform:none;font-size:16px;letter-spacing:0">+15 sec</div>
+  </div>
+  <div class="abs bm mut c" style="top:664px;left:24px;right:24px">Your phone buzzes 10 seconds before the end.</div>
+  <div class="btn lime" style="bottom:40px">I'm ready</div>
+  <div class="hi"></div>
+</div>
+
+<!-- 07 CLASS TIMER (EMOM) -->
+<div class="scr dk" id="g-emom">
+  <div class="sb" data-t="18:31"></div>
+  <div class="appbar"><div class="icn" data-ic="close"></div><div class="c"><div class="tm">Functional</div><span class="lab">EMOM · 12 min</span></div><div class="icn" data-ic="sound"></div></div>
+  <div class="abs" style="top:128px;left:24px;width:342px;height:342px">
+    <svg viewBox="0 0 340 340" width="342" height="342" data-ring="60,18,#fff"></svg>
+    <div class="abs c" style="inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+      <span class="dm" data-dm="00:42" data-p="7" data-c="#fff" data-off=".09"></span>
+      <span class="lab on" style="margin-top:16px">Round 6 of 12</span>
+    </div>
+  </div>
+  <div class="abs c" style="top:496px;left:24px;right:24px">
+    <div class="hm">10 thrusters</div>
+    <div class="bm mut" style="margin-top:4px">40 kg bar · rest with what's left of the minute</div>
+  </div>
+  <div class="abs card row" style="top:592px;left:16px;right:16px;height:56px;padding:0 16px;gap:12px"><span class="lab">Next</span><span class="tm" style="flex:1">12 burpees</span><span class="lab">Round 7</span></div>
+  <div class="abs" style="bottom:32px;left:0;right:0;display:flex;justify-content:center;align-items:flex-start;gap:32px">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="height:80px;display:grid;place-items:center"><div class="step" style="width:56px;height:56px;border:1px solid var(--g3);background:none" data-ic="restart"></div></div><span class="lab">Restart</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div class="step" style="width:80px;height:80px;border-radius:40px;background:var(--lime);color:#000" data-ic="pause"></div><span class="lab">Pause</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="height:80px;display:grid;place-items:center"><div class="step" style="width:56px;height:56px;border:1px solid var(--g3);background:none" data-ic="skip"></div></div><span class="lab">Skip</span></div>
+  </div>
+  <div class="hi"></div>
+</div>
+
+<!-- 08 PROGRESS · PR -->
+<div class="scr lt" id="g-pr">
+  <div class="sb" data-t="18:52"></div>
+  <div class="abs" style="top:64px;left:24px;right:24px">
+    <span class="lab">Back squat · new best</span>
+    <div class="row" style="margin-top:16px;gap:8px;align-items:flex-end"><span class="dm" data-dm="120" data-p="12" data-c="#000"></span><span class="tl" style="padding-bottom:2px">kg</span></div>
+    <div class="row" style="margin-top:12px;gap:8px"><span class="chip" style="background:var(--lime)">+5 kg since Aban</span><span class="bm mut">Last Wednesday, 3 × 3</span></div>
+  </div>
+  <div class="abs" style="top:264px;left:24px;right:24px;height:176px" id="chart"></div>
+  <span class="abs lab" style="top:464px;left:24px">Your bests</span>
+  <div class="abs" style="top:488px;left:16px;right:16px" id="bests"></div>
+  <div class="nav" data-nav="3"></div>
+  <div class="hi"></div>
+</div>
+
+<!-- 09 CLASSES -->
+<div class="scr lt" id="g-classes">
+  <div class="sb" data-t="07:44"></div>
+  <div class="abs row" style="top:64px;left:24px;right:24px;justify-content:space-between;align-items:flex-end">
+    <span class="dm" data-dm="16" data-p="10" data-c="#000"></span>
+    <div style="text-align:right"><span class="lab">Azar 1405 · 7 Dec</span><div class="tl" style="margin-top:2px">Monday</div></div>
+  </div>
+  <div class="abs" style="top:152px;left:16px;right:16px;display:flex;justify-content:space-between" id="gweek"></div>
+  <div class="abs" style="top:232px;left:24px;right:0;display:flex;gap:8px;overflow:hidden"><span class="chip on">All</span><span class="chip">Strength</span><span class="chip">Functional</span><span class="chip">HIIT</span><span class="chip">Olympic</span></div>
+  <div class="abs" style="top:280px;left:16px;right:16px" id="gclasses"></div>
+  <div class="nav" data-nav="2"></div>
+  <div class="hi"></div>
+</div>
+
+<!-- 10 RACK PICKER -->
+<div class="scr lt" id="g-rack">
+  <div class="abs pho" style="top:0;left:0;right:0;height:280px;background:url(photos/racks.jpg) center 55%/cover"></div>
+  <div class="abs" style="top:0;left:0;right:0;height:280px;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 35%)"></div>
+  <div class="sb" data-t="07:45" style="color:#fff"></div>
+  <div class="appbar"><div class="icn solid" data-ic="back"></div></div>
+  <div class="abs" style="top:248px;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:24px 24px 0">
+    <span class="lab">Mon 16 Azar · 18:00 · 60 min</span>
+    <div class="hm" style="margin-top:4px">Pick your rack</div>
+    <div class="bm mut" style="margin-top:2px">Functional with Coach Babak</div>
+    <div style="margin-top:16px;height:40px;border-radius:12px;border:1.5px dashed #9A9A9A;display:flex;align-items:center;justify-content:center" class="lab">Lifting platform · front</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px" id="racks"></div>
+    <div class="row" style="margin-top:16px;gap:20px" id="rlegend"></div>
+  </div>
+  <div class="abs" style="left:24px;right:24px;bottom:112px"><div class="tm">Rack 07</div><div class="bm mut">Second row, middle · uses 1 of your 12 sessions</div></div>
+  <div class="btn blk" style="bottom:40px">Book rack 07</div>
+  <div class="hi"></div>
+</div>
+
+<!-- 11 COACH -->
+<div class="scr dk" id="g-coach">
+  <div class="abs pho" style="top:0;left:0;right:0;height:380px;background:url(photos/pullup.jpg) center 18%/cover"></div>
+  <div class="abs" style="top:0;left:0;right:0;height:380px;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 30%,#000 100%)"></div>
+  <div class="sb" data-t="07:50"></div>
+  <div class="appbar"><div class="icn solid" data-ic="back"></div></div>
+  <div class="abs" style="top:232px;left:24px;width:56px;height:56px;border-radius:28px;background:var(--lime);color:#000;display:grid;place-items:center;font:600 20px/24px var(--sans);box-shadow:0 0 0 4px #000">BA</div>
+  <div class="abs" style="top:304px;left:24px;right:24px">
+    <span class="lab on">Head coach</span>
+    <div class="hm" style="margin-top:4px">Babak Ahmadi</div>
+    <div class="bm mut" style="margin-top:2px">Strength, Olympic lifting, mobility</div>
+  </div>
+  <div class="abs" style="top:424px;left:16px;right:16px;display:flex;gap:8px">
+    <div class="card" style="flex:1;padding:16px"><div class="hs">6 classes</div><div class="bm mut" style="margin-top:4px">This week</div></div>
+    <div class="card" style="flex:1;padding:16px"><div class="hs">Since 1396</div><div class="bm mut" style="margin-top:4px">Coaching at ZOOR</div></div>
+  </div>
+  <div class="abs bl" style="top:544px;left:24px;right:24px">“Good form first, then weight. I'll tell you when you're ready to add more.”</div>
+  <div class="abs card row" style="top:632px;left:16px;right:16px;height:64px;padding:0 8px 0 16px"><span class="tm" style="width:52px">18:00</span><div style="flex:1"><div class="tm">Functional · today</div></div><span class="lab on" style="padding-right:8px">Booked</span></div>
+  <div class="btn lime" style="bottom:40px">Book a 1:1 · 650,000 toman</div>
+  <div class="hi"></div>
+</div>
+
+<!-- 12 MEMBERSHIP -->
+<div class="scr dk" id="g-pass">
+  <div class="sb" data-t="17:52"></div>
+  <div class="appbar"><div class="icn" data-ic="back"></div><div class="tm">Membership</div><div style="width:48px"></div></div>
+  <div class="abs" style="top:128px;left:16px;right:16px;height:216px;border-radius:28px;background:var(--lime);color:#000;padding:24px;overflow:hidden">
+    <svg class="abs" style="right:-24px;bottom:-24px;width:200px;height:200px" viewBox="0 0 200 200" id="mx"></svg>
+    <div class="row" style="justify-content:space-between"><span class="wm" data-p="4.4">ZOOR</span><span class="lab" style="color:#000">Until 30 Dey</span></div>
+    <div style="position:absolute;left:24px;bottom:24px"><span class="dm" data-dm="12" data-p="12" data-c="#000"></span><span class="lab" style="color:#000;margin-top:8px">Sessions left of 20</span></div>
+  </div>
+  <div class="abs" style="top:368px;left:99px;width:192px;height:192px;background:#fff;border-radius:24px;padding:16px"><svg id="qr" viewBox="0 0 21 21" width="160" height="160" shape-rendering="crispEdges"></svg></div>
+  <span class="abs lab c" style="top:576px;left:0;right:0">Scan at the door · brightness turns up</span>
+  <div class="abs" style="top:624px;left:16px;right:16px">
+    <div class="card row" style="height:64px;padding:0 8px 0 16px;border-radius:20px 20px 4px 4px"><svg class="i"><use href="#i-snow"/></svg><div style="flex:1"><div class="tm">Freeze for travel</div><div class="bm mut">Up to 14 days, once per pass</div></div><div class="icn" style="border:none" data-ic="chev"></div></div>
+    <div class="card row" style="height:64px;padding:0 8px 0 16px;margin-top:2px;border-radius:4px 4px 20px 20px"><svg class="i"><use href="#i-refresh"/></svg><div style="flex:1"><div class="tm">Renew</div><div class="bm mut">20 sessions · 2,800,000 toman</div></div><div class="icn" style="border:none" data-ic="chev"></div></div>
+  </div>
+  <div class="hi"></div>
+</div>
+
+<!-- 13 MISSED DAY -->
+<div class="scr lt" id="g-missed">
+  <div class="sb" data-t="07:38"></div>
+  <div class="appbar"><div class="icn" data-ic="close"></div></div>
+  <div class="abs" style="top:128px;left:24px;right:24px;display:flex;justify-content:space-between" id="mweek"></div>
+  <div class="abs" style="top:232px;left:24px;right:24px">
+    <div class="hm">Monday slipped away</div>
+    <div class="bl mut" style="margin-top:8px">That's fine. Pick what happens to Day 2, and we'll move the rest of the week for you.</div>
+  </div>
+  <div class="abs" style="top:384px;left:16px;right:16px;display:flex;flex-direction:column;gap:8px">
+    <div class="card row" style="height:88px;padding:0 16px;background:#fff;box-shadow:inset 0 0 0 2px #000"><span style="width:24px;height:24px;border-radius:12px;box-shadow:inset 0 0 0 7px #000;flex:none"></span><div style="flex:1"><div class="tm">Do Day 2 today</div><div class="bm mut">Lower body · Day 3 moves to Thursday</div></div></div>
+    <div class="card row" style="height:88px;padding:0 16px"><span style="width:24px;height:24px;border-radius:12px;box-shadow:inset 0 0 0 2px #5E5E5E;flex:none"></span><div style="flex:1"><div class="tm">Skip it, keep the week</div><div class="bm mut">Day 3 stays on Wednesday</div></div></div>
+  </div>
+  <div class="abs bm mut" style="top:592px;left:24px;right:24px">One missed day doesn't undo a block. Two in a row, and we'll suggest repeating the week.</div>
+  <div class="btn blk" style="bottom:104px">Move my week</div>
+  <div class="abs tm c" style="bottom:40px;left:24px;right:24px;height:48px;display:flex;align-items:center;justify-content:center">Decide later</div>
+  <div class="hi"></div>
+</div>
+
+<!-- 14 REST DAY / EMPTY -->
+<div class="scr lt" id="g-empty">
+  <div class="sb" data-t="09:15"></div>
+  <div class="appbar" style="left:24px"><span class="wm">ZOOR</span><div class="icn" data-ic="me"></div></div>
+  <div class="abs" style="top:136px;left:24px;right:24px">
+    <span class="lab">Friday 13 Azar</span>
+    <div style="margin-top:20px"><span class="dm" data-dm="REST" data-p="13" data-c="#000"></span></div>
+    <div class="tl" style="margin-top:20px">Nothing planned today</div>
+    <div class="bl mut" style="margin-top:4px">The gym is closed on Fridays. Rest is part of the plan, not a break from it.</div>
+  </div>
+  <div class="abs card row" style="top:468px;left:16px;right:16px;height:88px;padding:0 8px 0 16px"><div class="step" style="width:48px;height:48px;background:#000;color:var(--lime)"><svg class="i"><use href="#i-move"/></svg></div><div style="flex:1"><div class="tm">10-minute mobility</div><div class="bm mut">Hips and upper back, at home</div></div><div class="icn" style="border:none" data-ic="chev"></div></div>
+  <span class="abs lab" style="top:584px;left:24px">Next</span>
+  <div class="abs card row" style="top:608px;left:16px;right:16px;height:88px;padding:0 8px 0 16px;background:#fff;box-shadow:inset 0 0 0 1px var(--l2)"><span class="hs" style="width:76px">07:00</span><div style="flex:1"><div class="tm">Upper body</div><div class="bm mut">Saturday · Week 3, Day 1</div></div><div class="icn" style="border:none" data-ic="chev"></div></div>
+  <div class="nav" data-nav="0"></div>
+  <div class="hi"></div>
+</div>
+
+<!-- 15 LOG A SET · Persian (RTL) -->
+<div class="scr dk fa" id="g-fa-log" dir="rtl">
+  <div class="sb" data-t="۱۸:۱۴" dir="ltr" style="font:700 16px/20px Yekan"></div>
+  <div class="appbar"><div class="icn" data-ic="close"></div><div class="c"><div style="font:700 17px/26px Yekan">اسکات</div><span class="lab">ست ۳ از ۵</span></div><div class="icn" data-ic="list"></div></div>
+  <div class="abs" style="top:128px;left:24px;right:24px" id="setsFa"></div>
+  <div class="abs card" style="top:344px;left:16px;right:16px;height:352px;border-radius:28px;padding:24px 16px">
+    <span class="lab c">وزنه · کیلو</span>
+    <div style="display:grid;grid-template-columns:64px 1fr 64px;align-items:center;justify-items:center;margin-top:12px">
+      <div class="step" data-ic="plus"></div>
+      <span class="dm" data-dm="۱۰۰" data-p="10" data-c="#fff"></span>
+      <div class="step" data-ic="minus"></div>
+    </div>
+    <div class="lab c" style="margin-top:8px">هر بار ۲٫۵ کیلو</div>
+    <div class="hr" style="margin:20px 0"></div>
+    <span class="lab c">تکرار</span>
+    <div style="display:grid;grid-template-columns:64px 1fr 64px;align-items:center;justify-items:center;margin-top:12px">
+      <div class="step" data-ic="plus"></div>
+      <span class="dm" data-dm="۵" data-p="10" data-c="#fff"></span>
+      <div class="step" data-ic="minus"></div>
+    </div>
+  </div>
+  <div class="btn lime big" style="bottom:48px;font:700 18px/24px Yekan;letter-spacing:0"><svg class="i" style="width:22px;height:22px;stroke-width:2.2"><use href="#i-check"/></svg>ثبت ست ۳</div>
+  <div class="hi"></div>
+</div>
+
+<!-- 16 TODAY · Persian (RTL) -->
+<div class="scr dk fa" id="g-fa-today" dir="rtl">
+  <div class="abs pho" style="top:0;left:0;right:0;height:440px;background:url(photos/pullup.jpg) center 22%/cover"></div>
+  <div class="abs" style="top:0;left:0;right:0;height:440px;background:linear-gradient(180deg,rgba(0,0,0,.6) 0,rgba(0,0,0,0) 26%,rgba(0,0,0,.15) 55%,#000 100%)"></div>
+  <div class="sb" data-t="۰۷:۴۰" dir="ltr" style="font:700 16px/20px Yekan"></div>
+  <div class="appbar" style="right:24px"><span style="font:700 26px/32px Ekraan;display:inline-flex;gap:6px;align-items:flex-start">زور<i style="width:8px;height:8px;border-radius:4px;background:var(--lime);margin-top:6px"></i></span><div class="icn" style="border-color:rgba(255,255,255,.35)" data-ic="me"></div></div>
+  <div class="abs" style="top:260px;left:24px;right:24px">
+    <span class="lab on" style="display:flex;gap:8px;align-items:center"><i style="width:8px;height:8px;border-radius:4px;background:var(--lime)"></i>هفته‌ی ۳ · روز ۲ از ۳</span>
+    <div style="font:700 34px/48px Ekraan;margin-top:4px">پایین‌تنه</div>
+    <div style="font:400 14px/24px Yekan;margin-top:2px;color:#CFCFCF">اسکات، ددلیفت رومانیایی، اسپلیت اسکات و ۲ حرکت دیگر<br>حدود ۵۵ دقیقه</div>
+  </div>
+  <div class="btn lime" style="top:400px;font:700 17px/24px Yekan;letter-spacing:0"><svg class="i" style="width:20px;height:20px"><use href="#i-play"/></svg>شروع تمرین</div>
+  <span class="abs lab" style="top:484px;right:24px">رزرو امشب</span>
+  <div class="abs card row" style="top:512px;left:16px;right:16px;height:88px;padding:0 16px 0 8px">
+    <span style="width:76px;font:700 24px/32px Yekan">۱۸:۰۰</span>
+    <div style="flex:1"><div style="font:700 16px/26px Yekan">فانکشنال</div><div class="mut" style="font:400 14px/22px Yekan">مربی بابک · رک ۷</div></div>
+    <div class="icn" style="border:none" data-ic="chev" data-flip></div>
+  </div>
+  <div class="abs card row" style="top:608px;left:16px;right:16px;height:72px;padding:0 16px 0 8px">
+    <span style="width:76px;font:700 24px/32px Yekan;color:var(--lime)">۱۲</span>
+    <div style="flex:1"><div style="font:700 16px/26px Yekan">جلسه مانده</div><div class="mut" style="font:400 14px/22px Yekan">روی کارت شما، تا ۳۰ دی</div></div>
+    <div class="icn" style="border:none" data-ic="qr"></div>
+  </div>
+  <div class="nav" data-nav="0" data-fa></div>
+  <div class="hi"></div>
+</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+$$('[data-t]').forEach(el=>{el.innerHTML=`<span>${el.dataset.t}</span><span class="r"><svg width="18" height="12"><use href="#sig"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bat"/></svg></span>`});
+$$('[data-ic]').forEach(b=>{b.insertAdjacentHTML('afterbegin',ic(b.dataset.ic));if(b.hasAttribute('data-flip'))b.firstChild.style.transform='scaleX(-1)'});
+
+/* ---------- dot-matrix numerals: 5×7 round dots, Latin + Persian ---------- */
+const G={
+ '0':['01110','10001','10001','10001','10001','10001','01110'],
+ '1':['00100','01100','00100','00100','00100','00100','01110'],
+ '2':['01110','10001','00001','00010','00100','01000','11111'],
+ '3':['11110','00001','00001','01110','00001','00001','11110'],
+ '4':['00010','00110','01010','10010','11111','00010','00010'],
+ '5':['11111','10000','11110','00001','00001','10001','01110'],
+ '6':['00110','01000','10000','11110','10001','10001','01110'],
+ '7':['11111','00001','00010','00100','01000','01000','01000'],
+ '8':['01110','10001','10001','01110','10001','10001','01110'],
+ '9':['01110','10001','10001','01111','00001','00010','01100'],
+ '۰':['000','000','010','101','010','000','000'],
+ '۱':['100','010','010','010','010','010','010'],
+ '۲':['10011','10110','11000','10000','10000','10000','10000'],
+ '۳':['10101','11111','10000','10000','10000','10000','10000'],
+ '۴':['10011','10100','10011','11100','10000','10000','10000'],
+ '۵':['00000','00100','01010','10001','10001','10101','01010'],
+ '۶':['01110','10000','10000','01111','00010','00100','01000'],
+ '۷':['10001','10001','01010','01010','01010','00100','00100'],
+ '۸':['00100','00100','01010','01010','01010','10001','10001'],
+ '۹':['01110','10001','10001','01111','00001','00001','00001'],
+ ':':['0','0','1','0','1','0','0'],
+ 'Z':['11111','00001','00010','00100','01000','10000','11111'],'O':['01110','10001','10001','10001','10001','10001','01110'],'R':['11110','10001','10001','11110','10100','10010','10001'],
+ 'E':['11111','10000','10000','11110','10000','10000','11111'],'S':['01111','10000','10000','01110','00001','00001','11110'],'T':['11111','00100','00100','00100','00100','00100','00100'],
+ '.':['0','0','0','0','0','0','1'],
+ '×':['000','000','101','010','101','000','000'],
+ ' ':['00','00','00','00','00','00','00']};
+function dm(str,p,c,off){let x=0;const cols=[];for(const ch of str){const g=G[ch]||G[' '];cols.push([x,g]);x+=g[0].length+1}
+  const W=(x-1)*p,H=7*p,r=p*.42;let s='';
+  cols.forEach(([x0,g])=>{g.forEach((row,ry)=>{[...row].forEach((v,cx)=>{const X=(x0+cx)*p+p/2,Y=ry*p+p/2;
+    if(v==='1')s+=`<circle cx="${X}" cy="${Y}" r="${r}" fill="${c}"/>`;else if(off&&g[0].length>=3)s+=`<circle cx="${X}" cy="${Y}" r="${r}" fill="${c}" opacity="${off}"/>`})})});
+  return `<svg role="img" aria-label="${str}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;overflow:visible">${s}</svg>`}
+$$('.wm').forEach(e=>{e.innerHTML=dm(e.textContent.trim(),+(e.dataset.p||4),'currentColor')});
+$$('[data-dm]').forEach(e=>{e.innerHTML=dm(e.dataset.dm,+e.dataset.p,e.dataset.c,e.dataset.off?+e.dataset.off:0)});
+
+/* nav */
+const NAV=[['home','Today','امروز'],['plan','Plan','برنامه'],['cal','Classes','کلاس‌ها'],['pr','Progress','پیشرفت']];
+$$('[data-nav]').forEach(n=>{const on=+n.dataset.nav,fa=n.hasAttribute('data-fa');n.innerHTML=NAV.map(([i,l,f],k)=>`<div class="${k===on?'on':''}">${k===on?'<b></b>':''}${ic(i)}<span ${fa?'style="font:600 12px/18px Yekan"':''}>${fa?f:l}</span></div>`).join('')});
+
+/* onboarding goals + days */
+$('#goals').innerHTML=[['Get stronger','Lift more, with good form',1],['Build muscle','More volume, more food',0],['Move and feel better','Mobility, posture, energy',0],['Get fit for a sport','Power and conditioning',0]].map(([t,s,on])=>`<div class="row" style="height:72px;padding:0 20px;border-radius:20px;${on?'background:var(--lime);color:#000':'border:1px solid #2E2E2E'}">
+  <div style="flex:1"><div class="tm">${t}</div><div class="bm" style="color:${on?'#2A2A2A':'#A3A3A3'}">${s}</div></div>
+  <span style="width:24px;height:24px;border-radius:12px;flex:none;${on?'box-shadow:inset 0 0 0 7px #000':'box-shadow:inset 0 0 0 2px #6A6A6A'}"></span></div>`).join('');
+$('#days').innerHTML=[2,3,4,5,6].map(d=>`<div style="width:56px;height:56px;border-radius:28px;display:grid;place-items:center;${d===3?'background:#fff;color:#000':'border:1px solid #2E2E2E'}"><span class="tl">${d}</span></div>`).join('');
+
+/* programme weeks: 8 columns × 3 days */
+(function(){const el=$('#weeks');if(!el)return;const done=[[1,1,1],[1,1,0],[1,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]];
+  // week 2 had one missed session (ring), week 3 is current
+  let h='<div style="display:flex;justify-content:space-between;height:100%">';
+  done.forEach((w,i)=>{const cur=i===2,light=i===3||i===7;h+=`<div style="width:40px;border-radius:20px;display:flex;flex-direction:column;align-items:center;padding-top:16px;gap:10px;${cur?'background:var(--lime)':''}">
+    ${w.map((d,j)=>{const missed=i===1&&j===2;return `<i style="width:14px;height:14px;border-radius:7px;${d?'background:#000':missed?'box-shadow:inset 0 0 0 2px #000':cur&&j===1?'background:#fff;box-shadow:inset 0 0 0 3px #000':cur?'background:rgba(0,0,0,.18)':'background:#D6D6D6'}"></i>`}).join('')}
+    <span class="lab" style="margin-top:6px;color:#000">W${i+1}</span><span class="lab" style="font-size:10px;line-height:12px">${light?'light':cur?'now':''}</span></div>`});
+  el.innerHTML=h+'</div>'})();
+$('#thisweek').innerHTML=[['Day 1','Upper body','Done Saturday',2],['Day 2','Lower body','Today · 55 min',1],['Day 3','Full body','Wednesday',0]].map(([d,n,s,st])=>`<div class="row" style="height:72px;padding:0 16px;border-radius:20px;${st===1?'background:#000;color:#fff':''}">
+  <span class="lab" style="width:48px;${st===1?'color:var(--lime)':''}">${d}</span><div style="flex:1"><div class="tm">${n}</div><div class="bm" style="color:${st===1?'#BDBDBD':'#5E5E5E'}">${s}</div></div>
+  ${st===2?`<svg class="i"><use href="#i-check"/></svg>`:st===1?`<span class="chip" style="background:var(--lime);color:#000">Start</span>`:`<svg class="i" style="color:#5E5E5E"><use href="#i-chev"/></svg>`}</div>`).join('<div class="hr" style="margin:0 16px"></div>');
+
+/* form cues */
+$('#cues').innerHTML=[['Brace first','Big breath into your belly, then sit down between your heels.'],['Knees follow toes','Let them travel forward and out, in line with your feet.'],['Push the floor away','Stand up by driving through the whole foot.']].map(([t,b],k)=>`<div class="row" style="align-items:flex-start;gap:12px;padding:8px 0"><span style="width:28px;height:28px;border-radius:14px;background:var(--lime);display:grid;place-items:center;flex:none"><span style="font:600 14px/20px var(--sans);color:#000">${k+1}</span></span><div><div class="tm">${t}</div><div class="bm" style="color:#5E5E5E">${b}</div></div></div>`).join('');
+
+/* sets list */
+function setsList(el,fa){const rows=fa?[['ست ۱','۱۰۰ کیلو × ۵',2],['ست ۲','۱۰۰ کیلو × ۵',2],['ست ۳','در حال انجام',1],['ست ۴','۱۰۰ کیلو × ۵',0],['ست ۵','۱۰۰ کیلو × ۵',0]]
+ :[['Set 1','100 kg × 5',2],['Set 2','100 kg × 5',2],['Set 3','Now',1],['Set 4','100 kg × 5',0],['Set 5','100 kg × 5',0]];
+ el.innerHTML=rows.map(([a,b,st])=>`<div class="row" style="height:40px;gap:12px;${st===0?'color:#7A7A7A':''}"><span class="lab" style="width:56px;${st===1?'color:var(--lime)':st===2?'color:#fff':''}">${a}</span><span style="flex:1;font:${fa?'600 15px/24px Yekan':'500 15px/24px var(--sans)'};${st===1?'color:var(--lime)':''}">${b}</span>${st===2?`<svg class="i" style="width:20px;height:20px;color:var(--lime)"><use href="#i-check"/></svg>`:''}</div>`).join('')}
+setsList($('#sets'));setsList($('#setsFa'),1);
+
+/* dot rings: N dots, `done` dim, head lime */
+$$('[data-ring]').forEach(s=>{const [N,done,c]=s.dataset.ring.split(',');const n=+N,d=+done;let h='';
+  for(let i=0;i<n;i++){const a=-Math.PI/2+i/n*2*Math.PI,R=n>60?152:148,x=170+R*Math.cos(a),y=170+R*Math.sin(a);const head=i===d;
+    h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${head?7:(n>60?3.2:4)}" fill="${head?'#C8FF2E':(i<d?'#2E2E2E':c)}"/>`}
+  s.innerHTML=h});
+
+/* PR chart: weekly best e1RM as dot columns, Mehr → Azar */
+(function(){const el=$('#chart');if(!el)return;const v=[9,9,10,10,11,11,12,12,13,13,14,16];let h='<div style="position:relative;height:140px;display:flex;align-items:flex-end;justify-content:space-between">';
+  h+=`<div style="position:absolute;left:0;right:0;top:0;border-top:1px dashed #D6D6D6"></div><span class="lab" style="position:absolute;right:0;top:-20px">120</span>`;
+  v.forEach((n,i)=>{const last=i===v.length-1;h+=`<div style="display:flex;flex-direction:column-reverse;gap:3px">${Array.from({length:n},(_,k)=>`<i style="width:6px;height:6px;border-radius:3px;background:${last?(k===n-1?'#000':'#000'):'#CFCFCF'}"></i>`).join('')}</div>`});
+  h+=`</div><div style="display:grid;grid-template-columns:64px 1fr 64px;align-items:center;justify-items:center;margin-top:12px"><span class="lab">Mehr</span><span class="lab">Aban</span><span class="lab" style="color:#000">Azar</span></div>`;
+  el.innerHTML=h})();
+$('#bests').innerHTML=[['Deadlift','140','Aban'],['Bench press','82.5','Azar'],['Clean & jerk','70','Mehr']].map(([n,v,m])=>`<div class="row" style="height:64px;padding:0 8px"><div style="flex:1"><div class="tm">${n}</div><div class="bm" style="color:#5E5E5E">${m}</div></div><span class="tl" style="font-variant-numeric:tabular-nums">${v}</span><span class="lab" style="color:#000;width:20px">kg</span></div>`).join('<div class="hr"></div>');
+
+/* gym week strip */
+$('#gweek').innerHTML=[['Sa',14,0,0],['Su',15,0,0],['Mo',16,1,1],['Tu',17,0,0],['We',18,1,0],['Th',19,0,0],['Fr',20,-1,0]].map(([d,n,b,on])=>`<div style="width:48px;height:64px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;${on?'background:#000;color:#fff':''}">
+  <span class="lab" style="${on?'color:#BDBDBD':''}">${d}</span><span class="tm">${n}</span><i style="width:4px;height:4px;border-radius:2px;background:${b===1?(on?'var(--lime)':'#000'):'transparent'}"></i></div>`).join('');
+$('#gclasses').innerHTML=[['07:00','Strength','Coach Babak · 60 min','2 racks left',10,12,0],['12:15','HIIT 30','Coach Sara · 30 min','5 spots left',11,16,0],['18:00','Functional','Coach Babak · 60 min','Booked · rack 07',8,12,1],['19:30','Olympic lifting','Coach Reza · 75 min','Full · waitlist',8,8,2],['20:30','Open gym','No coach · until 23:00','Just come in',0,0,3]].map(([t,n,s,a,f,tot,st])=>`<div class="row" style="height:80px;padding:0 12px;gap:12px;border-radius:20px;${st===1?'background:var(--lime)':''}">
+  <span class="tm" style="width:52px;font-variant-numeric:tabular-nums">${t}</span><div style="flex:1;min-width:0"><div class="tm">${n}</div><div class="bm" style="color:${st===1?'#222':'#5E5E5E'}">${s}</div></div>
+  <div style="text-align:right"><div class="bm" style="font-weight:600;${st===2?'color:#5E5E5E':''}">${a}</div>${tot?`<div style="display:flex;gap:2px;justify-content:flex-end;margin-top:6px">${Array.from({length:tot},(_,k)=>`<i style="width:4px;height:4px;border-radius:2px;background:${k<f?(st===1?'#000':'#000'):(st===1?'rgba(0,0,0,.2)':'#D6D6D6')}"></i>`).join('')}</div>`:''}</div></div>`).join('<div class="hr" style="margin:0 12px"></div>');
+
+/* racks */
+(function(){const taken=[1,3,4,6,9,10,12],me=7;$('#racks').innerHTML=Array.from({length:12},(_,k)=>{const n=k+1,t=taken.includes(n),m=n===me,id=String(n).padStart(2,'0');
+  return `<div style="position:relative;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;${m?'background:var(--lime);box-shadow:inset 0 0 0 2px #000':t?'background:repeating-linear-gradient(135deg,#EDEDED 0 3px,#F7F7F7 3px 7px)':'background:#fff;box-shadow:inset 0 0 0 1.5px #000'}">
+   ${t?'':`<span class="tm">${id}</span>`}${m?`<span style="position:absolute;right:-5px;top:-5px;width:18px;height:18px;border-radius:9px;background:#000;color:var(--lime);display:grid;place-items:center"><svg class="i" style="width:12px;height:12px;stroke-width:3"><use href="#i-check"/></svg></span>`:''}</div>`}).join('');
+  $('#rlegend').innerHTML=[['Free','background:#fff;box-shadow:inset 0 0 0 1.5px #000'],['Taken','background:repeating-linear-gradient(135deg,#DCDCDC 0 2px,#F4F4F4 2px 5px)'],['Yours','background:var(--lime);box-shadow:inset 0 0 0 1.5px #000']].map(([l,s])=>`<span class="row" style="gap:8px"><i style="width:20px;height:16px;border-radius:5px;${s}"></i><span class="bm">${l}</span></span>`).join('')})();
+
+/* missed-day week */
+$('#mweek').innerHTML=[['Sa','done'],['Su',''],['Mo','missed'],['Tu','today'],['We',''],['Th',''],['Fr','closed']].map(([d,s])=>`<div style="width:44px;display:flex;flex-direction:column;align-items:center;gap:8px"><span class="lab" style="${s==='today'?'color:#000':''}">${d}</span>
+  <i style="width:20px;height:20px;border-radius:10px;${s==='done'?'background:#000':s==='missed'?'box-shadow:inset 0 0 0 2px #000;background:repeating-linear-gradient(135deg,#fff 0 3px,#D6D6D6 3px 5px)':s==='today'?'background:var(--lime);box-shadow:inset 0 0 0 2px #000':'background:#E4E4E4'}"></i>
+  <span class="lab" style="font-size:10px;line-height:12px;${s==='today'?'color:#000':''}">${s==='done'?'Day 1':s==='missed'?'Day 2':s==='today'?'today':''}</span></div>`).join('');
+
+/* pass: decorative code + dot mark */
+(function(){const s=$('#qr');if(!s)return;let r=11,h='';const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
+ const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#000"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#000"/>`;
+ for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=(x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12);if(!f&&rnd()>.52)h+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#000"/>`}
+ s.innerHTML=h+fin(0,0)+fin(14,0)+fin(0,14)})();
+(function(){const s=$('#mx');if(!s)return;let h='';for(let y=0;y<20;y++)for(let x=0;x<20;x++){const cx=x*10+5,cy=y*10+5,d=Math.hypot(cx-120,cy-120);
+ if(d<56)h+=`<circle cx="${cx}" cy="${cy}" r="3.6" fill="#000"/>`;else if(d<90&&(x+y)%2==0)h+=`<circle cx="${cx}" cy="${cy}" r="1.6" fill="#000" opacity=".35"/>`}s.innerHTML=h})();
+</script>
+<script>if(location.hash){document.body.style.cssText='padding:0;gap:0;background:none;display:block';$$('.scr').forEach(e=>{if('#'+e.id!==location.hash)e.remove()})}</script>
+</body>
+</html>

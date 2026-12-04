@@ -1,0 +1,143 @@
+{
+  "slug": "gym",
+  "title": "ZOOR",
+  "tagline": "A strength gym app built around one-thumb logging and a hand-drawn dot system.",
+  "kind": "Self-initiated concept",
+  "year": "2026",
+  "role": "Product design, UX writing",
+  "platform": "iOS app",
+  "duration": "2 weeks",
+  "tools": ["Figma", "HTML/CSS", "Headless Chrome"],
+  "accent": "#4E7300",
+  "tint": "#EEF5D6",
+  "cover": "cover.jpg",
+  "thumb": "thumb.jpg",
+  "cover_alt": "ZOOR in large lime dot letters beside three black phone screens: today's workout, set logging and the rest timer",
+  "summary": [
+    "ZOOR (زور, Persian for strength) is an app for a functional and strength gym in Tehran. Members follow a programme, log sets between heavy lifts, book classes and racks, and keep their membership in their pocket.",
+    "The bold idea is a single round dot. Big numbers, the rest timer and the progress chart are all drawn from it, so the app reads like the scoreboard on the gym wall. Under that sits a strict rule: dots only when big, plain text everywhere else."
+  ],
+  "facts": [
+    {"label": "Challenge", "value": "Log a set with sweaty hands and a racing pulse, in seconds, without typing, then know exactly how long to rest."},
+    {"label": "Outcome", "value": "16 screens in English and Persian: onboarding, today, programme, exercise, logging, rest, class timer, PRs, classes, rack, coach, membership, missed and rest days."},
+    {"label": "My part", "value": "Concept, flows, UI, the dot glyph set and every word on screen, in English and Persian."}
+  ],
+  "chapters": [
+    {"id": "overview", "nav": "Overview", "blocks": [
+      {"type": "text", "kicker": "The hook", "heading": "Between sets you have one hand, ninety seconds and no patience.", "body": [
+        "Logging a set should take one look and one tap. ZOOR puts last time's numbers in front of you, lets you adjust weight and reps with big steppers, and starts the rest timer the moment you log.",
+        "It is a self-initiated concept. There is no client, and nothing here was tested with users. What I'd validate is listed at the end."
+      ]},
+      {"type": "image", "src": "img/b-loop.jpg", "alt": "Four screens in a loop: exercise detail with form cues, set logging, rest timer and personal best", "caption": "The workout loop: read, log, rest, and see the lift grow. Photos from Unsplash.", "width": "full"}
+    ]},
+    {"id": "context", "nav": "Context", "blocks": [
+      {"type": "text", "kicker": "Who and where", "heading": "A gym with a programme, a timetable and twelve racks.", "body": [
+        "The gym is imagined as a mid-size functional and strength space in Tehran. Members follow an eight-week programme three days a week, join coached classes like Functional and Olympic lifting, and book a rack for busy evening slots.",
+        "The week starts on Saturday and the gym is closed on Fridays, so dates, the programme and the rest day all follow that calendar."
+      ]},
+      {"type": "callouts", "heading": "What members are trying to do", "items": [
+        {"title": "Know today's workout", "body": "Open the app and start, without hunting through tabs."},
+        {"title": "Log fast", "body": "Weight and reps in two taps, with last session's numbers to beat."},
+        {"title": "Rest the right time", "body": "A timer they can read from the bench, with a buzz before it ends."},
+        {"title": "Book the busy hour", "body": "A class, a rack or a coach, with the price or session cost said up front."}
+      ]}
+    ]},
+    {"id": "problem", "nav": "Problem", "blocks": [
+      {"type": "text", "kicker": "What was wrong with my first version", "heading": "It looked like a poster and worked like one.", "body": [
+        "My first six screens had the right mood: black, lime and dot-matrix numbers. Reviewing them closely, the style was getting in the way.",
+        "The home screen was a full photo with one button, \"Book a spot\", and no workout. The dot font's colon rendered as a cross, so 18:00 read as 18‡00. Small dot numbers in lists turned to noise. The rack picker showed free racks in faded grey, so they looked disabled, with no legend. Grey text at 11px failed contrast, the tab bar had icons only, and the date said Thursday 04 December, which is a Friday."
+      ]},
+      {"type": "compare", "heading": "Home, before and after", "before": {"src": "img/c-before-today.jpg", "caption": "Before: a photo, a giant time and \"Book a spot\". The workout itself is missing."}, "after": {"src": "img/c-after-today.jpg", "caption": "After: Week 3, Day 2, Lower body, and Start workout. Tonight's class and sessions left sit below."}}
+    ]},
+    {"id": "constraints", "nav": "Constraints", "blocks": [
+      {"type": "callouts", "heading": "Rules I set before redesigning", "items": [
+        {"title": "Keep the identity", "body": "Black, white and one lime. Dots stay, but they must earn their place."},
+        {"title": "Gym-floor ergonomics", "body": "Steppers of 64px, primary buttons in the bottom third, nothing that needs typing mid-workout."},
+        {"title": "A real calendar", "body": "Jalali dates, Saturday-first weeks, Friday closures, toman prices."},
+        {"title": "Two languages", "body": "Persian is a full locale with its own digits, also in dots, not an English screen with Persian labels."}
+      ]}
+    ]},
+    {"id": "benchmarks", "nav": "What I looked at", "blocks": [
+      {"type": "text", "kicker": "Benchmarks", "heading": "Loggers are fast but plain. Fitness brands are bold but slow to log.", "body": [
+        "Hevy and Strong are the reference for logging. Each set row shows what you lifted last time, and a rest timer starts when you tick a set. They are fast, but every screen looks like a spreadsheet.",
+        "Fitbod builds the plan from a goal and the days you can train, which shaped my two-question onboarding. Apple Fitness and Strava show progress and personal records in a way people want to look at, with rings, awards and best efforts.",
+        "Mindbody covers class booking for gyms, with capacity and waitlists. I kept that model and added rack booking, because racks are what run out at 18:00."
+      ]}
+    ]},
+    {"id": "insight", "nav": "Insight", "blocks": [
+      {"type": "text", "kicker": "Insight", "heading": "The look should come from the numbers people stare at.", "body": [
+        "In a gym the numbers are the interface: the weight on the bar, the reps, the clock on the wall. If the brand is made of the same dots as the timer and the weight, the style and the function become one thing.",
+        "That only works if the dots stay big. At display size they are bold and readable. In a list they are noise. So the system has one rule: dots from 40px up, text below."
+      ]},
+      {"type": "image", "src": "img/b-dots.jpg", "alt": "The dot glyph set with Latin digits, Persian digits and the letters of ZOOR and REST, a sample of the 40px rule, and the old font's broken colon next to the new one", "caption": "The dot system. Latin and Persian digits share one 5×7 grid. Below 40px, numbers are set in General Sans.", "width": "wide"}
+    ]},
+    {"id": "explorations", "nav": "Explorations", "blocks": [
+      {"type": "options", "heading": "Where the dots come from", "items": [
+        {"title": "A dot-matrix font", "body": "Quick to use, but its dots are square, its colon is a cross, and it has no Persian digits.", "verdict": "rejected", "src": "img/o-doto.jpg"},
+        {"title": "My own dot renderer", "body": "A small 5×7 glyph set drawn as round dots: digits, Persian digits, a colon and a few letters. It matches the rest timer and the chart exactly.", "verdict": "chosen", "src": "img/o-own.jpg"}
+      ]},
+      {"type": "options", "heading": "Where the dots are allowed", "items": [
+        {"title": "Dots everywhere", "body": "Every time and number in dots. Strong on a poster, slow to read in a timetable.", "verdict": "rejected", "src": "img/o-every.jpg"},
+        {"title": "Dots at display size only", "body": "The date, the weight, the timer and the best lift are dots. Times and numbers in lists are plain text.", "verdict": "chosen", "src": "img/o-display.jpg"}
+      ]},
+      {"type": "options", "heading": "What the home screen is for", "items": [
+        {"title": "Photo first", "body": "A full-bleed photo with the next class. Great mood, no workout.", "verdict": "rejected"},
+        {"title": "Workout first", "body": "Today's workout and Start button lead. The photo stays, but as a backdrop.", "verdict": "chosen"}
+      ]}
+    ]},
+    {"id": "solution", "nav": "Solution", "blocks": [
+      {"type": "steps", "heading": "The workout loop, step by step", "items": [
+        {"title": "Read", "body": "The exercise screen shows 5×5 at 100 kg, last time's numbers (97.5 kg on Monday 9 Azar) and three form cues: brace first, knees follow toes, push the floor away."},
+        {"title": "Log", "body": "Weight and reps sit in big dot numbers between 64px − and + buttons, in steps of 2.5 kg. They are prefilled from the plan, so most sets need one tap: Log set 3."},
+        {"title": "Rest", "body": "Logging starts a two-minute timer: a ring of 120 dots, one per second. You can add or remove 15 seconds, and the phone buzzes 10 seconds before the end."},
+        {"title": "See it grow", "body": "Personal bests get their own screen: back squat 120 kg, +5 kg since Aban, with weekly bests drawn as dot columns."}
+      ]},
+      {"type": "image", "src": "img/b-plan.jpg", "alt": "Three light-grey board screens: onboarding with goals and days per week, today's workout, and the eight-week programme", "caption": "Two questions build the plan. The programme names its light weeks, so an easier week reads as part of the plan.", "width": "wide"},
+      {"type": "image", "src": "img/b-gym.jpg", "alt": "Four screens: class timetable, rack picker, coach profile and membership card", "caption": "Classes, racks, a coach and the membership card. Capacity dots and rack states come with a legend.", "width": "full"},
+      {"type": "compare", "heading": "Rack picker, before and after", "before": {"src": "img/c-before-rack.jpg", "caption": "Before: free racks were faded grey, so they looked disabled. No legend."}, "after": {"src": "img/c-after-rack.jpg", "caption": "After: free, taken and yours each have their own style and a legend, and the cost is said: \"uses 1 of your 12 sessions\"."}}
+    ]},
+    {"id": "words", "nav": "Words", "blocks": [
+      {"type": "text", "kicker": "UX writing", "heading": "Short, direct, never a coach who shouts.", "body": [
+        "Buttons are verbs in capitals so they read at arm's length: Start squats, Log set 3, I'm ready. Everything else is sentence case and calm. Nothing blames the member for a missed day."
+      ]},
+      {"type": "copy", "heading": "Before and after", "items": [
+        {"context": "Home screen button", "before": "BOOK A SPOT", "after": "START WORKOUT", "why": "Most visits are a programme day, not a class. The main button should start what you came to do."},
+        {"context": "Missed-day title, my first draft", "before": "Monday got away from you", "after": "Monday slipped away", "why": "The first draft put the blame on the person. The second just says what happened."},
+        {"context": "Missed-day body, common pattern", "before": "You missed a workout.", "after": "That's fine. Pick what happens to Day 2, and we'll move the rest of the week for you.", "why": "It turns a guilty moment into one small decision, and the app does the rest."},
+        {"context": "Rest timer buttons", "before": "−15 s / +15 s", "after": "−15 sec / +15 sec", "why": "\"s\" alone is easy to misread at a glance and reads oddly with a screen reader."},
+        {"context": "Rack booking line", "before": "THU · 18:00 · 60 MIN", "after": "Second row, middle · uses 1 of your 12 sessions", "why": "Where you'll stand and what it costs matter more than repeating the class time."},
+        {"context": "Rest day, common pattern", "before": "No workouts today", "after": "Nothing planned today. The gym is closed on Fridays. Rest is part of the plan, not a break from it.", "why": "It explains why the day is empty and makes rest sound like training, because it is."}
+      ]},
+      {"type": "image", "src": "img/b-fa.jpg", "alt": "English and Persian versions of the set logger and today screen side by side, with notes on what is mirrored", "caption": "English and Persian. The weight is ۱۰۰ in dot form, the wordmark becomes «زور», and exercise names are written the way Iranian lifters say them.", "width": "wide"},
+      {"type": "callouts", "heading": "How I handle two languages", "items": [
+        {"title": "Persian digits, also in dots", "body": "I drew ۰ to ۹ on the same 5×7 grid, so a weight looks as strong in Persian as in English."},
+        {"title": "Words lifters use", "body": "Exercise names are transliterations (اسکات, ددلیفت رومانیایی), kilograms are «کیلو», prices are in toman."},
+        {"title": "What does not flip", "body": "Layout, reading order and the close and menu buttons mirror. The − and + stepper keeps − on the left, because numbers still grow to the right."}
+      ]}
+    ]},
+    {"id": "states", "nav": "States", "blocks": [
+      {"type": "image", "src": "img/b-states.jpg", "alt": "Three screens: a missed-day choice, a Friday rest day, and a class EMOM timer", "caption": "A missed day, a rest day and the EMOM timer used in classes.", "width": "wide"},
+      {"type": "callouts", "heading": "Edges I designed on purpose", "items": [
+        {"title": "Missed day", "body": "Two choices: do Day 2 today and push Day 3 to Thursday, or skip it and keep the week. One miss doesn't undo a block; two in a row suggests repeating the week."},
+        {"title": "Rest day", "body": "Fridays show REST in dots, a ten-minute mobility session at home and the next workout time."},
+        {"title": "Full class", "body": "Classes show places left as dots with a number, and full classes say \"Full · waitlist\"."},
+        {"title": "Freeze", "body": "Membership can be frozen for travel, up to 14 days once per pass, without calling the desk."}
+      ]},
+      {"type": "callouts", "heading": "Accessibility", "items": [
+        {"title": "Contrast, measured", "body": "Secondary text is #5E5E5E on white and #A3A3A3 on black, both above 4.5:1. The old 11px grey that failed is gone."},
+        {"title": "Dots have names", "body": "Each dot numeral is an SVG with role img and its value as the label, so \"100\" is read as 100, not as dozens of circles."},
+        {"title": "Big targets", "body": "Steppers are 64px, primary buttons 56 to 64px tall, all in thumb reach. The tab bar has text labels."},
+        {"title": "Not colour alone", "body": "Missed days are hatched, today is a ring in the programme, booked rows say Booked, and rack states have a legend."}
+      ]}
+    ]},
+    {"id": "next", "nav": "What I'd test", "blocks": [
+      {"type": "stat", "items": [{"value": "16", "label": "screens, in English and Persian"}, {"value": "1", "label": "dot shape for numbers, timer and chart"}, {"value": "64px", "label": "stepper buttons for logging"}]},
+      {"type": "text", "kicker": "What I'd validate next", "heading": "Is it really faster with sweaty hands?", "body": [
+        "Assumption: prefilled weight and reps make most sets a one-tap log. I'd time members logging a full workout on a test build against their current app or notebook, on the gym floor, not at a desk.",
+        "Assumption: large dot numbers read well from a bench two metres away. I'd check the rest timer and the weight at that distance, in Latin and Persian digits, and with people who wear glasses.",
+        "And I'd watch whether members use \"Move my week\" after a missed day, or simply skip it."
+      ]}
+    ]}
+  ],
+  "next": "kai"
+}

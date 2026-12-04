@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>whoami: yoga studio app, Tehran. Sky storybook screens v2</title>
+<!--
+  whoami v2 · Saba Looalian · self-initiated concept
+  Render one frame: screens.html#<id>  (390×844 @2x)
+  Rules: 8dp grid (4 for tight internals) · M3 type scale · 48dp targets · text ≥ 4.5:1
+  Sky rule: every screen wears the sky of the class's real hour in Tehran (sunrise 06:50, sunset 16:55 in Azar).
+  Voice rule: lowercase only for Gambarino display lines; everything else is sentence case; names keep capitals.
+-->
+<style>
+@font-face{font-family:"Gambarino";src:url("fonts/Gambarino-400.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Pally";src:url("fonts/Pally-500.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"Pally";src:url("fonts/Pally-700.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"General Sans";src:url("fonts/GeneralSans-Regular.otf");font-weight:400}
+@font-face{font-family:"General Sans";src:url("fonts/GeneralSans-Medium.otf");font-weight:500}
+@font-face{font-family:"General Sans";src:url("fonts/GeneralSans-Semibold.otf");font-weight:600}
+@font-face{font-family:"Ravagh";src:url("fonts/RavaghFaNum-Medium.ttf");font-weight:500}
+@font-face{font-family:"Ravagh";src:url("fonts/RavaghFaNum-Bold.ttf");font-weight:700}
+
+:root{--ink:#2A2148;--ink2:#463C66;--rose:#B23A66;--glass:rgba(255,255,255,.58)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1d1838;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-family:"General Sans",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.scr{position:relative;width:390px;height:844px;overflow:hidden;flex:none}
+.abs{position:absolute}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.10;mix-blend-mode:soft-light;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.status{position:absolute;z-index:40;top:0;left:0;right:0;height:48px;padding:0 24px 0 32px;display:flex;align-items:center;justify-content:space-between;font:600 15px/20px "General Sans"}
+.status .ic{display:flex;gap:6px;align-items:center}
+.homebar{position:absolute;z-index:60;bottom:8px;left:50%;width:136px;height:5px;margin-left:-68px;border-radius:4px;background:var(--ink)}
+.night .homebar{background:#fff}
+.appbar{position:absolute;z-index:30;top:48px;left:16px;right:16px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.appbar .ttl{font:700 16px/24px "Pally"}
+
+/* M3 type scale (display: Gambarino, titles: Pally, body/labels: General Sans) */
+.dl{font:400 57px/64px "Gambarino";letter-spacing:-.5px}
+.dm{font:400 45px/52px "Gambarino";letter-spacing:-.4px}
+.ds{font:400 36px/44px "Gambarino";letter-spacing:-.2px}
+.hm{font:400 28px/36px "Gambarino"}
+.hs{font:400 24px/32px "Gambarino"}
+.tl{font:700 22px/28px "Pally"}
+.tm{font:700 16px/24px "Pally"}
+.bl{font:500 16px/24px "General Sans"}
+.bm{font:500 14px/20px "General Sans"}
+.ll{font:600 14px/20px "General Sans"}
+.lm{font:600 12px/16px "General Sans";letter-spacing:.3px}
+.ls{font:600 11px/16px "General Sans";letter-spacing:1.2px;text-transform:uppercase}
+.mut{color:var(--ink2)}
+.night .mut{color:#F3EEFF}
+.paper,.sheet{color:var(--ink)}.paper .mut,.sheet .mut{color:var(--ink2)}
+.sheet .homebar{background:var(--ink)}
+.c{text-align:center}
+
+.btn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--ink);
+  background:rgba(255,255,255,.55);backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 4px 12px -4px rgba(74,52,120,.18)}
+.night .btn{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.1);border-radius:24px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 16px 32px -18px rgba(90,60,140,.35)}
+.night .glass{background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 16px 32px -18px rgba(5,3,30,.6)}
+.cta{position:absolute;z-index:20;left:24px;right:24px;height:56px;border-radius:28px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;
+  font:700 16px/24px "Pally";box-shadow:0 16px 32px -12px rgba(42,33,72,.55),inset 0 1px 0 rgba(255,255,255,.15)}
+.cta.peach{background:linear-gradient(180deg,#FFE0D2,#FBC6D5);color:var(--ink);box-shadow:0 16px 32px -12px rgba(10,6,40,.6),inset 0 1px 0 rgba(255,255,255,.8)}
+.cta.soft{background:rgba(255,255,255,.62);color:var(--ink);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 #fff,0 8px 20px -12px rgba(74,52,120,.4)}
+.cta.line{background:transparent;color:var(--rose);box-shadow:inset 0 0 0 1.5px var(--rose)}
+.tbtn{position:absolute;z-index:20;height:48px;display:flex;align-items:center;justify-content:center;font:700 16px/24px "Pally";left:24px;right:24px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;background:rgba(255,255,255,.6);font:600 12px/16px "General Sans";letter-spacing:.3px;box-shadow:inset 0 1px 0 #fff;white-space:nowrap}
+.night .chip{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.chip svg{width:16px;height:16px}
+
+/* wordmark: sparkle instead of the dot on the i, cloud tucked behind */
+.wm{position:relative;isolation:isolate;display:inline-flex;align-items:flex-end;font:700 22px/28px "Pally";letter-spacing:-.3px;padding-left:8px}
+.wm .cl{position:absolute;left:-4px;top:4px;width:44px;height:22px;z-index:-1;filter:drop-shadow(0 2px 3px rgba(107,79,168,.18))}
+.wm .sp{position:absolute;left:50%;margin-left:-6px;top:-2px;width:12px;height:12px}
+
+/* nav: every tab labelled */
+.nav{position:absolute;z-index:30;left:16px;right:16px;bottom:24px;height:72px;border-radius:36px;display:flex;align-items:center;justify-content:space-around;padding:0 8px;
+  background:rgba(255,255,255,.62);backdrop-filter:blur(20px) saturate(1.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 32px -12px rgba(74,52,120,.35)}
+.night .nav{background:rgba(40,32,90,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 32px -12px rgba(5,3,30,.6)}
+.nav .it{position:relative;width:72px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink2)}
+.nav .it .lb{font:600 12px/16px "General Sans";letter-spacing:.2px}
+.nav .it.on{color:var(--ink)}
+.nav .it.on .pill{position:absolute;top:4px;width:56px;height:30px;border-radius:15px;background:rgba(255,255,255,.9);z-index:-1;box-shadow:0 2px 6px -2px rgba(74,52,120,.25)}
+.night .nav .it{color:#D9D0FA}.night .nav .it.on{color:#fff}.night .nav .it.on .pill{background:rgba(255,255,255,.2)}
+.nav .it{isolation:isolate}
+.nav .it svg.i{margin-top:2px}
+
+.arch{border-radius:999px 999px 28px 28px}
+.outl{position:absolute;border:1.5px solid rgba(255,255,255,.9)}
+.row{display:flex;align-items:center;gap:16px}
+.div{height:1px;background:rgba(42,33,72,.12)}
+.night .div{background:rgba(255,255,255,.18)}
+.fa{font-family:"Ravagh";direction:rtl}
+.sheetbg{position:absolute;inset:0;z-index:35;background:rgba(30,22,64,.42)}
+.sheet{position:absolute;z-index:36;left:0;right:0;bottom:0;border-radius:32px 32px 0 0;background:#FBF8FF;padding:0 24px;box-shadow:0 -12px 40px -12px rgba(30,22,64,.4)}
+.sheet .hd{width:32px;height:4px;border-radius:2px;background:rgba(42,33,72,.3);margin:12px auto 20px}
+.sw{width:52px;height:32px;border-radius:16px;background:var(--ink);position:relative;flex:none}
+.sw:after{content:"";position:absolute;right:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff}
+.sw.off{background:transparent;box-shadow:inset 0 0 0 2px #7A6F98}.sw.off:after{left:6px;right:auto;top:6px;width:20px;height:20px;background:#7A6F98}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FBF6FF"/><stop offset="1" stop-color="#E4D9FB"/></linearGradient>
+    <linearGradient id="gCloudPeach" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FFF1F3"/><stop offset="1" stop-color="#F9CFDC"/></linearGradient>
+    <linearGradient id="gCloudNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3B6F5"/><stop offset="1" stop-color="#7E6CC8"/></linearGradient>
+    <radialGradient id="gSun" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#FFF6C9"/><stop offset=".55" stop-color="#FFD98A"/><stop offset="1" stop-color="#FFB877"/></radialGradient>
+    <radialGradient id="gMoon" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFBE6"/><stop offset="1" stop-color="#FFDF9E"/></radialGradient>
+    <symbol id="sparkle" viewBox="-1 -1 2 2"><path d="M0 -1C.1 -.22 .22 -.1 1 0C.22 .1 .1 .22 0 1C-.1 .22 -.22 .1 -1 0C-.22 -.1 -.1 -.22 0 -1Z"/></symbol>
+    <symbol id="cloud" viewBox="0 0 200 96"><path d="M28 92C12 92 4 80 8 68C12 56 24 50 36 52C36 34 52 22 70 26C78 10 100 4 118 12C132 2 158 8 164 28C182 28 196 44 192 62C196 76 188 92 170 92Z"/></symbol>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#6B4FA8" flood-opacity=".16"/></filter>
+    <clipPath id="cpCloud"><path transform="scale(1 .79)" d="M40 270C14 270 0 250 4 226C8 204 26 192 44 194C30 164 44 128 78 124C80 84 112 56 150 66C168 30 214 22 242 48C270 34 310 52 312 90C338 100 346 136 330 160C344 180 342 214 324 230C334 256 316 272 292 270Z"/></clipPath>
+  </defs>
+</svg>
+
+<!-- ============ 01 · ONBOARDING (dawn) ============ -->
+<section class="scr" id="y-onb" style="background:linear-gradient(180deg,#CFC5F6 0%,#E9CBEC 40%,#FBD0DA 72%,#FFD8C8 100%)">
+  <div class="status" data-t="06:58"></div>
+  <div class="appbar">
+    <div class="btn" data-ic="back"></div>
+    <div class="abs" style="left:50%;transform:translateX(-50%);display:flex;gap:8px" data-steps="1/3"></div>
+    <div class="tm" style="height:48px;display:flex;align-items:center;padding:0 12px">Skip</div>
+  </div>
+  <div class="abs" style="top:128px;left:24px;right:24px;z-index:5">
+    <div class="ds">when do you like<br>to practise?</div>
+    <div class="bm mut" style="margin-top:12px">We'll show these first. Pick as many as you like.</div>
+  </div>
+  <div class="abs" style="top:280px;left:24px;right:24px;display:flex;justify-content:space-between;z-index:5" id="onbArches"></div>
+  <div class="abs" style="top:520px;left:24px;right:24px;z-index:5">
+    <div class="ll">Your pace</div>
+    <div style="display:flex;gap:8px;margin-top:12px" id="onbPace"></div>
+    <div class="bm mut" style="margin-top:12px">Gentle means slow transitions, props and long holds.</div>
+  </div>
+  <svg class="abs" data-hills="dawn" style="left:0;bottom:0;width:390px;height:200px;z-index:2"></svg>
+  <div class="cta" style="bottom:40px">Continue</div>
+  <div class="grain"></div><div class="homebar"></div>
+</section>
+
+<!-- ============ 02 · TODAY (dawn) ============ -->
+<section class="scr" id="y-today" style="background:linear-gradient(180deg,#CFC5F6 0%,#E9CBEC 38%,#FBD0DA 68%,#FFD8C8 100%)">
+  <div class="status" data-t="07:12"></div>
+  <div class="appbar">
+    <div class="wm"><svg class="cl"><use href="#cloud" fill="url(#gCloud)"/></svg>whoam<span style="position:relative">ı<svg class="sp"><use href="#sparkle" fill="#E7739B"/></svg></span></div>
+    <div style="display:flex;gap:8px"><div class="btn" data-ic="bell"></div><div class="btn" style="background:linear-gradient(145deg,#FFE3D6,#F7B9CF)"><span class="tm">N</span></div></div>
+  </div>
+  <div class="abs" style="top:128px;left:24px;z-index:5">
+    <div class="bm mut">Saturday, 14 Azar</div>
+    <div class="ds" style="margin-top:4px">good morning,<br>Nilou</div>
+  </div>
+  <svg class="abs" data-sun style="top:228px;left:270px;width:96px;height:96px;z-index:1"></svg>
+  <svg class="abs" style="top:268px;left:24px;width:352px;height:224px;z-index:2;overflow:visible" viewBox="0 0 352 224">
+    <path transform="translate(10 8) scale(1 .79)" d="M40 270C14 270 0 250 4 226C8 204 26 192 44 194C30 164 44 128 78 124C80 84 112 56 150 66C168 30 214 22 242 48C270 34 310 52 312 90C338 100 346 136 330 160C344 180 342 214 324 230C334 256 316 272 292 270Z" fill="none" stroke="#fff" stroke-width="1.5" stroke-opacity=".9"/>
+  </svg>
+  <svg class="abs" style="top:268px;left:24px;width:342px;height:216px;z-index:3;filter:drop-shadow(0 16px 24px rgba(120,70,140,.18))" viewBox="0 0 342 216">
+    <g clip-path="url(#cpCloud)"><image href="photos/1713201673819-122ab540f947.jpg" x="0" y="-40" width="342" height="300" preserveAspectRatio="xMidYMid slice"/></g>
+  </svg>
+  <svg class="abs" style="top:256px;left:40px;width:16px;height:16px;z-index:4"><use href="#sparkle" fill="#fff"/></svg>
+  <svg class="abs" data-hills="dawn" style="left:0;bottom:0;width:390px;height:300px;z-index:1"></svg>
+  <!-- next class -->
+  <div class="abs glass" style="z-index:6;left:24px;right:24px;top:508px;height:104px;padding:16px;display:flex;align-items:center;gap:16px">
+    <div class="arch" style="position:relative;width:56px;height:72px;flex:none;overflow:hidden;background:linear-gradient(180deg,#F6A9C6,#C9AFEB)">
+      <svg style="position:absolute;left:10px;top:30px;width:36px;height:36px" data-sun></svg>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:16px;background:#E7A3C9;border-radius:50% 50% 0 0/100% 100% 0 0"></div>
+    </div>
+    <div style="flex:1">
+      <div class="lm mut" style="display:flex;align-items:center;gap:4px"><svg class="i" style="width:16px;height:16px;stroke-width:2.2"><use href="#i-check"/></svg>Booked · this afternoon</div>
+      <div class="tm" style="margin-top:2px">Slow flow · 16:30</div>
+      <div class="bm mut">Mat 07 · Room Sarv</div>
+    </div>
+    <div class="btn" style="background:var(--ink);color:#fff;box-shadow:0 6px 16px -6px rgba(42,33,72,.6)" data-ic="arrow"></div>
+  </div>
+  <div class="abs glass" style="z-index:6;left:24px;right:24px;top:624px;height:64px;padding:0 8px 0 16px;display:flex;align-items:center;gap:12px;border-radius:20px">
+    <div style="display:flex;gap:4px" data-moons="3/3" data-size="16"></div>
+    <div class="ll" style="flex:1">3 classes left in your pack</div>
+    <div class="tm" style="height:48px;display:flex;align-items:center;padding:0 8px">Top up</div>
+  </div>
+  <nav class="nav" data-nav="0"></nav>
+  <div class="grain"></div><div class="homebar"></div>
+</section>
+
+<!-- ============ 03 · CLASSES (noon) ============ -->
+<section class="scr" id="y-classes" style="background:linear-gradient(180deg,#9CCDF6 0%,#BCDDFA 40%,#D8E6FC 70%,#E3DCFA 100%)">
+  <div class="status" data-t="11:20"></div>
+  <div class="abs" style="top:56px;left:24px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:5">
+    <div class="ds">classes</div><div class="btn" data-ic="filter"></div>
+  </div>
+  <div class="abs lm mut" style="top:112px;left:24px;z-index:5">Azar 1405 · December 2026</div>
+  <div class="abs" data-week="0" style="top:136px;left:24px;right:24px;z-index:5"></div>
+  <svg class="abs" data-arc="noon" style="top:216px;left:0;width:390px;height:120px;z-index:4" viewBox="0 216 390 120"></svg>
+  <div class="abs glass" style="z-index:6;left:0;right:0;top:340px;bottom:0;border-radius:32px 32px 0 0;padding:16px 24px 0" data-list="sat"></div>
+  <nav class="nav" data-nav="1"></nav>
+  <div class="grain"></div><div class="homebar"></div>
+</section>
+
+<!-- ============ 04 · CLASS DETAIL (dusk) ============ -->
+<section class="scr" id="y-detail" style="background:linear-gradient(180deg,#FBC2CF 0%,#EDB6DC 35%,#D3B3E9 65%,#C2AEEC 100%)">
+  <div class="status" data-t="11:22"></div>
+  <div class="appbar"><div class="btn" data-ic="back"></div><div class="btn" data-ic="share"></div></div>
+  <div class="outl arch" style="top:120px;left:99px;width:200px;height:240px;z-index:1"></div>
+  <div class="abs arch" style="top:112px;left:91px;width:200px;height:240px;overflow:hidden;z-index:2;box-shadow:0 20px 40px -16px rgba(90,50,130,.4)">
+    <img src="photos/1593164842249-d74fc06dae05.jpg" style="width:100%;height:100%;object-fit:cover;object-position:62% 100%">
+  </div>
+  <svg class="abs" data-sun style="top:252px;left:36px;width:64px;height:64px;z-index:1"></svg>
+  <svg class="abs" style="top:300px;left:232px;width:144px;height:69px;z-index:4;filter:url(#soft)"><use href="#cloud" fill="url(#gCloudPeach)"/></svg>
+  <svg class="abs" style="top:316px;left:24px;width:104px;height:50px;z-index:4;filter:url(#soft)"><use href="#cloud" fill="url(#gCloudPeach)"/></svg>
+  <div class="abs c" style="top:384px;left:24px;right:24px;z-index:5">
+    <div class="ls mut">Dusk class · 60 min · All levels</div>
+    <div class="dm" style="margin-top:4px">slow flow</div>
+    <div style="display:flex;justify-content:center;gap:8px;margin-top:12px">
+      <span class="chip"><svg class="i"><use href="#i-cal"/></svg>Sat 14 Azar · 16:30</span>
+      <span class="chip"><svg class="i"><use href="#i-pin"/></svg>Room Sarv</span>
+    </div>
+  </div>
+  <div class="abs glass" style="z-index:5;left:24px;right:24px;top:528px;padding:16px 16px 8px">
+    <div class="bm">Long holds, lots of breath, no rush to keep up. A soft landing after the day, and a good first class if you're new.</div>
+    <div class="div" style="margin:16px 0 8px"></div>
+    <div class="row" style="gap:12px;height:56px">
+      <span style="width:40px;height:40px;border-radius:50%;flex:none;background:url(photos/1593164842264-854604db2260.jpg) 60% 33%/400% auto"></span>
+      <div style="flex:1"><div class="ll">Neda Rahimi</div><div class="lm mut">Yin and slow flow</div></div>
+      <div class="ll" style="display:flex;align-items:center;gap:2px;height:48px">Profile<svg class="i" style="width:20px;height:20px"><use href="#i-chev"/></svg></div>
+    </div>
+  </div>
+  <div class="abs lm mut c" style="left:24px;right:24px;bottom:112px;z-index:5">Uses 1 of your 3 classes · Free to cancel until 12:30</div>
+  <div class="cta" style="bottom:40px">Choose a mat<svg width="8" height="8"><use href="#sparkle" fill="#FFD8C8"/></svg><span style="color:#FFD8C8">4 left</span></div>
+  <div class="grain"></div><div class="homebar"></div>
+</section>
+
+<!-- ============ 05 · MAT PICKER (dusk) ============ -->
+<section class="scr" id="y-mats" style="background:linear-gradient(180deg,#F7C4D4 0%,#E8B9E0 40%,#CDB4EC 100%)">
+  <div class="status" data-t="11:23"></div>
+  <div class="appbar"><div class="btn" data-ic="back"></div><div class="ttl">Choose your mat</div><div style="width:48px"></div></div>
+  <div class="abs glass" style="z-index:5;left:24px;right:24px;top:128px;height:440px;border-radius:28px" id="room"></div>
+  <div class="abs" style="top:584px;left:24px;right:24px;display:flex;gap:24px;z-index:5" class="lm">
+    <span class="lm" style="display:flex;align-items:center;gap:8px"><i style="width:16px;height:20px;border-radius:5px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)"></i>Free</span>
+    <span class="lm" style="display:flex;align-items:center;gap:8px"><i data-taken style="width:16px;height:20px;border-radius:5px"></i>Taken</span>
+    <span class="lm" style="display:flex;align-items:center;gap:8px"><i style="width:16px;height:20px;border-radius:5px;background:var(--ink)"></i>Yours</span>
+  </div>
+  <div class="abs" style="top:624px;left:24px;right:24px;z-index:5">
+    <div class="tm">Mat 07</div>
+    <div class="bm mut">Second row, one mat from the window</div>
+  </div>
+  <div class="tbtn" style="bottom:104px">Any free mat is fine</div>
+  <div class="cta" style="bottom:40px">Book mat 07</div>
+  <div class="grain"></div><div class="homebar"></div>
+</section>
+
+<!-- ============ 06 · BOOKED (dusk to evening) ============ -->
+<section class="scr night" id="y-booked" style="background:linear-gradient(180deg,#5B3F8E 0%,#8A5BA8 40%,#D58BB3 78%,#F6B4BF 100%);color:#fff">
+  <div class="status" data-t="11:24" data-w></div>
+  <div class="appbar"><div class="btn" data-ic="close"></div></div>
+  <svg class="abs" data-sun style="top:72px;left:288px;width:80px;height:80px;z-index:2"></svg>
+  <div class="abs" style="top:128px;left:24px;z-index:5">
+    <div class="ll" style="color:#FFE4EC">Booking confirmed</div>
+    <div class="dm" style="margin-top:4px">see you<br>at dusk</div>
+  </div>
+  <div class="abs paper" id="postcard" style="z-index:5;top:272px;left:24px;width:342px;height:344px;border-radius:24px;color:var(--ink);
+       background:linear-gradient(160deg,#FFF0F5 0%,#FADDEA 100%);
+       box-shadow:0 32px 48px -20px rgba(40,10,60,.55),inset 0 0 0 1px rgba(255,255,255,.7)">
+    <div class="ls mut" style="position:absolute;top:24px;left:24px">Your mat</div>
+    <div class="hm" style="position:absolute;top:44px;left:24px">slow flow</div>
+    <div class="bm mut" style="position:absolute;top:84px;left:24px">Sat 14 Azar · 16:30–17:30</div>
+    <div class="bm mut" style="position:absolute;top:104px;left:24px">with Neda Rahimi</div>
+    <div style="position:absolute;top:24px;right:24px;width:88px;height:108px;padding:6px;background:#fff;
+         -webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 8px) calc(100% - 8px) no-repeat,radial-gradient(circle at 4px 4px,transparent 2.6px,#000 3px) -4px -4px/8px 8px;
+         filter:drop-shadow(0 2px 3px rgba(74,52,120,.2))">
+      <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:2px;background:linear-gradient(180deg,#F7A9C4,#B9A2EE)">
+        <svg viewBox="0 0 84 104" width="76" height="96" style="position:absolute;inset:0" data-stamp></svg>
+      </div>
+    </div>
+    <svg style="position:absolute;top:128px;left:176px;width:104px;height:40px;transform:rotate(-8deg);opacity:.75" viewBox="0 0 104 40">
+      <rect x="2" y="2" width="70" height="36" rx="18" fill="none" stroke="#6A3E7E" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text x="37" y="19" text-anchor="middle" font-family="Pally" font-weight="700" font-size="10" fill="#6A3E7E">whoami</text>
+      <text x="37" y="30" text-anchor="middle" font-family="General Sans" font-weight="600" font-size="7" letter-spacing="1.2" fill="#6A3E7E">NIAVARAN</text>
+      <path d="M76 14q5 -3 9 0t9 0M76 26q5 -3 9 0t9 0" fill="none" stroke="#6A3E7E" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <div style="position:absolute;top:176px;left:24px;right:24px;border-top:1.5px dashed rgba(42,33,72,.22)"></div>
+    <div style="position:absolute;top:200px;left:24px;width:120px;height:120px;border-radius:16px;background:#fff;padding:12px">
+      <svg id="qr" viewBox="0 0 21 21" width="96" height="96"></svg>
+    </div>
+    <div style="position:absolute;top:196px;left:168px;right:24px">
+      <div class="ls mut">Mat</div>
+      <div class="dl">07</div>
+      <div class="lm mut" style="margin-top:4px">Room Sarv<br>Show this at the desk</div>
+    </div>
+  </div>
+  <div class="abs lm c" style="top:640px;left:24px;right:24px;z-index:5;color:#3A1F4F">Free to cancel until 12:30 today</div>
+  <div class="cta peach" style="bottom:104px">Add to calendar</div>
+  <div class="tbtn" style="bottom:40px;color:var(--ink)">Get directions</div>
+  <div class="grain"></div><div class="homebar"></div>
+</section>
+
+<!-- ============ 07 · ADD TO CALENDAR (sheet) ============ -->
+<section class="scr night" id="y-cal" style="background:linear-gradient(180deg,#5B3F8E 0%,#8A5BA8 40%,#D58BB3 78%,#F6B4BF 100%);color:#fff">
+  <div class="status" data-t="11:24" data-w></div>
+  <div class="appbar"><div class="btn" data-ic="close"></div></div>
+  <svg class="abs" data-sun style="top:72px;left:288px;width:80px;height:80px;z-index:2"></svg>
+  <div class="abs" style="top:128px;left:24px;z-index:5"><div class="ll" style="color:#FFE4EC">Booking confirmed</div><div class="dm" style="margin-top:4px">see you<br>at dusk</div></div>
+  <div class="abs" style="z-index:5;top:264px;left:24px;width:342px;height:344px;border-radius:24px;background:linear-gradient(160deg,#FFF0F5 0%,#FADDEA 100%)"></div>
+  <div class="sheetbg"></div>
+  <div class="sheet" style="height:452px;color:var(--ink)">
+    <div class="hd"></div>
+    <div class="hs">add it to your calendar</div>
+    <div class="row" style="margin-top:16px;gap:16px">
+      <div style="width:64px;height:72px;border-radius:16px;background:linear-gradient(180deg,#F6A9C6,#C9AFEB);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none">
+        <span class="ls">Sat</span><span class="tl" style="line-height:28px">14</span><span class="lm">Azar</span></div>
+      <div><div class="tm">Slow flow at whoami</div><div class="bm mut">16:30–17:30 · Room Sarv</div><div class="bm mut">12 Golestan St, Niavaran</div></div>
+    </div>
+    <div class="div" style="margin:16px 0"></div>
+    <div class="row" style="height:56px"><div style="flex:1"><div class="ll">Remind me 2 hours before</div><div class="lm mut">Enough time to cross town at rush hour</div></div><div class="sw"></div></div>
+    <div class="row" style="height:56px;margin-top:4px"><div style="flex:1"><div class="ll">Add the cancel-by time</div><div class="lm mut">An alert at 12:00, before free cancel ends</div></div><div class="sw off"></div></div>
+    <div class="lm mut" style="margin-top:12px">Your phone calendar will show Saturday 5 December.</div>
+    <div class="cta" style="bottom:40px">Add to calendar</div>
+  </div>
+  <div class="homebar" style="background:var(--ink)"></div>
+</section>
+
+<!-- ============ 08 · MEMBERSHIP (soft morning) ============ -->
+<section class="scr" id="y-pack" style="background:linear-gradient(180deg,#D7CCF7 0%,#EAD3F1 45%,#F9DAE2 100%)">
+  <div class="status" data-t="11:30"></div>
+  <div class="appbar"><div class="btn" data-ic="back"></div><div class="ttl">Membership</div><div style="width:48px"></div></div>
+  <div class="abs glass" style="z-index:5;left:24px;right:24px;top:128px;height:168px;padding:20px 20px 16px;overflow:hidden">
+    <svg class="abs" style="right:-24px;top:-12px;width:150px;height:72px;opacity:.9"><use href="#cloud" fill="url(#gCloud)"/></svg>
+    <div class="ls mut" style="position:relative">Your pack</div>
+    <div class="hm" style="position:relative;margin-top:4px">10-class pack</div>
+    <div style="display:flex;gap:6px;margin-top:16px" data-moons="3/10" data-size="24"></div>
+    <div class="bm mut" style="margin-top:12px">3 classes left · use them by 30 Dey</div>
+  </div>
+  <div class="abs ll" style="top:320px;left:24px;z-index:5">Top up</div>
+  <div class="abs" style="top:352px;left:24px;right:24px;display:flex;flex-direction:column;gap:12px;z-index:5" id="packs"></div>
+  <div class="abs bm mut" style="top:648px;left:24px;right:24px;z-index:5">Travelling or ill? Ask the desk to pause your pack for up to 2 weeks.</div>
+  <div class="cta" style="bottom:40px">Pay 3,900,000 toman</div>
+  <div class="grain"></div><div class="homebar"></div>
+</section>
+
+<!-- ============ 09 · YOU / PROGRESS (night) ============ -->
+<section class="scr night" id="y-you" style="background:linear-gradient(180deg,#1F1A4E 0%,#2F2770 45%,#463A92 80%,#5A4AA6 100%);color:#fff">
+  <div class="status" data-t="21:30" data-w></div>
+  <div id="starsYou"></div>
+  <div class="abs" style="top:56px;left:24px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:5"><div class="ds">you</div><div class="btn" data-ic="gear"></div></div>
+  <div class="abs row" style="top:120px;left:24px;z-index:5;gap:12px">
+    <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#FFE3D6,#F7B9CF);display:grid;place-items:center;color:var(--ink)" class="tm">N</div>
+    <div><div class="tm">Nilou Karimi</div><div class="lm mut">Practising with us since Mehr</div></div>
+  </div>
+  <div class="abs glass" style="z-index:5;left:24px;right:24px;top:192px;height:296px;padding:20px">
+    <div class="ls mut">This autumn</div>
+    <div class="row" style="align-items:flex-end;gap:8px;margin-top:4px"><span class="dl">23</span><span class="bl" style="padding-bottom:10px">classes, one star each</span></div>
+    <svg class="abs" id="constel" style="left:0;top:104px;width:342px;height:184px" viewBox="0 0 342 184"></svg>
+  </div>
+  <div class="abs hs" style="top:512px;left:24px;right:24px;z-index:5">no streaks here. a quiet week is part of the practice too.</div>
+  <div class="abs" style="top:600px;left:24px;right:24px;display:flex;gap:12px;z-index:5">
+    <div class="glass" style="flex:1;height:72px;padding:12px 16px;border-radius:20px"><div class="lm mut">Your hour</div><div class="tm">Dusk</div></div>
+    <div class="glass" style="flex:1;height:72px;padding:12px 16px;border-radius:20px"><div class="lm mut">Most often with</div><div class="tm">Neda</div></div>
+  </div>
+  <nav class="nav" data-nav="3"></nav>
+  <div class="grain"></div><div class="homebar"></div>
+</section>
+
+<!-- ============ 10 · TEACHER (dusk) ============ -->
+<section class="scr" id="y-teacher" style="background:linear-gradient(180deg,#FBC9D3 0%,#EEBCDD 40%,#D6B8EC 100%)">
+  <div class="status" data-t="11:40"></div>
+  <div class="appbar"><div class="btn" data-ic="back"></div><div class="btn" data-ic="share"></div></div>
+  <div class="outl arch" style="top:112px;left:119px;width:168px;height:200px;z-index:1"></div>
+  <div class="abs arch" style="top:104px;left:111px;width:168px;height:200px;overflow:hidden;z-index:2;box-shadow:0 20px 40px -16px rgba(90,50,130,.4)">
+    <img src="photos/1593164842264-854604db2260.jpg" style="width:100%;height:100%;object-fit:cover;object-position:60% 30%">
+  </div>
+  <svg class="abs" style="top:132px;left:312px;width:14px;height:14px;z-index:3"><use href="#sparkle" fill="#fff"/></svg>
+  <svg class="abs" style="top:260px;left:24px;width:112px;height:54px;z-index:4;filter:url(#soft)"><use href="#cloud" fill="url(#gCloudPeach)"/></svg>
+  <div class="abs c" style="top:328px;left:24px;right:24px;z-index:5">
+    <div class="hm">Neda Rahimi</div>
+    <div class="bm mut" style="margin-top:4px">Yin and slow flow · at whoami since 1399</div>
+    <div style="display:flex;justify-content:center;gap:8px;margin-top:16px"><span class="chip">Yin</span><span class="chip">Slow flow</span><span class="chip">Breathwork</span></div>
+  </div>
+  <div class="abs hs c" style="top:464px;left:32px;right:32px;z-index:5">“i teach slowly on purpose. come as you are.”</div>
+  <div class="abs ll" style="top:552px;left:24px;z-index:5">Next with Neda</div>
+  <div class="abs glass" style="z-index:5;left:24px;right:24px;top:584px;padding:0 16px">
+    <div class="row" style="height:64px"><div class="tm" style="width:48px">16:30</div><div style="flex:1"><div class="ll">Slow flow</div><div class="lm mut">Today · Room Sarv</div></div><span class="lm" style="display:flex;align-items:center;gap:4px"><svg class="i" style="width:16px;height:16px;stroke-width:2.2"><use href="#i-check"/></svg>Booked</span></div>
+    <div class="div"></div>
+    <div class="row" style="height:64px"><div class="tm" style="width:48px">19:30</div><div style="flex:1"><div class="ll">Yin &amp; stillness</div><div class="lm mut">Today · Room Sarv</div></div><span class="lm mut">Full · waitlist</span></div>
+  </div>
+  <div class="cta soft" style="bottom:40px"><svg class="i"><use href="#i-bell"/></svg>Tell me when Neda adds a class</div>
+  <div class="grain"></div><div class="homebar"></div>
+</section>
+
+<!-- ============ 11 · CANCEL (sheet over booked detail) ============ -->
+<section class="scr" id="y-cancel" style="background:linear-gradient(180deg,#FBC2CF 0%,#EDB6DC 35%,#D3B3E9 65%,#C2AEEC 100%)">
+  <div class="status" data-t="10:05"></div>
+  <div class="appbar"><div class="btn" data-ic="back"></div><div class="btn" data-ic="share"></div></div>
+  <div class="abs arch" style="top:112px;left:91px;width:200px;height:240px;overflow:hidden;z-index:2"><img src="photos/1593164842249-d74fc06dae05.jpg" style="width:100%;height:100%;object-fit:cover;object-position:62% 100%"></div>
+  <div class="abs c" style="top:384px;left:24px;right:24px;z-index:5"><div class="ls mut">Dusk class · 60 min · All levels</div><div class="dm" style="margin-top:4px">slow flow</div></div>
+  <div class="sheetbg"></div>
+  <div class="sheet" style="height:476px">
+    <div class="hd"></div>
+    <div class="hm">cancel your mat?</div>
+    <div class="bl" style="margin-top:12px">It's free until 12:30 today. The class goes back into your pack.</div>
+    <div class="glass row" style="margin-top:16px;padding:12px 16px;gap:12px;border-radius:16px;background:#F1EAFB;box-shadow:none">
+      <svg class="i" style="flex:none"><use href="#i-heart"/></svg>
+      <div class="bm">Mat 07 goes to the first person on the waitlist.</div>
+    </div>
+    <div class="bm mut" style="margin-top:16px">After 12:30 the class still counts, but cancelling still frees the mat for someone else.</div>
+    <div class="cta" style="bottom:104px">Keep my mat</div>
+    <div class="cta line" style="bottom:40px">Cancel my mat</div>
+  </div>
+  <div class="homebar" style="background:var(--ink)"></div>
+</section>
+
+<!-- ============ 12 · WAITLIST (night class) ============ -->
+<section class="scr night" id="y-wait" style="background:linear-gradient(180deg,#221C52 0%,#352C78 45%,#5A4BA6 80%,#7D67C0 100%);color:#fff">
+  <div class="status" data-t="11:41" data-w></div>
+  <div id="starsWait"></div>
+  <div class="appbar"><div class="btn" data-ic="back"></div><div class="btn" data-ic="share"></div></div>
+  <div class="outl arch" style="top:120px;left:99px;width:200px;height:240px;z-index:1;border-color:rgba(255,255,255,.6)"></div>
+  <div class="abs arch" style="top:112px;left:91px;width:200px;height:240px;overflow:hidden;z-index:2;box-shadow:0 20px 40px -16px rgba(5,3,30,.6)">
+    <img src="photos/1713201509882-e514071fec1a.jpg" style="width:100%;height:100%;object-fit:cover;object-position:52% 40%;filter:saturate(.8) brightness(.92)">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(53,44,120,.0) 40%,rgba(53,44,120,.45))"></div>
+  </div>
+  <svg class="abs" data-moon style="top:120px;left:28px;width:72px;height:72px;z-index:3"></svg>
+  <svg class="abs" style="top:316px;left:232px;width:144px;height:69px;z-index:4"><use href="#cloud" fill="url(#gCloudNight)" opacity=".8"/></svg>
+  <div class="abs c" style="top:384px;left:24px;right:24px;z-index:5">
+    <div class="ls mut">Night class · 75 min · All levels</div>
+    <div class="dm" style="margin-top:4px">yin &amp; stillness</div>
+    <div style="display:flex;justify-content:center;gap:8px;margin-top:12px"><span class="chip">Sat 14 Azar · 19:30</span><span class="chip">Full · 14 of 14</span></div>
+  </div>
+  <div class="abs glass" style="z-index:5;left:24px;right:24px;top:536px;padding:16px">
+    <div class="row" style="gap:12px">
+      <div style="display:flex">
+        <span style="width:32px;height:32px;border-radius:50%;background:#B9A2EE;box-shadow:0 0 0 2px #3C3280"></span>
+        <span style="width:32px;height:32px;border-radius:50%;margin-left:-8px;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 0 0 2px #3C3280" class="lm">you</span>
+      </div>
+      <div class="tm">You'd be 2nd in line</div>
+    </div>
+    <div class="bm" style="margin-top:12px;color:#fff">If a mat opens before 17:30, it's yours automatically and we'll message you. If not, nothing is taken from your pack.</div>
+  </div>
+  <div class="cta peach" style="bottom:40px">Join the waitlist</div>
+  <div class="grain"></div><div class="homebar"></div>
+</section>
+
+<!-- ============ 13 · EMPTY: FRIDAY (twilight) ============ -->
+<section class="scr" id="y-empty" style="background:linear-gradient(180deg,#B9B4EE 0%,#CDBBEE 40%,#E7C3E3 75%,#F5CFDA 100%)">
+  <div class="status" data-t="09:10"></div>
+  <div class="abs" style="top:56px;left:24px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:5"><div class="ds">classes</div><div class="btn" data-ic="filter"></div></div>
+  <div class="abs lm mut" style="top:112px;left:24px;z-index:5">Azar 1405 · December 2026</div>
+  <div class="abs" data-week="6" style="top:136px;left:24px;right:24px;z-index:5"></div>
+  <svg class="abs" data-moon style="top:264px;left:131px;width:128px;height:128px;z-index:3"></svg>
+  <svg class="abs" style="top:356px;left:56px;width:184px;height:88px;z-index:4;filter:url(#soft)"><use href="#cloud" fill="url(#gCloud)"/></svg>
+  <svg class="abs" style="top:372px;left:192px;width:152px;height:73px;z-index:4;filter:url(#soft)"><use href="#cloud" fill="url(#gCloudPeach)"/></svg>
+  <svg class="abs" style="top:268px;left:96px;width:12px;height:12px;z-index:4"><use href="#sparkle" fill="#fff"/></svg>
+  <svg class="abs" style="top:300px;left:288px;width:16px;height:16px;z-index:4"><use href="#sparkle" fill="#fff"/></svg>
+  <div class="abs c" style="top:472px;left:32px;right:32px;z-index:5">
+    <div class="hm">the studio rests on fridays</div>
+    <div class="bm mut" style="margin-top:8px">Classes start again on Saturday 21 Azar at 07:00.</div>
+  </div>
+  <div class="cta" style="top:600px;bottom:auto">See Saturday</div>
+  <div class="cta soft" style="top:672px;bottom:auto"><svg class="i"><use href="#i-lotus"/></svg>Breathe at home · 3 min</div>
+  <nav class="nav" data-nav="1"></nav>
+  <div class="grain"></div><div class="homebar"></div>
+</section>
+
+<!-- ============ 14 · NOTIFICATIONS (lock screen, night) ============ -->
+<section class="scr night" id="y-notif" style="background:linear-gradient(180deg,#1C1747 0%,#2E2670 50%,#5B4AA6 85%,#8C6FC2 100%);color:#fff">
+  <div class="status" data-t="" data-w></div>
+  <div id="starsNotif"></div>
+  <svg class="abs" data-moon style="top:64px;left:296px;width:64px;height:64px;z-index:2"></svg>
+  <div class="abs c" style="top:88px;left:0;right:0;z-index:5">
+    <div class="bl">Friday 13 Azar</div>
+    <div style="font:600 88px/96px 'General Sans';letter-spacing:-2px">21:40</div>
+  </div>
+  <div class="abs" style="top:296px;left:12px;right:12px;display:flex;flex-direction:column;gap:8px;z-index:5" id="notifs"></div>
+  <div class="abs btn" style="z-index:6;left:40px;bottom:48px;width:52px;height:52px;background:rgba(10,8,40,.35)"><svg class="i"><path d="M9 3h6l-1 6h-4z"/><path d="M10 9h4v10a2 2 0 0 1-4 0z"/></svg></div>
+  <div class="abs btn" style="z-index:6;right:40px;bottom:48px;width:52px;height:52px;background:rgba(10,8,40,.35)"><svg class="i"><rect x="3.5" y="7" width="17" height="12" rx="3"/><circle cx="12" cy="13" r="3.2"/><path d="M9 7l1.2-2h3.6L15 7"/></svg></div>
+  <svg class="abs" style="top:700px;left:-40px;width:220px;height:106px;z-index:3"><use href="#cloud" fill="url(#gCloudNight)" opacity=".45"/></svg>
+  <svg class="abs" style="top:720px;left:236px;width:184px;height:88px;z-index:3"><use href="#cloud" fill="url(#gCloudNight)" opacity=".35"/></svg>
+  <div class="grain"></div><div class="homebar"></div>
+</section>
+
+<!-- ============ 15 · BREATHE (twilight) ============ -->
+<section class="scr" id="y-breathe" style="background:linear-gradient(180deg,#BBAAF0 0%,#D8B8EC 35%,#F6C3D9 70%,#FFD5C9 100%)">
+  <div class="status" data-t="21:05"></div>
+  <div id="starsBreathe"></div>
+  <div class="appbar"><div class="btn" data-ic="close"></div><div class="c"><div class="ttl">Evening breath</div><div class="lm mut">3 min · 4 in, 6 out</div></div><div class="btn" data-ic="sound"></div></div>
+  <svg class="abs" id="lotus" style="top:168px;left:35px;width:320px;height:272px;z-index:3" viewBox="-160 -232 320 272"></svg>
+  <svg class="abs" style="top:392px;left:-16px;width:232px;height:112px;z-index:4;filter:url(#soft)"><use href="#cloud" fill="url(#gCloudPeach)"/></svg>
+  <svg class="abs" style="top:408px;left:184px;width:224px;height:108px;z-index:4;filter:url(#soft)"><use href="#cloud" fill="url(#gCloudPeach)"/></svg>
+  <div class="abs c" style="top:536px;left:0;right:0;z-index:5">
+    <div class="dl">4</div>
+    <div class="tl" style="margin-top:4px">breathe in</div>
+  </div>
+  <div class="abs c" style="top:680px;left:0;right:0;z-index:5">
+    <div style="display:flex;justify-content:center;gap:5px" id="petals"></div>
+    <div class="lm mut" style="margin-top:8px">Breath 3 of 18</div>
+  </div>
+  <div class="abs btn" style="z-index:6;bottom:32px;left:163px;width:64px;height:64px;background:var(--ink);color:#fff;box-shadow:0 12px 24px -8px rgba(42,33,72,.55)"><svg class="i" viewBox="0 0 24 24" style="stroke-width:2"><path d="M9 6v12M15 6v12"/></svg></div>
+  <div class="grain"></div><div class="homebar"></div>
+</section>
+
+<!-- ============ 16 · TODAY, Persian locale (RTL) ============ -->
+<section class="scr" id="y-fa-today" dir="rtl" style="background:linear-gradient(180deg,#CFC5F6 0%,#E9CBEC 38%,#FBD0DA 68%,#FFD8C8 100%)">
+  <div class="status" data-t="۰۷:۱۲" dir="ltr" style="font:700 16px/20px Ravagh"></div>
+  <div class="appbar" dir="rtl">
+    <div class="wm" dir="ltr"><svg class="cl"><use href="#cloud" fill="url(#gCloud)"/></svg>whoam<span style="position:relative">ı<svg class="sp"><use href="#sparkle" fill="#E7739B"/></svg></span></div>
+    <div style="display:flex;gap:8px"><div class="btn" data-ic="bell"></div><div class="btn" style="background:linear-gradient(145deg,#FFE3D6,#F7B9CF)"><span class="fa" style="font:700 18px/24px Ravagh">ن</span></div></div>
+  </div>
+  <div class="abs fa" style="top:124px;right:24px;z-index:5;text-align:right">
+    <div style="font:500 14px/24px Ravagh" class="mut">شنبه، ۱۴ آذر</div>
+    <div style="font:700 32px/48px Ravagh;margin-top:4px">صبح بخیر،<br>نیلو</div>
+  </div>
+  <svg class="abs" data-sun style="top:228px;left:24px;width:96px;height:96px;z-index:1"></svg>
+  <svg class="abs" style="top:268px;left:24px;width:342px;height:216px;z-index:3;filter:drop-shadow(0 16px 24px rgba(120,70,140,.18))" viewBox="0 0 342 216">
+    <g clip-path="url(#cpCloud)"><image href="photos/1713201673819-122ab540f947.jpg" x="0" y="-40" width="342" height="300" preserveAspectRatio="xMidYMid slice"/></g>
+  </svg>
+  <svg class="abs" data-hills="dawn" style="left:0;bottom:0;width:390px;height:300px;z-index:1"></svg>
+  <div class="abs glass fa" style="z-index:6;left:24px;right:24px;top:508px;height:104px;padding:16px;display:flex;align-items:center;gap:16px">
+    <div class="arch" style="position:relative;width:56px;height:72px;flex:none;overflow:hidden;background:linear-gradient(180deg,#F6A9C6,#C9AFEB)">
+      <svg style="position:absolute;left:10px;top:30px;width:36px;height:36px" data-sun></svg>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:16px;background:#E7A3C9;border-radius:50% 50% 0 0/100% 100% 0 0"></div>
+    </div>
+    <div style="flex:1">
+      <div class="mut" style="font:500 12px/20px Ravagh;display:flex;align-items:center;gap:4px"><svg class="i" style="width:16px;height:16px;stroke-width:2.2"><use href="#i-check"/></svg>رزرو شده · امروز عصر</div>
+      <div style="font:700 16px/28px Ravagh">اسلو فلو · ۱۶:۳۰</div>
+      <div class="mut" style="font:500 14px/22px Ravagh">مت ۷ · سالن سرو</div>
+    </div>
+    <div class="btn" style="background:var(--ink);color:#fff" data-ic="arrow" data-flip></div>
+  </div>
+  <div class="abs glass fa" style="z-index:6;left:24px;right:24px;top:624px;height:64px;padding:0 16px 0 8px;display:flex;align-items:center;gap:12px;border-radius:20px">
+    <div style="display:flex;gap:4px" data-moons="3/3" data-size="16"></div>
+    <div style="flex:1;font:700 14px/22px Ravagh">۳ جلسه از بسته‌تان مانده</div>
+    <div style="font:700 15px/24px Ravagh;height:48px;display:flex;align-items:center;padding:0 8px">تمدید</div>
+  </div>
+  <nav class="nav" data-nav="0" data-fa></nav>
+  <div class="grain"></div><div class="homebar"></div>
+</section>
+
+<!-- ============ 17 · CLASS DETAIL, Persian locale (RTL) ============ -->
+<section class="scr" id="y-fa-detail" dir="rtl" style="background:linear-gradient(180deg,#FBC2CF 0%,#EDB6DC 35%,#D3B3E9 65%,#C2AEEC 100%)">
+  <div class="status" data-t="۱۱:۲۲" dir="ltr" style="font:700 16px/20px Ravagh"></div>
+  <div class="appbar"><div class="btn" data-ic="back" data-flip></div><div class="btn" data-ic="share"></div></div>
+  <div class="outl arch" style="top:120px;left:83px;width:200px;height:240px;z-index:1"></div>
+  <div class="abs arch" style="top:112px;left:99px;width:200px;height:240px;overflow:hidden;z-index:2;box-shadow:0 20px 40px -16px rgba(90,50,130,.4)">
+    <img src="photos/1593164842249-d74fc06dae05.jpg" style="width:100%;height:100%;object-fit:cover;object-position:62% 100%">
+  </div>
+  <svg class="abs" data-sun style="top:252px;left:290px;width:64px;height:64px;z-index:1"></svg>
+  <svg class="abs" style="top:300px;left:14px;width:144px;height:69px;z-index:4;filter:url(#soft)"><use href="#cloud" fill="url(#gCloudPeach)"/></svg>
+  <svg class="abs" style="top:316px;left:262px;width:104px;height:50px;z-index:4;filter:url(#soft)"><use href="#cloud" fill="url(#gCloudPeach)"/></svg>
+  <div class="abs c fa" style="top:380px;left:24px;right:24px;z-index:5">
+    <div class="mut" style="font:500 12px/20px Ravagh">کلاس غروب · ۶۰ دقیقه · همه‌ی سطح‌ها</div>
+    <div style="font:700 40px/56px Ravagh;margin-top:2px">اسلو فلو</div>
+    <div style="display:flex;justify-content:center;gap:8px;margin-top:8px">
+      <span class="chip" style="font:500 13px/20px Ravagh"><svg class="i"><use href="#i-cal"/></svg>شنبه ۱۴ آذر · ۱۶:۳۰</span>
+      <span class="chip" style="font:500 13px/20px Ravagh"><svg class="i"><use href="#i-pin"/></svg>سالن سرو</span>
+    </div>
+  </div>
+  <div class="abs glass fa" style="z-index:5;left:24px;right:24px;top:532px;padding:16px 16px 8px">
+    <div style="font:500 14px/24px Ravagh">حرکت‌های آرام، نفس‌های بلند، بی‌عجله. فرودی نرم بعد از یک روز شلوغ، و کلاس خوبی برای شروع اگر تازه‌کارید.</div>
+    <div class="div" style="margin:12px 0 4px"></div>
+    <div class="row" style="gap:12px;height:56px">
+      <span style="width:40px;height:40px;border-radius:50%;flex:none;background:url(photos/1593164842264-854604db2260.jpg) 60% 33%/400% auto"></span>
+      <div style="flex:1"><div style="font:700 14px/22px Ravagh">ندا رحیمی</div><div class="mut" style="font:500 12px/20px Ravagh">یین و اسلو فلو</div></div>
+      <div style="font:700 14px/22px Ravagh;display:flex;align-items:center;gap:2px;height:48px">پروفایل<svg class="i" style="width:20px;height:20px;transform:scaleX(-1)"><use href="#i-chev"/></svg></div>
+    </div>
+  </div>
+  <div class="abs c fa mut" style="left:24px;right:24px;bottom:108px;z-index:5;font:500 12px/20px Ravagh">۱ جلسه از ۳ جلسه‌ی بسته‌تان · لغو رایگان تا ساعت ۱۲:۳۰</div>
+  <div class="cta fa" style="bottom:40px;font:700 16px/24px Ravagh">انتخاب مت<svg width="8" height="8"><use href="#sparkle" fill="#FFD8C8"/></svg><span style="color:#FFD8C8">۴ مت خالی</span></div>
+  <div class="grain"></div><div class="homebar"></div>
+</section>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M10 7l5 5-5 5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M6 12v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="4"/><path d="M8 3v4M16 3v4M4 10h16"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M5 10v4h3l5 4V6L8 10z"/><path d="M16.5 9.5a4 4 0 0 1 0 5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19s-7-4.4-7-9.5A3.8 3.8 0 0 1 12 7a3.8 3.8 0 0 1 7 2.5C19 14.6 12 19 12 19z"/></symbol>
+  <symbol id="i-lotus" viewBox="0 0 24 24"><path d="M12 19c-3.5 0-7-2.5-8-7 3 0 5.5 1.5 8 4 2.5-2.5 5-4 8-4-1 4.5-4.5 7-8 7z"/><path d="M12 15.5c-1.8-1.6-2.5-3.8-2.5-5.5S10.5 6 12 4.5c1.5 1.5 2.5 3.5 2.5 5.5s-.7 3.9-2.5 5.5z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.5 3.8-5.2 7-5.2s5.8 1.7 7 5.2"/></symbol>
+</defs></svg>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+// status bar
+$$('[data-t]').forEach(el=>{const w=el.hasAttribute('data-w')||el.closest('.night');const c=w?'#fff':'#2A2148';
+  el.style.color=c;
+  el.innerHTML=`<span>${el.dataset.t}</span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="${c}"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="${c}"/><rect x="10" y="3" width="3" height="9" rx="1" fill="${c}"/><rect x="15" y="0" width="3" height="12" rx="1" fill="${c}"/></svg>
+  <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5l2.3-2.6a3.3 3.3 0 00-4.6 0zM3.6 6.8a6.3 6.3 0 018.8 0l1.6-1.8a8.7 8.7 0 00-12 0zM.2 3.4a11.2 11.2 0 0115.6 0L14.2 1.6A13.6 13.6 0 001.8 1.6z" fill="${c}"/></svg>
+  <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="${c}" opacity=".45"/><rect x="2" y="2" width="17" height="9" rx="2" fill="${c}"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="${c}" opacity=".5"/></svg></span>`});
+$$('[data-ic]').forEach(b=>{b.innerHTML=ic(b.dataset.ic);if(b.hasAttribute('data-flip'))b.firstChild.style.transform='scaleX(-1)'});
+
+// sun with a tiny sleepy face
+const sun=`<g>${Array.from({length:12},(_,k)=>{const a=k*30*Math.PI/180;return `<line x1="${Math.cos(a)*40}" y1="${Math.sin(a)*40}" x2="${Math.cos(a)*47}" y2="${Math.sin(a)*47}" stroke="#FFC98A" stroke-width="4" stroke-linecap="round"/>`}).join('')}
+  <circle r="33" fill="url(#gSun)"/>
+  <path d="M-15 -2q5 5 10 0M5 -2q5 5 10 0" fill="none" stroke="#8C4A3A" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="-18" cy="8" r="5" fill="#FF8FAE" opacity=".55"/><circle cx="18" cy="8" r="5" fill="#FF8FAE" opacity=".55"/>
+  <path d="M-4 9q4 4 8 0" fill="none" stroke="#8C4A3A" stroke-width="2.2" stroke-linecap="round"/></g>`;
+$$('[data-sun]').forEach(s=>{s.setAttribute('viewBox','-52 -52 104 104');s.innerHTML=sun});
+let mid=0;
+function moon(face=true){const id='mm'+(mid++);return `<defs><mask id="${id}"><circle r="34" fill="#fff"/><circle cx="18" cy="-14" r="30" fill="#000"/></mask></defs>
+  <g mask="url(#${id})"><circle r="34" fill="url(#gMoon)"/></g>
+  ${face?`<path d="M-24 2q4 4 9 1" fill="none" stroke="#9A6A3A" stroke-width="2.2" stroke-linecap="round"/><circle cx="-17" cy="13" r="4.5" fill="#FF9DB5" opacity=".6"/>`:''}`}
+$$('[data-moon]').forEach(s=>{s.setAttribute('viewBox','-44 -44 88 88');s.innerHTML=moon()});
+
+// hills
+const hillSets={dawn:[['#D8C6F5','#C6B2EE','M0 70C70 30 140 38 210 62S340 44 390 22V200H0Z'],['#F7C3D8','#EFA9C6','M0 112C60 90 120 82 190 104S320 126 390 92V200H0Z'],['#FFD3C3','#FDBBB4','M0 150C90 132 170 138 250 152S350 156 390 144V200H0Z']]};
+let hid=0;$$('[data-hills]').forEach(s=>{const set=hillSets[s.dataset.hills];const h=s.getBoundingClientRect().height||200;s.setAttribute('viewBox','0 0 390 200');s.setAttribute('preserveAspectRatio','none');
+  s.innerHTML='<defs>'+set.map((x,k)=>`<linearGradient id="hl${hid}_${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${x[0]}"/><stop offset="1" stop-color="${x[1]}"/></linearGradient>`).join('')+'</defs>'+set.map((x,k)=>`<path d="${x[2]}" fill="url(#hl${hid}_${k})"/>`).join('');hid++});
+
+// nav (labelled tabs)
+const navItems=[['today','Today','امروز','home'],['classes','Classes','کلاس‌ها','cal'],['breathe','Breathe','تنفس','lotus'],['you','You','من','user']];
+$$('[data-nav]').forEach(n=>{const on=+n.dataset.nav,fa=n.hasAttribute('data-fa');n.innerHTML=navItems.map(([k,l,lf,i],j)=>`<div class="it ${j===on?'on':''}">${j===on?'<span class="pill"></span>':''}${ic(i)}<span class="lb" ${fa?'style="font:500 12px/18px Ravagh"':''}>${fa?lf:l}</span></div>`).join('')});
+
+// moons (pack): full = classes left
+$$('[data-moons]').forEach(el=>{const [left,tot]=el.dataset.moons.split('/').map(Number),s=+el.dataset.size;
+  el.innerHTML=Array.from({length:tot},(_,k)=>k<left?`<svg width="${s}" height="${s}" viewBox="-36 -36 72 72"><circle r="30" fill="url(#gMoon)" stroke="#E2B85F" stroke-width="3"/></svg>`
+    :`<svg width="${s}" height="${s}" viewBox="-36 -36 72 72"><circle r="28" fill="none" stroke="#6E6390" stroke-width="5" stroke-dasharray="7 7"/></svg>`).join('')});
+
+// steps (onboarding petals)
+$$('[data-steps]').forEach(el=>{const [c,t]=el.dataset.steps.split('/').map(Number);el.innerHTML=Array.from({length:t},(_,k)=>`<svg width="12" height="16" viewBox="-6 -16 12 16"><path d="M0 0C-6 -5 -5 -12 0 -16C5 -12 6 -5 0 0Z" fill="${k<=c?'#2A2148':'rgba(42,33,72,.25)'}"/></svg>`).join('')});
+
+// onboarding arches
+(function(){const a=[['dawn','06:30–09:00','linear-gradient(180deg,#CBBEF5,#FFD3C3)','sunlow',1],['midday','12:00–14:00','linear-gradient(180deg,#8EC6F5,#CFE6FC)','sun',0],['dusk','16:00–18:00','linear-gradient(180deg,#F6A9C6,#A995E8)','moon',1]];
+  $('#onbArches').innerHTML=a.map(([n,t,g,i,sel])=>`<div style="width:104px;text-align:center">
+   <div style="position:relative;width:104px;height:160px">
+    ${sel?`<div class="outl arch" style="left:6px;top:6px;width:104px;height:160px;border-color:#fff"></div>`:''}
+    <div class="arch" style="position:absolute;inset:0;overflow:hidden;background:${g};box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 12px 24px -12px rgba(74,52,120,.4)${sel?',inset 0 0 0 2px #2A2148':''}">
+      ${i==='moon'?`<svg style="position:absolute;left:28px;top:40px;width:48px;height:48px" viewBox="-44 -44 88 88">${moon()}</svg>`
+       :i==='sun'?`<svg style="position:absolute;left:22px;top:32px;width:60px;height:60px" viewBox="-52 -52 104 104">${sun}</svg>`
+       :`<svg style="position:absolute;left:22px;top:92px;width:60px;height:60px" viewBox="-52 -52 104 104">${sun}</svg><div style="position:absolute;left:0;right:0;bottom:0;height:36px;background:#C9B4F0;border-radius:50% 50% 0 0/80% 80% 0 0"></div>`}
+    </div>
+    ${sel?`<div style="position:absolute;right:-4px;top:-4px;width:28px;height:28px;border-radius:50%;background:#2A2148;color:#fff;display:grid;place-items:center"><svg class="i" style="width:16px;height:16px;stroke-width:2.4"><use href="#i-check"/></svg></div>`:''}
+   </div>
+   <div class="tm" style="margin-top:16px">${n[0].toUpperCase()+n.slice(1)}</div><div class="lm mut">${t}</div></div>`).join('')})();
+$('#onbPace').innerHTML=[['Gentle',1],['Steady',0],['Strong',0]].map(([l,s])=>`<div style="height:48px;padding:0 20px;border-radius:24px;display:flex;align-items:center;gap:8px;font:700 16px/24px Pally;${s?'background:#2A2148;color:#fff':'background:rgba(255,255,255,.6);box-shadow:inset 0 1px 0 #fff'}">${s?`<svg class="i" style="width:18px;height:18px;stroke-width:2.2"><use href="#i-check"/></svg>`:''}${l}</div>`).join('');
+
+// week strip (Saturday-first, Jalali dates)
+$$('[data-week]').forEach(el=>{const sel=+el.dataset.week;const d=[['Sa',14,1],['Su',15,0],['Mo',16,1],['Tu',17,0],['We',18,0],['Th',19,0],['Fr',20,-1]];
+  el.style.display='flex';el.style.justifyContent='space-between';
+  el.innerHTML=d.map(([l,n,m],k)=>`<div style="width:44px;height:68px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;${k===sel?'background:#fff;box-shadow:0 8px 16px -8px rgba(60,80,150,.45)':''}">
+    <span class="lm ${k===sel?'':'mut'}">${l}</span><span class="tm">${n}</span>
+    <span style="height:6px;display:flex;align-items:center">${m===1?'<i style="width:5px;height:5px;border-radius:50%;background:#2A2148"></i>':m===-1?'<span class="lm mut" style="font-size:9px;line-height:6px;letter-spacing:.4px">closed</span>':''}</span></div>`).join('')});
+
+// sun arc (06:00 → 21:00); markers at class times; sun at "now"
+$$('[data-arc]').forEach(s=>{const P=t=>{const x=(1-t)*(1-t)*32+2*t*(1-t)*195+t*t*358,y=(1-t)*(1-t)*306+2*t*(1-t)*166+t*t*306;return[x,y]};
+  const T=h=>(h-6)/15;let day='',night='';for(let k=0;k<=80;k++){const t=k/80,[x,y]=P(t);const seg=(t>=T(6+50/60)&&t<=T(16+55/60));(seg?(day+=(day?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)):0)}
+  const nightPath=(a,b)=>{let d='';for(let k=0;k<=30;k++){const t=a+(b-a)*k/30,[x,y]=P(t);d+=(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return d};
+  const cls=[[7,0],[8.5,0],[12.5,0],[16.5,1],[18,0],[19.5,0]];
+  let g=`<path d="${day}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 8"/>
+  <path d="${nightPath(T(16+55/60),1)}" fill="none" stroke="#7D6BC4" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 8"/>
+  <path d="${nightPath(0,T(6+50/60))}" fill="none" stroke="#7D6BC4" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 8"/>
+  <line x1="24" y1="306" x2="366" y2="306" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>`;
+  cls.forEach(([h,b])=>{const [x,y]=P(T(h));g+=b?`<circle cx="${x}" cy="${y}" r="8" fill="#2A2148"/><use href="#sparkle" x="${x+4}" y="${y-16}" width="10" height="10" fill="#E7739B"/>`:`<circle cx="${x}" cy="${y}" r="5" fill="#fff" stroke="#2A2148" stroke-width="1.5"/>`});
+  const [sx,sy]=P(T(11+20/60));g+=`<g transform="translate(${sx} ${sy}) scale(.34)">${sun}</g>`;
+  const [ux,uy]=P(T(16+55/60));g+=`<text x="${ux-6}" y="${uy+22}" text-anchor="end" font-family="General Sans" font-weight="600" font-size="11" fill="#2A2148">sunset 16:55</text>`;
+  g+=`<text x="24" y="324" font-family="General Sans" font-weight="600" font-size="11" fill="#463C66">06:00</text><text x="366" y="324" text-anchor="end" font-family="General Sans" font-weight="600" font-size="11" fill="#463C66">21:00</text>`;
+  s.innerHTML=g});
+
+// class list
+(function(){const el=$('[data-list]');if(!el)return;
+  const G=[['Morning','sunlow',[['07:00','Sunrise flow','Kian Farahani · Chenar · 60 min','2 left',0],['08:30','Breath & pranayama','Leila Sadr · Sarv · 45 min','8 left',0]]],
+          ['Midday','sun',[['12:30','Yin & breath','Arash Nouri · Chenar · 50 min','5 left',0]]],
+          ['Evening','moon',[['16:30','Slow flow','Neda Rahimi · Sarv · 60 min','Booked',1],['18:00','Strong vinyasa','Kian Farahani · Chenar · 60 min','9 left',0]]]];
+  el.innerHTML=G.map(([g,i,rows])=>`<div class="ls mut" style="height:32px;display:flex;align-items:center;gap:8px">${i==='moon'?`<svg width="14" height="14" viewBox="-44 -44 88 88">${moon(false)}</svg>`:`<svg width="16" height="16" viewBox="-52 -52 104 104">${sun}</svg>`}${g}</div>`+
+    rows.map(([t,n,s,a,b])=>`<div class="row" style="height:72px;gap:12px;${b?'margin:0 -12px;padding:0 12px;border-radius:20px;background:#fff;box-shadow:0 8px 20px -12px rgba(60,80,150,.5)':''}"><div class="tm" style="width:48px">${t}</div><div style="flex:1;min-width:0"><div class="tm">${n}</div><div class="lm mut">${s}</div></div>
+     <div class="lm" style="${b?'display:flex;align-items:center;gap:4px':''}">${b?`<svg class="i" style="width:16px;height:16px;stroke-width:2.2"><use href="#i-check"/></svg>`:''}${a}</div></div>`).join('')).join('')})();
+
+// room plan (mat picker)
+(function(){const r=$('#room');const taken=[1,3,4,6,8,9,10,12,14];const me=7;
+  let h=`<div class="ls mut" style="position:absolute;left:20px;top:20px">Room Sarv · Front</div>
+  <div style="position:absolute;left:111px;top:48px;width:120px;height:40px;border-radius:12px;border:1.5px dashed #6E6390;display:flex;align-items:center;justify-content:center" class="lm">Neda's mat</div>
+  <div style="position:absolute;right:12px;top:104px;bottom:56px;width:8px;border-radius:4px;background:linear-gradient(180deg,#BFE1FB,#E3DCFA)"></div>
+  <div class="ls mut" style="position:absolute;right:-12px;top:248px;transform:rotate(90deg);width:72px;text-align:center">Windows</div>
+  <div class="lm mut" style="position:absolute;left:176px;top:340px;width:120px;height:64px;border-radius:12px;border:1.5px dashed rgba(70,60,102,.45);display:flex;align-items:center;justify-content:center;text-align:center">Blocks and<br>bolsters</div>
+  <div class="lm mut" style="position:absolute;left:20px;bottom:16px;display:flex;align-items:center;gap:6px"><svg class="i" style="width:16px;height:16px;transform:scaleX(-1)"><use href="#i-arrow"/></svg>Door</div>`;
+  let n=1;for(let row=0;row<4;row++)for(let col=0;col<4;col++){if(row===3&&col===3)continue;if(row===3&&col===2){continue}
+    const x=36+col*68,y=112+row*76,id=String(n).padStart(2,'0');const t=taken.includes(n),m=n===me;
+    h+=`<div style="position:absolute;left:${x}px;top:${y}px;width:52px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 16px/24px Pally;
+      ${m?'background:#2A2148;color:#fff;box-shadow:0 8px 16px -6px rgba(42,33,72,.6)':t?'color:transparent':'background:#fff;box-shadow:inset 0 0 0 1.5px #2A2148'}" ${t?'data-taken':''}>${t?'':id}
+      ${m?`<svg style="position:absolute;right:-6px;top:-6px;width:14px;height:14px"><use href="#sparkle" fill="#E7739B"/></svg>`:''}</div>`;n++}
+  r.innerHTML=h;
+  $$('[data-taken]').forEach(e=>{e.style.background='repeating-linear-gradient(135deg,rgba(70,60,102,.22) 0 2px,rgba(70,60,102,.06) 2px 6px)';e.style.boxShadow='inset 0 0 0 1px rgba(70,60,102,.3)'})})();
+
+// packs
+$('#packs').innerHTML=[['Single class','Valid for 2 weeks','450,000',0],['10-class pack','Valid for 3 months · best value','3,900,000',1],['Unlimited month','Up to 2 classes a day','6,500,000',0]].map(([n,s,p,sel])=>`<div class="glass row" style="height:80px;padding:0 16px;gap:12px;border-radius:20px;${sel?'background:#fff;box-shadow:inset 0 0 0 2px #2A2148,0 12px 24px -14px rgba(74,52,120,.5)':''}">
+  <span style="width:24px;height:24px;border-radius:50%;flex:none;${sel?'background:#2A2148;box-shadow:inset 0 0 0 6px #2A2148,inset 0 0 0 12px #fff':'box-shadow:inset 0 0 0 2px #6E6390'}"></span>
+  <div style="flex:1"><div class="tm">${n}</div><div class="lm mut">${s}</div></div><div style="text-align:right"><div class="tm">${p}</div><div class="lm mut">toman</div></div></div>`).join('');
+
+// stars
+function stars(el,n,seed,h,top=48){if(!el)return;let r=seed;const rnd=()=>(r=(r*9301+49297)%233280)/233280;let s='';
+  for(let k=0;k<n;k++){const x=rnd()*390,y=top+rnd()*h,sz=rnd();
+    s+= sz>.86?`<svg class="abs" style="left:${x}px;top:${y}px;width:10px;height:10px;z-index:1"><use href="#sparkle" fill="#FFF4D6"/></svg>`
+      :`<div class="abs" style="left:${x}px;top:${y}px;width:${sz>.5?3:2}px;height:${sz>.5?3:2}px;border-radius:50%;background:#fff;opacity:${.4+sz*.5};z-index:1"></div>`}
+  el.innerHTML=s}
+stars($('#starsWait'),26,3,300);stars($('#starsNotif'),46,17,560);stars($('#starsBreathe'),12,21,180);
+
+// constellation: 23 classes this autumn, joined in date order; the newest glows
+(function(){const s=$('#constel');let r=11;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+  // three small constellations, one per month: Mehr 7, Aban 9, Azar 7 (= 23 stars). The newest star glows.
+  const C=[[60,84,7,'Mehr'],[171,78,9,'Aban'],[282,88,7,'Azar']];let g='';
+  C.forEach(([cx,cy,n,m],ci)=>{const ring=[];for(let i=0;i<n-1;i++){const a=i/(n-1)*Math.PI*2+(rnd()-.5)*.6,rr=30+rnd()*20;ring.push([cx+Math.cos(a)*rr*.9,cy+Math.sin(a)*rr*1.05])}
+    const ctr=[cx+(rnd()-.5)*10,cy+(rnd()-.5)*10];
+    const d='M'+ring.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')+'Z M'+ctr.join(' ')+'L'+ring[1].join(' ');
+    g+=`<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1"/>`;
+    [...ring,ctr].forEach(([x,y],i)=>{const last=ci===2&&i===0;g+=last?`<circle cx="${x}" cy="${y}" r="10" fill="#FFE29A" opacity=".25"/><use href="#sparkle" x="${x-9}" y="${y-9}" width="18" height="18" fill="#FFE29A"/>`:`<circle cx="${x}" cy="${y}" r="${i%3===0?3:2.2}" fill="#fff"/>`});
+    g+=`<text x="${cx}" y="178" text-anchor="middle" font-family="General Sans" font-size="11" font-weight="600" fill="#E4DCFF">${m} · ${n}</text>`});
+  s.innerHTML=g})();
+
+// lock-screen notifications
+$('#notifs').innerHTML=[['now',"You're off the waitlist","Mat 11 is yours for yin & stillness, Saturday 19:30. Can't make it? Cancel free until 17:30."],
+  ['2h ago','Tomorrow at 16:30: slow flow','Mat 07, Room Sarv. Free to cancel until 12:30.'],
+  ['Yesterday','3 classes left in your pack','They’re good until 30 Dey. Top up whenever you like.']].map(([t,h,b],k)=>`<div style="border-radius:24px;padding:14px 16px;display:flex;gap:12px;background:rgba(255,255,255,${k?.16:.24});backdrop-filter:blur(24px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)">
+  <div style="width:40px;height:40px;border-radius:10px;flex:none;background:linear-gradient(180deg,#CFC5F6,#FBD0DA);display:grid;place-items:center"><svg width="20" height="20"><use href="#sparkle" fill="#E7739B"/></svg></div>
+  <div style="flex:1;min-width:0"><div class="row" style="justify-content:space-between"><span class="ll">whoami</span><span class="lm" style="color:#E4DCFF">${t}</span></div><div class="ll" style="margin-top:2px">${h}</div><div class="bm" style="color:#EFE9FF">${b}</div></div></div>`).join('');
+
+// stamp
+$$('[data-stamp]').forEach(s=>s.innerHTML=`<circle cx="62" cy="22" r="9" fill="url(#gSun)"/>
+  <path d="M0 76C20 66 40 68 56 74S76 76 84 70V104H0Z" fill="#E7A3C9"/><path d="M0 88C24 80 48 84 84 82V104H0Z" fill="#F7C9D7"/>
+  ${[-40,0,40].map(a=>`<path transform="translate(42 76) rotate(${a})" d="M0 0C-8 -8 -7 -22 0 -30C7 -22 8 -8 0 0Z" fill="#FFF2F6" stroke="#F09BBB" stroke-width="1"/>`).join('')}
+  <use href="#sparkle" x="12" y="14" width="6" height="6" fill="#fff"/>`);
+
+// check-in code (deterministic pattern)
+$$('#qr').forEach(q=>{let r=42;const rnd=()=>(r=(r*9301+49297)%233280)/233280;let s='';
+  const finder=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" rx="2" fill="#2A2148"/><rect x="${x+1}" y="${y+1}" width="5" height="5" rx="1.4" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" rx="1" fill="#2A2148"/>`;
+  const inF=(i,j)=>(i<8&&j<8)||(i>12&&j<8)||(i<8&&j>12);
+  for(let i=0;i<21;i++)for(let j=0;j<21;j++){if(inF(i,j))continue;if(rnd()>.52)s+=`<circle cx="${i+.5}" cy="${j+.5}" r=".42" fill="#2A2148"/>`}
+  q.innerHTML=finder(0,0)+finder(14,0)+finder(0,14)+s});
+
+// lotus
+(function(){const L=$('#lotus');if(!L)return;let d='<defs>';let g='';let n=0;
+  function petal(a,len,wd,c1,c2){const id='pt'+(n++);d+=`<linearGradient id="${id}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`;
+    g+=`<g transform="rotate(${a})"><path d="M0 0C${-wd} ${-len*.35} ${-wd*.62} ${-len*.82} 0 ${-len}C${wd*.62} ${-len*.82} ${wd} ${-len*.35} 0 0Z" fill="url(#${id})"/>
+      <path d="M0 ${-len*.12}Q${wd*.06} ${-len*.5} 0 ${-len*.86}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/></g>`}
+  g+=`<ellipse cx="0" cy="18" rx="128" ry="18" fill="#9FD9C0" opacity=".9"/><ellipse cx="0" cy="14" rx="112" ry="12" fill="#BDE8D3"/>`;
+  [[-100,118,44],[100,118,44]].forEach(([a,l,w])=>petal(a,l,w,'#F6B7CE','#FFE1EA'));
+  [-66,-33,0,33,66].forEach(a=>petal(a,a===0?196:176,62,'#F2A3C3','#FFE4EC'));
+  [-48,-16,16,48].forEach(a=>petal(a,150,54,'#EE8DB4','#FFD2DF'));
+  [-26,0,26].forEach(a=>petal(a,112,46,'#FFB59F','#FFE6DA'));
+  g+=`<ellipse cx="0" cy="-4" rx="26" ry="8" fill="#FFD27A" opacity=".9"/>`;
+  L.innerHTML=d+'</defs>'+g})();
+$('#petals').innerHTML=Array.from({length:18},(_,k)=>`<svg width="10" height="14" viewBox="-6 -16 12 16"><path d="M0 0C-6 -5 -5 -12 0 -16C5 -12 6 -5 0 0Z" fill="${k<2?'#2A2148':k===2?'#B23A66':'rgba(42,33,72,.25)'}"/></svg>`).join('');
+</script>
+<script>if(location.hash){document.body.style.cssText='padding:0;gap:0;background:none;display:block';$$('.scr').forEach(e=>{if('#'+e.id!==location.hash)e.remove()})}</script>
+</body>
+</html>

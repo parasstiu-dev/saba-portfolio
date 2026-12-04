@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ZOOR: case-study boards</title>
+<!--
+  Case-study boards for ZOOR (gym). Each <section class="bd"> is one image.
+  Render one board: file://…/boards.html#<id> at window = board size, scale 2.
+  Phones come from out/<frame>.png (rendered from screens.html). Dot numerals use the same dm() renderer as screens.html.
+-->
+<style>
+@font-face{font-family:'General Sans';src:url('fonts/GeneralSans-Regular.otf');font-weight:400}
+@font-face{font-family:'General Sans';src:url('fonts/GeneralSans-Medium.otf');font-weight:500}
+@font-face{font-family:'General Sans';src:url('fonts/GeneralSans-Semibold.otf');font-weight:600}
+@font-face{font-family:'Geist Mono';src:url('fonts/GeistMono-Regular.ttf');font-weight:400}
+@font-face{font-family:'Ekraan';src:url('fonts/Ekraan-Bold.otf');font-weight:700}
+@font-face{font-family:'Yekan';src:url('fonts/YekanBakhFaNum-Bold.ttf');font-weight:700}
+:root{--lime:#C8FF2E;--sans:'General Sans',sans-serif;--mono:'Geist Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;display:flex;flex-direction:column;gap:40px;padding:40px;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.bd{position:relative;overflow:hidden;flex:none}
+.abs{position:absolute}
+.row{display:flex;align-items:flex-start;justify-content:center}
+.col{display:flex;flex-direction:column;align-items:center}
+.dev{position:relative;padding:5px;background:#161616;box-shadow:0 0 0 1px #3A3A3A,0 32px 56px -24px rgba(0,0,0,.55)}
+.abs.dev{position:absolute}
+.dev img{display:block}
+.lt .dev{box-shadow:0 0 0 1px #2A2A2A,0 32px 56px -28px rgba(0,0,0,.45)}
+.kick{font:400 13px/16px var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--lime)}
+.lt .kick{color:#000}
+.hd{font:600 40px/48px var(--sans);letter-spacing:-.8px;color:#fff;margin-top:12px}
+.lt .hd{color:#000}
+.lab{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:20px;text-align:center}
+.lab b{font:600 16px/24px var(--sans);color:#fff}
+.lab span{font:400 14px/20px var(--sans);color:#A3A3A3}
+.lt .lab b{color:#000}.lt .lab span{color:#5E5E5E}
+.card{border-radius:24px;padding:24px}
+.m{font:400 12px/16px var(--mono);letter-spacing:1px;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER 1200×750, lime ============ -->
+<section class="bd lt" id="cover" style="width:1200px;height:750px;background:var(--lime)">
+  <div class="abs" style="left:80px;top:88px"><span data-dm="ZOOR" data-p="20" data-c="#000"></span></div>
+  <div class="abs" style="left:80px;top:300px;width:440px">
+    <div style="font:600 52px/60px var(--sans);letter-spacing:-1.4px;color:#000">Lift more.<br>Log it with<br>one thumb.</div>
+    <div class="m" style="margin-top:28px;color:#000">Functional and strength gym · Tehran</div>
+  </div>
+  <div class="abs dev" style="left:556px;top:128px;border-radius:36px"><img src="out/g-today.png" width="216" height="467" style="border-radius:31px"></div>
+  <div class="abs dev" style="left:744px;top:80px;border-radius:40px;z-index:2"><img src="out/g-log.png" width="248" height="537" style="border-radius:35px"></div>
+  <div class="abs dev" style="left:964px;top:176px;border-radius:36px"><img src="out/g-rest.png" width="216" height="467" style="border-radius:31px"></div>
+</section>
+
+<!-- ============ THUMB 800×600, black ============ -->
+<section class="bd" id="thumb" style="width:800px;height:600px;background:#000">
+  <div class="abs" style="left:56px;top:56px"><span data-dm="ZOOR" data-p="8" data-c="var(--lime)"></span></div>
+  <div class="abs dev" style="left:328px;top:72px;border-radius:40px"><img src="out/g-rest.png" width="232" height="502" style="border-radius:35px"></div>
+  <div class="abs dev" style="left:520px;top:128px;border-radius:40px;z-index:2"><img src="out/g-pr.png" width="232" height="502" style="border-radius:35px"></div>
+  <div class="abs" style="left:56px;bottom:64px;width:240px"><div style="font:600 28px/36px var(--sans);letter-spacing:-.6px;color:#fff">Read, lift, log, rest.</div><div class="m" style="color:#A3A3A3;margin-top:12px">One thumb, no typing</div></div>
+</section>
+
+<!-- ============ WORKOUT LOOP, full 1200×800 ============ -->
+<section class="bd" id="b-loop" style="width:1200px;height:800px;background:#0B0B0B">
+  <div class="abs" style="left:56px;top:48px"><div class="kick">The workout loop</div><div class="hd">Read, lift, log, rest. Then again.</div></div>
+  <div class="abs row" style="left:0;right:0;top:168px;gap:32px" id="looprow"></div>
+</section>
+
+<!-- ============ PLAN, wide 1200×800 ============ -->
+<section class="bd lt" id="b-plan" style="width:1200px;height:800px;background:#F2F2F2">
+  <div class="abs" style="left:56px;top:48px"><div class="kick">The plan</div><div class="hd">The workout comes first, not the photo.</div></div>
+  <div class="abs row" style="left:0;right:0;top:176px;gap:56px" id="planrow"></div>
+</section>
+
+<!-- ============ GYM: classes, rack, coach, pass, full 1200×800 ============ -->
+<section class="bd" id="b-gym" style="width:1200px;height:800px;background:#0B0B0B">
+  <div class="abs" style="left:56px;top:48px"><div class="kick">Classes, racks, coaches, membership</div><div class="hd">Everything that needs the front desk today.</div></div>
+  <div class="abs row" style="left:0;right:0;top:168px;gap:32px" id="gymrow"></div>
+</section>
+
+<!-- ============ STATES, wide 1200×800 ============ -->
+<section class="bd lt" id="b-states" style="width:1200px;height:800px;background:#E4E4E4">
+  <div class="abs" style="left:56px;top:48px"><div class="kick">States and edges</div><div class="hd">Missed days and rest days, without guilt.</div></div>
+  <div class="abs row" style="left:0;right:0;top:176px;gap:56px" id="strow"></div>
+</section>
+
+<!-- ============ PERSIAN, wide 1200×800 ============ -->
+<section class="bd" id="b-fa" style="width:1200px;height:860px;background:#0B0B0B">
+  <div class="abs" style="left:56px;top:48px"><div class="kick">English and Persian</div><div class="hd">Same dots, Persian digits, Persian words.</div></div>
+  <div class="abs row" style="left:0;right:0;top:168px;gap:16px" id="farow"></div>
+  <div class="abs" style="left:56px;right:56px;bottom:48px;display:flex;gap:16px">
+    <div class="card" style="flex:1;background:#1A1A1A;padding:20px 24px"><div class="kick">Mirrored</div><div style="font:500 16px/24px var(--sans);color:#fff;margin-top:8px">Reading order, close and menu buttons, tab order, set list</div></div>
+    <div class="card" style="flex:1;background:#1A1A1A;padding:20px 24px"><div class="kick">Kept as is</div><div style="font:500 16px/24px var(--sans);color:#fff;margin-top:8px">The −/+ stepper (numbers grow to the right), photos, the dot ring</div></div>
+  </div>
+</section>
+
+<!-- ============ DOT SYSTEM, wide 1200×760 ============ -->
+<section class="bd lt" id="b-dots" style="width:1200px;height:688px;background:#fff">
+  <div class="abs" style="left:56px;top:48px"><div class="kick">The dot system</div><div class="hd">One round dot, drawn by hand, used only when big.</div></div>
+  <div class="abs card" style="left:56px;top:168px;width:640px;height:472px;background:#F2F2F2">
+    <div class="m" style="color:#5E5E5E">Glyphs · 5×7 grid</div>
+    <div style="margin-top:28px" data-dm="0123456789" data-p="7.2" data-c="#000"></div>
+    <div style="margin-top:32px" data-dm="۰۱۲۳۴۵۶۷۸۹" data-p="7.2" data-c="#000"></div>
+    <div style="margin-top:32px;display:flex;gap:40px;align-items:flex-end"><span data-dm="ZOOR" data-p="7.2" data-c="#000"></span><span data-dm="REST" data-p="7.2" data-c="#000"></span></div>
+    <div style="font:400 15px/24px var(--sans);color:#5E5E5E;margin-top:32px;max-width:540px">Latin and Persian digits share one grid, so a weight reads the same in both languages. Each dot is a circle at 84% of its cell, the same dot as the rest timer and the progress chart.</div>
+  </div>
+  <div class="abs" style="left:712px;top:168px;width:432px;display:flex;flex-direction:column;gap:16px">
+    <div class="card" style="background:#000;height:260px">
+      <div class="m" style="color:#A3A3A3">Rule · 40px and up</div>
+      <div style="display:flex;align-items:flex-end;gap:8px;margin-top:24px"><span data-dm="120" data-p="10" data-c="var(--lime)"></span><span style="font:600 22px/28px var(--sans);color:#fff">kg</span></div>
+      <div style="display:flex;justify-content:space-between;margin-top:28px;border-top:1px solid #2E2E2E;padding-top:16px"><span style="font:600 16px/24px var(--sans);color:#fff">Bench press</span><span style="font:600 16px/24px var(--sans);color:#fff">82.5 kg</span></div>
+      <div style="font:400 13px/20px var(--sans);color:#A3A3A3;margin-top:4px">Below 40px, numbers are set in General Sans.</div>
+    </div>
+    <div class="card" style="background:#F2F2F2;height:196px">
+      <div class="m" style="color:#5E5E5E">Why not a dot font</div>
+      <div style="display:flex;gap:16px;margin-top:20px;align-items:center">
+        <div style="width:188px;height:84px;border-radius:12px;background:#000 url('img/before/doto-1800.jpg') no-repeat center/164px auto"></div>
+        <div style="width:188px;height:84px;border-radius:12px;background:#000;display:grid;place-items:center"><span data-dm="18:00" data-p="6" data-c="#fff"></span></div>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:8px"><span class="m" style="width:188px;color:#5E5E5E">Font: colon reads ‡</span><span class="m" style="width:188px;color:#000">Own renderer</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 800×600 single-phone boards ============ -->
+<section class="bd" id="c-before-today" style="width:800px;height:600px;background:#1A1A1A"><div class="abs" style="left:0;right:0;top:40px;display:flex;justify-content:center"><div class="dev" style="border-radius:36px"><img src="img/before/today.jpg" width="238" height="515" style="border-radius:31px"></div></div></section>
+<section class="bd" id="c-after-today" style="width:800px;height:600px;background:var(--lime)"><div class="abs" style="left:0;right:0;top:40px;display:flex;justify-content:center"><div class="dev" style="border-radius:36px"><img src="out/g-today.png" width="238" height="515" style="border-radius:31px"></div></div></section>
+<section class="bd lt" id="c-before-rack" style="width:800px;height:600px;background:#E4E4E4"><div class="abs" style="left:0;right:0;top:40px;display:flex;justify-content:center"><div class="dev" style="border-radius:36px"><img src="img/before/rack.jpg" width="238" height="515" style="border-radius:31px"></div></div></section>
+<section class="bd lt" id="c-after-rack" style="width:800px;height:600px;background:var(--lime)"><div class="abs" style="left:0;right:0;top:40px;display:flex;justify-content:center"><div class="dev" style="border-radius:36px"><img src="out/g-rack.png" width="238" height="515" style="border-radius:31px"></div></div></section>
+<section class="bd" id="o-doto" style="width:800px;height:600px;background:#1A1A1A"><div class="abs" style="left:0;right:0;top:40px;display:flex;justify-content:center"><div class="dev" style="border-radius:36px"><img src="img/before/timer.jpg" width="238" height="515" style="border-radius:31px"></div></div></section>
+<section class="bd" id="o-own" style="width:800px;height:600px;background:var(--lime)"><div class="abs" style="left:0;right:0;top:40px;display:flex;justify-content:center"><div class="dev" style="border-radius:36px"><img src="out/g-rest.png" width="238" height="515" style="border-radius:31px"></div></div></section>
+<section class="bd lt" id="o-every" style="width:800px;height:600px;background:#E4E4E4"><div class="abs" style="left:0;right:0;top:40px;display:flex;justify-content:center"><div class="dev" style="border-radius:36px"><img src="img/before/week.jpg" width="238" height="515" style="border-radius:31px"></div></div></section>
+<section class="bd lt" id="o-display" style="width:800px;height:600px;background:var(--lime)"><div class="abs" style="left:0;right:0;top:40px;display:flex;justify-content:center"><div class="dev" style="border-radius:36px"><img src="out/g-classes.png" width="238" height="515" style="border-radius:31px"></div></div></section>
+
+<!-- ============ HOME SHOTS 1120×840 (used by the older index.html) ============ -->
+<section class="bd lt" id="shot-1" style="width:1120px;height:840px;background:var(--lime)">
+  <div class="abs dev" style="left:80px;top:143px;border-radius:40px"><img src="out/g-today.png" width="256" height="554" style="border-radius:35px"></div>
+  <div class="abs dev" style="left:426px;top:143px;border-radius:40px"><img src="out/g-classes.png" width="256" height="554" style="border-radius:35px"></div>
+  <div class="abs dev" style="left:772px;top:143px;border-radius:40px"><img src="out/g-rest.png" width="256" height="554" style="border-radius:35px"></div>
+</section>
+<section class="bd" id="shot-2" style="width:1120px;height:840px;background:#000">
+  <div class="abs" style="left:96px;top:0;bottom:0;width:224px;display:flex;flex-direction:column;justify-content:center;gap:24px"><span data-dm="ZOOR" data-p="9" data-c="var(--lime)"></span><span class="m" style="color:#A3A3A3">Strength gym, Tehran</span></div>
+  <div class="abs dev" style="left:376px;top:112px;border-radius:44px"><img src="out/g-log.png" width="280" height="606" style="border-radius:39px"></div>
+  <div class="abs dev" style="left:732px;top:112px;border-radius:44px"><img src="out/g-pr.png" width="280" height="606" style="border-radius:39px"></div>
+</section>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const G={
+ '0':['01110','10001','10001','10001','10001','10001','01110'],
+ '1':['00100','01100','00100','00100','00100','00100','01110'],
+ '2':['01110','10001','00001','00010','00100','01000','11111'],
+ '3':['11110','00001','00001','01110','00001','00001','11110'],
+ '4':['00010','00110','01010','10010','11111','00010','00010'],
+ '5':['11111','10000','11110','00001','00001','10001','01110'],
+ '6':['00110','01000','10000','11110','10001','10001','01110'],
+ '7':['11111','00001','00010','00100','01000','01000','01000'],
+ '8':['01110','10001','10001','01110','10001','10001','01110'],
+ '9':['01110','10001','10001','01111','00001','00010','01100'],
+ '۰':['000','000','010','101','010','000','000'],
+ '۱':['100','010','010','010','010','010','010'],
+ '۲':['10011','10110','11000','10000','10000','10000','10000'],
+ '۳':['10101','11111','10000','10000','10000','10000','10000'],
+ '۴':['10011','10100','10011','11100','10000','10000','10000'],
+ '۵':['00000','00100','01010','10001','10001','10101','01010'],
+ '۶':['01110','10000','10000','01111','00010','00100','01000'],
+ '۷':['10001','10001','01010','01010','01010','00100','00100'],
+ '۸':['00100','00100','01010','01010','01010','10001','10001'],
+ '۹':['01110','10001','10001','01111','00001','00001','00001'],
+ ':':['0','0','1','0','1','0','0'],
+ 'Z':['11111','00001','00010','00100','01000','10000','11111'],'O':['01110','10001','10001','10001','10001','10001','01110'],'R':['11110','10001','10001','11110','10100','10010','10001'],
+ 'E':['11111','10000','10000','11110','10000','10000','11111'],'S':['01111','10000','10000','01110','00001','00001','11110'],'T':['11111','00100','00100','00100','00100','00100','00100'],
+ '.':['0','0','0','0','0','0','1'],
+ '×':['000','000','101','010','101','000','000'],
+ ' ':['00','00','00','00','00','00','00']};
+function dm(str,p,c,off){let x=0;const cols=[];for(const ch of str){const g=G[ch]||G[' '];cols.push([x,g]);x+=g[0].length+1}
+  const W=(x-1)*p,H=7*p,r=p*.42;let s='';
+  cols.forEach(([x0,g])=>{g.forEach((row,ry)=>{[...row].forEach((v,cx)=>{const X=(x0+cx)*p+p/2,Y=ry*p+p/2;
+    if(v==='1')s+=`<circle cx="${X}" cy="${Y}" r="${r}" fill="${c}"/>`;else if(off&&g[0].length>=3)s+=`<circle cx="${X}" cy="${Y}" r="${r}" fill="${c}" opacity="${off}"/>`})})});
+  return `<svg role="img" aria-label="${str}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;overflow:visible">${s}</svg>`}
+function ph(id,w,lab,sub,extra){const h=Math.round(w*844/390),r=Math.round(w*.12);
+  return `<div class="col">${extra||''}<div class="dev" style="border-radius:${r+5}px"><img src="out/${id}.png" width="${w}" height="${h}" style="border-radius:${r}px"></div>${lab?`<div class="lab"><b>${lab}</b>${sub?`<span>${sub}</span>`:''}</div>`:''}</div>`}
+const num=(n,c)=>`<div style="margin-bottom:20px">${dm(n,6,c)}</div>`;
+$('#looprow').innerHTML=[
+  ['g-ex','01','Read','Three form cues, last time\'s numbers'],
+  ['g-log','02','Log','Weight and reps, 64px steppers'],
+  ['g-rest','03','Rest','A dot for every second'],
+  ['g-pr','04','See it grow','Best lift, week by week']
+].map(x=>ph(x[0],216,x[2],x[3],num(x[1],'#C8FF2E'))).join('');
+$('#planrow').innerHTML=[
+  ['g-onb','Goal and days','Two questions build the plan'],
+  ['g-today','Today','Today\'s workout is the button'],
+  ['g-prog','Programme','Eight weeks, light weeks named']
+].map(x=>ph(x[0],248,x[1],x[2])).join('');
+$('#gymrow').innerHTML=[
+  ['g-classes','Classes','Capacity as dots, with a legend'],
+  ['g-rack','Rack','Free, taken and yours, labelled'],
+  ['g-coach','Coach','Book a 1:1 with the price on it'],
+  ['g-pass','Membership','Sessions left, freeze, renew']
+].map(x=>ph(x[0],232,x[1],x[2])).join('');
+$('#strow').innerHTML=[
+  ['g-missed','Missed day','Choose what moves'],
+  ['g-empty','Rest day','Gym closed on Fridays'],
+  ['g-emom','Class timer','EMOM rounds at a glance']
+].map(x=>ph(x[0],248,x[1],x[2])).join('');
+$('#farow').innerHTML=[['g-log','English'],['g-fa-log','فارسی'],['g-today','English'],['g-fa-today','فارسی']].map((x,k)=>(k===2?'<div style="width:40px"></div>':'')+ph(x[0],212,x[1])).join('');
+$$('#farow .lab b').forEach(b=>{if(b.textContent==='فارسی')b.style.font="700 16px/24px Yekan"});
+$$('[data-dm]').forEach(e=>{e.innerHTML=dm(e.dataset.dm,+e.dataset.p,e.dataset.c)});
+</script>
+<script>if(location.hash){document.body.style.cssText='padding:0;gap:0;background:none';document.querySelectorAll('.bd').forEach(e=>{if('#'+e.id!==location.hash)e.remove()})}</script>
+</body>
+</html>
