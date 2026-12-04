@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saba Looalian — Résumé</title>
+<style>
+@font-face{font-family:Chillax;src:url(fonts/Chillax-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:Gambarino;src:url(fonts/Gambarino-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Switzer;src:url(fonts/Switzer-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Switzer;src:url(fonts/Switzer-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Switzer;src:url(fonts/Switzer-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Geist Mono";src:url(fonts/GeistMono-Regular.ttf) format("truetype")}
+/* A4, 8pt grid, M3-style type ramp (display / title / body / label) */
+:root{--ink:#18123A;--ink2:#5B5577;--line:#E3DEF2;--violet:#6C4BFF;--violet2:#E6DFFF;--lime:#C6EF4E;--pink2:#FFDDEE;--sky2:#D4ECFF;--sun2:#FFDA6E}
+*{box-sizing:border-box;margin:0;padding:0}
+@page{size:A4;margin:0}
+html{background:#ECEAF3}
+body{font:400 12.5px/18px Switzer,-apple-system,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;margin:32px auto;background:#fff;position:relative;overflow:hidden;display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto 1fr}
+@media print{html{background:#fff}.page{margin:0}}
+a{color:inherit;text-decoration:none}
+.lab{font:400 10px/16px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--violet)}
+
+/* Header band */
+header{grid-column:1/-1;display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--violet2);position:relative}
+.ph{padding:40px 0 32px 40px}
+.ph img{width:128px;height:128px;border-radius:32px;object-fit:cover;display:block;transform:rotate(-3deg);box-shadow:0 0 0 4px #fff}
+.ph .dot{position:absolute;left:150px;top:30px;width:32px;height:32px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px #fff}
+.id{padding:40px 40px 32px 24px;align-self:center}
+h1{font:600 44px/48px Chillax,sans-serif;letter-spacing:-.02em}
+h1 em{font:400 44px/48px Gambarino,serif;font-style:normal;color:var(--violet)}
+.role{font:500 16px/24px Switzer,sans-serif;margin-top:8px}
+.pitch{font:400 13px/20px Switzer,sans-serif;color:var(--ink2);margin-top:8px;max-width:420px}
+.contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.contact span{background:#fff;border-radius:999px;padding:4px 12px;font:500 11px/16px Switzer,sans-serif}
+
+/* Columns */
+aside{padding:32px 24px 32px 40px;border-right:1px solid var(--line)}
+main{padding:32px 40px 32px 24px}
+section+section{margin-top:24px}
+h2{margin-bottom:12px}
+aside .k{font:600 12.5px/18px Switzer,sans-serif}
+aside .v{color:var(--ink2);font-size:11.5px;line-height:16px}
+aside .row+.row{margin-top:8px}
+.meter{height:4px;border-radius:2px;background:var(--line);margin-top:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--violet);border-radius:2px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips span{border-radius:8px;padding:2px 8px;font:500 11px/16px Switzer,sans-serif;background:var(--sky2)}
+.chips span:nth-child(3n+2){background:var(--pink2)}
+.chips span:nth-child(3n){background:#EEF9CF}
+.hon li{list-style:none;font-size:12px;line-height:18px;padding-left:16px;position:relative}
+.hon li::before{content:"";position:absolute;left:0;top:4px;width:8px;height:8px;border-radius:2px;background:var(--sun2);transform:rotate(45deg)}
+.hon li+li{margin-top:4px}
+
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px}
+.job+.job{margin-top:12px}
+.job h3{font:600 13.5px/20px Switzer,sans-serif}
+.job .org{font-weight:400;color:var(--ink2)}
+.job .when{font:400 10.5px/20px "Geist Mono",monospace;color:var(--ink2);white-space:nowrap}
+.job p{grid-column:1/-1;color:var(--ink2);margin-top:2px}
+.compact .job+.job{margin-top:6px}
+.compact .job h3{font-size:12.5px;line-height:18px}
+.compact .job .when{line-height:18px}
+.stage{display:grid;grid-template-columns:40px minmax(0,1fr);row-gap:4px;font-size:11.5px;line-height:16px}
+.stage b{font:400 10.5px/16px "Geist Mono",monospace;color:var(--ink2)}
+.stage span i{font-style:normal;color:var(--ink2)}
+.craft{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.craft div{border-radius:16px;padding:12px;background:#F6F4FC}
+.craft b{display:block;font:600 12px/16px Switzer,sans-serif}
+.craft span{display:block;font-size:11px;line-height:16px;color:var(--ink2);margin-top:4px}
+footer{position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,var(--violet) 0 40%,var(--pink2) 40% 60%,var(--lime) 60% 80%,var(--sky2) 80%)}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div class="ph"><img src="img/about/saba.jpg" alt="Saba Looalian"><span class="dot"></span></div>
+  <div class="id">
+    <h1>Saba <em>Looalian</em></h1>
+    <div class="role">Product designer &amp; UX writer</div>
+    <p class="pitch">I design product flows and write the words inside them, so apps are easy to use and sound like a person. Trained as a playwright; based in Paris.</p>
+    <div class="contact">
+      <span>Paris, France</span>
+      <span><a href="mailto:saba7looalian@gmail.com">saba7looalian@gmail.com</a></span>
+      <span><a href="https://claude.ai/artifact/8MPNY2iCToUzz47xpL4Dhj">Portfolio ↗</a></span>
+    </div>
+  </div>
+</header>
+
+<aside>
+  <section>
+    <h2 class="lab">Languages</h2>
+    <div class="row"><div class="k">Persian</div><div class="v">Native</div><div class="meter"><i style="width:100%"></i></div></div>
+    <div class="row"><div class="k">English</div><div class="v">Advanced</div><div class="meter"><i style="width:80%"></i></div></div>
+    <div class="row"><div class="k">French</div><div class="v">Intermediate</div><div class="meter"><i style="width:55%"></i></div></div>
+  </section>
+  <section>
+    <h2 class="lab">Skills</h2>
+    <div class="chips"><span>Product design</span><span>UX writing</span><span>UI design</span><span>Content design</span><span>Microcopy</span><span>User flows</span><span>Storytelling</span><span>Copy in EN / FA</span></div>
+  </section>
+  <section>
+    <h2 class="lab">Education</h2>
+    <div class="row"><div class="k">Master's, Iranian Studies</div><div class="v">Sorbonne Nouvelle, Paris<br>2026 – now</div></div>
+    <div class="row"><div class="k">M1, Filmmaking</div><div class="v">3iS, Paris<br>2024 – 2025</div></div>
+    <div class="row"><div class="k">BA, Dramatic Literature (Playwriting)</div><div class="v">College of Fine Arts, University of Tehran<br>2018 – 2022</div></div>
+  </section>
+</aside>
+
+<main>
+  <section>
+    <h2 class="lab">Design experience</h2>
+    <div class="job"><h3>Product designer &amp; UX writer <span class="org">· Snapp, Tehran</span></h3><span class="when">2022 – 2024</span>
+      <p>Designed ride-hailing product flows and wrote the interface copy that guides passengers and drivers through them.</p></div>
+    <div class="job"><h3>Product designer &amp; UX writer <span class="org">· Lobbe</span></h3><span class="when">lobbe.ai</span>
+      <p>Designed and wrote an AI meeting-notes product, from first flows to the words on every screen.</p></div>
+    <div class="job"><h3>Designer &amp; UX writer <span class="org">· Dexign Studio</span></h3><span class="when">4 years</span>
+      <p>Designed product interfaces for client projects and wrote their microcopy.</p></div>
+  </section>
+
+  <section class="compact">
+    <h2 class="lab">Writing &amp; teaching</h2>
+    <div class="job"><h3>Short-story writer <span class="org">· Dalan Magazine, Tehran</span></h3><span class="when">2020 – 2022</span></div>
+    <div class="job"><h3>Persian literature instructor <span class="org">· Charsoo Institute, Tehran</span></h3><span class="when">2019 – 2022</span></div>
+    <div class="job"><h3>Head of the Theatre Centre <span class="org">· University of Guilan, Rasht</span></h3><span class="when">2017 – 2018</span></div>
+    <div class="job"><h3>Writer <span class="org">· Radio Guilan and Ghorab Magazine, Rasht</span></h3><span class="when">2016 – 2018</span></div>
+  </section>
+
+  <section>
+    <h2 class="lab">Selected stage work</h2>
+    <div class="stage">
+      <b>2026</b><span>The Second Witness, lecture-performance, Paris <i>· writer, performer · in development</i></span>
+      <b>2022</b><span>752, Private Monologue Carnival, Tehran <i>· director, writer</i></span>
+      <b>2022</b><span>Carrier, Tajrobe Theatre Festival, Tehran <i>· director, writer</i></span>
+      <b>2021</b><span>Entrepreneurchy, Re-Connect Online Performance Festival <i>· director, writer, performer</i></span>
+      <b>2021</b><span>Zugzwang, Beyond Borders, Iran–Germany collective <i>· performer</i></span>
+      <b>2016</b><span>The Island, Shahrvand Street Theatre Festival, Lahijan <i>· director, writer</i></span>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="lab">What the stage brings to design</h2>
+    <div class="craft">
+      <div><b>Dialogue → microcopy</b><span>Words that sound like a person, not a system.</span></div>
+      <div><b>Directing → attention</b><span>Knowing where people look, and when.</span></div>
+      <div><b>Dramaturgy → flow</b><span>Every screen earns the next one.</span></div>
+    </div>
+  </section>
+  <section>
+    <h2 class="lab">Honours</h2>
+    <ul class="hon">
+      <li>Selected twice for public performance, Tajrobe Theatre Festival (2019, 2022)</li>
+      <li>Ranked 77th nationally, Art University Entrance Exam (2018)</li>
+      <li>National Literature Olympiad (2015)</li>
+    </ul>
+  </section>
+</main>
+<footer></footer>
+</div>
+</body>
+</html>
